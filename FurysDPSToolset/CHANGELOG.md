@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.21.09
+- The jump icons to your other Fury addons now show in the title bar of the DPS Toolset window.
+- Enemy debuffs and Set timers with "Only in combat" on now show in a fight even when no other part of DPS Toolset is on.
+
 ## 2026.12.21.08
 - Test tab: says plainly that only the trial practice dummy counts (Target Iron Atronach, Trial, 21 million health).
 

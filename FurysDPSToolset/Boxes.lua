@@ -79,7 +79,14 @@ end
 local function Shown(key)
     local sv = DT.SV()
     if not sv[key .. "On"] or not DT.RoleOk(key .. "DpsOnly") then return false end
+    -- 2026.12.21.09: in combat counts too. The fight recorder only runs for Rhythm, What you keep
+    -- up, Alerts, Fights and the test, so Enemy debuffs and Set timers alone never showed with
+    -- "Only in combat" on.
     if DT.Fight.Current() then return true end
+    if IsUnitInCombat("player") then
+        hadFight = true
+        return true
+    end
     return not sv[key .. "CombatOnly"] or (sv[key .. "Stay"] and hadFight)
 end
 

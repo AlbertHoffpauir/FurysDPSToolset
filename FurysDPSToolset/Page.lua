@@ -185,8 +185,10 @@ local function Build()
         buttons[r[1]] = button
     end
 
-    win:SetHandler("OnEffectivelyShown", function() DT.PageTab(tab); StartLoop() end)
-    win:SetHandler("OnEffectivelyHidden", StopLoop)
+    -- 2026.12.21.09: under a name of their own. Without a name these replaced the handler that
+    -- T.TitleIcons (above) uses to draw the jump icons, so the title bar never got them.
+    win:SetHandler("OnEffectivelyShown", function() DT.PageTab(tab); StartLoop() end, NAME)
+    win:SetHandler("OnEffectivelyHidden", StopLoop, NAME)
     -- 2026.12.21.04: with another Fury role toolset installed, a row of role tabs on top.
     LibFury.Roles.Row(T, win, "dps")
 end
