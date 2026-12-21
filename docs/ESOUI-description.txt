@@ -1,0 +1,79 @@
+[QUOTE][B]AI disclosure:[/B] This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments.
+
+[COLOR="#A08CFF"][B]Credits[/B][/COLOR]
+[LIST]
+[*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
+[*][COLOR="#B4B0D8"]The two sheets are modeled on the fight report of [B]Combat Metrics[/B] by Solinur, the pages guilds ask for as proof of a parse. The headings Weave, Miss and Time mean the same here as there.[/COLOR]
+[*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
+[/LIST][/QUOTE]
+
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [COLOR="#A08CFF"][B]Healer Toolset[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134.html"]Tank Toolset[/URL][/SIZE][/CENTER]
+
+[CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's DPS Toolset[/B][/COLOR][/FONT][/SIZE]
+[SIZE="3"][COLOR="#5CC2FF"][I]Your light attacks, your pauses, what dropped, and what to fix. In plain words.[/I][/COLOR][/SIZE][/CENTER]
+[CENTER][SIZE="2"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
+
+[QUOTE][SIZE="3"][COLOR="#FFB347"][B]Alpha test[/B][/COLOR][/SIZE]
+This addon is still under development. It needs real feedback from damage dealers to firm it up.
+
+If something is wrong, missing or gets in your way, please tell me in the comments.[/QUOTE]
+
+New damage dealers get handed two sheets of numbers and are told to work on them. Nobody says what the numbers mean. This addon records the same things, shows the same two sheets, explains every heading on them, and then tells you what to fix, worst first.
+
+It never tells you which skill or set to use. It shows what you did with your own bars. How you get there is your call.
+
+Everything starts turned off. Nothing shows until you turn it on.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What you need[/B][/COLOR][/FONT][/SIZE]
+You need three small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
+[LIST]
+[*][URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It makes the settings page.
+[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.21.08 or newer). The look, pop-ups, settings windows and fight reader that all Fury addons share.
+[*][URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
+[/LIST]
+Made for keyboard and mouse. Not built or tested for gamepad mode.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Your first five minutes[/B][/COLOR][/FONT][/SIZE]
+[LIST=1]
+[*]Install the addon and the libraries, then start the game.
+[*]Type [B]/fdps[/B] in chat. The DPS Toolset window opens, and the first time [B]Start here[/B] opens over it.
+[*]Pick [B]Starting out[/B], [B]Dungeons[/B] or [B]Trials[/B], or turn on each part yourself.
+[*]Click [B]Move my boxes[/B] and drag each box where you like it.
+[*]Go hit something.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The six play lines[/B][/COLOR][/FONT][/SIZE]
+[LIST=1]
+[*][B]Light attacks.[/B] 9 in 10 skills have a light attack before them.
+[*][B]Time casting.[/B] You are casting 90% of the time or more.
+[*][B]Effects kept up.[/B] Each effect on your bars that lasts 8 seconds or longer is up 90% or more.
+[*][B]Finisher.[/B] Started within 3 seconds of the enemy going under the health your finisher's own text names.
+[*][B]Ultimate.[/B] Never ready and unused for more than 10 seconds.
+[*][B]Resources.[/B] Your main resource never at 2% or less.
+[/LIST]
+A line that does not apply to your bars is left out and never counts against you.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What you get[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*][B]Rhythm box.[/B] Light attacks, skills a minute and time casting for the fight you are in, each with its aim.
+[*][B]What you keep up box.[/B] Every effect on your bars that lasts 8 seconds or longer, with the seconds left. Red when it is off.
+[*][B]Alerts box.[/B] Finisher now, an effect is off, ultimate ready, running dry, potion ready.
+[*][B]Fights.[/B] The newest 10 fights, each with its six lines, what to fix and its two sheets.
+[*][B]Sheet 1: Skill timings.[/B] Casts, Weave, Miss, Time and Lasts for every skill on each bar, weaving average, time lost, and how often each weapon enchant fired next to how often it could have.
+[*][B]Sheet 2: Damage and stats.[/B] DPS, where the damage went, resources each second, stats in the fight against their highest, penetration against the enemy's armor, buffs with uptime, damage by skill.
+[*][B]A ? on every heading[/B] and [B]Explain this sheet[/B], which says what your own numbers mean.
+[*][B]Setup check.[/B] Penetration and critical damage against their caps, what the addon read from your bars, generic gear lines (what can still be upgraded to gold, missing enchants or traits) and a ready check.
+[*][B]Learn.[/B] What damage guides agree on, a growth path, and short Why cards.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The DPS test[/B][/COLOR][/FONT][/SIZE]
+The standard parse: kill the Target Iron Atronach, Trial (21 million health) in a house, alone, from full to dead.
+[LIST]
+[*][B]Basic[/B]: 80,000 DPS, the dummy killed, and casting 85% of the time.
+[*][B]Advanced[/B]: 110,000 DPS and 4 of the 6 lines at their aim.
+[*][B]Expert[/B]: 150,000 DPS and every line at its aim.
+[/LIST]
+Passing gives you a [B]DPS Qualification Card[/B] with a check code and one post to paste into Discord. Anyone with the addon can check a card: [B]/fdps verify CODE @account[/B].
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Commands[/B][/COLOR][/FONT][/SIZE]
+[B]/fdps[/B] opens the window. [B]/fdps help[/B] lists every command. Keys are under Controls > Keybindings > Fury's DPS Toolset.
