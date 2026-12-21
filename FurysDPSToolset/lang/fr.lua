@@ -413,5 +413,8 @@ FURYSDPSTOOLSET_BOSS_DMG = "Ne compter que les dégâts sur les boss",
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "Dans un combat avec un boss, chaque chiffre (DPS, les cadres, le combat, les deux feuilles) ne compte que vos dégâts sur les boss. Un combat sans boss compte tout, comme le test DPS sur le mannequin.",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "Seuls les dégâts sur les boss sont comptés dans ce combat.",
 FURYSDPSTOOLSET_ONLY_DUMMY = "Seul le mannequin d'entraînement d'épreuve compte : Target Iron Atronach, Trial (21 millions de santé). Les mannequins plus petits et les autres ennemis ne comptent pas.",
+FURYSDPSTOOLSET_ALPHA_TITLE = "Test alpha",
+FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolset est encore en développement. Il a besoin de vrais retours de joueurs de dégâts pour s'affiner.\n\nSi quelque chose est faux, manque ou vous gêne, dites-le-moi dans les commentaires.",
+FURYSDPSTOOLSET_ALPHA_OPEN = "Ouvrir les commentaires",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

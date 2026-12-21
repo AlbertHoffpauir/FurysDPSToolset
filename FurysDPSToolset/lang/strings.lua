@@ -414,5 +414,8 @@ FURYSDPSTOOLSET_BOSS_DMG = "Count only damage on bosses",
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "In a fight with a boss, every number (DPS, the boxes, the fight, both sheets) counts only your damage on bosses. A fight with no boss counts everything, and so does the DPS test on the dummy.",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "Only damage on bosses is counted in this fight.",
 FURYSDPSTOOLSET_ONLY_DUMMY = "Only the trial practice dummy counts: Target Iron Atronach, Trial (21 million health). Smaller dummies and other enemies do not.",
+FURYSDPSTOOLSET_ALPHA_TITLE = "Alpha test",
+FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolset is still under development. It needs real feedback from damage dealers to firm it up.\n\nIf something is wrong, missing or gets in your way, please tell me in the comments.",
+FURYSDPSTOOLSET_ALPHA_OPEN = "Open the comments",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

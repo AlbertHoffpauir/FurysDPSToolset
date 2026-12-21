@@ -20,10 +20,11 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.21.10"
+DT.version = "2026.12.21.11"
 
 local defaults = {
     welcomed = false,
+    alphaPending = true,        -- the Alpha test pop-up shows once, before Start here
     walkthroughPending = true,  -- Start here opens over the window the first time it opens
     moving = false,             -- the boxes can be dragged (never saved on: see OnAddOnLoaded)
     heavyBuild = false,         -- a heavy attack build: the light attack line is left out
@@ -411,7 +412,25 @@ end
 function DT.ShowStart()
     DT.HideGuide()
     DT.ShowPage()
-    if sv.walkthroughPending then DT.ShowWalkthrough() end
+    if sv.alphaPending then
+        DT.ShowAlpha()
+    elseif sv.walkthroughPending then
+        DT.ShowWalkthrough()
+    end
+end
+
+-- Alpha test (Albert 2026-12-21): once, before Start here, a short note that the addon is still
+-- being built and asks damage dealers for feedback, with a button to the comments. Start here
+-- follows either way. The same pop-up as Healer Toolset's.
+DT.COMMENTS_URL = "https://www.esoui.com/downloads/info5271.html#comments"
+function DT.ShowAlpha()
+    sv.alphaPending = false   -- false, not nil: a nil is refilled with the default
+    local function Next()
+        if sv.walkthroughPending then DT.ShowWalkthrough() end
+    end
+    DT.Theme.Confirm(GetString(FURYSDPSTOOLSET_ALPHA_TITLE), GetString(FURYSDPSTOOLSET_ALPHA_TEXT),
+        GetString(FURYSDPSTOOLSET_ALPHA_OPEN),
+        function() RequestOpenUnsafeURL(DT.COMMENTS_URL) Next() end, Next)
 end
 
 ------------------------------------------------------------------------------

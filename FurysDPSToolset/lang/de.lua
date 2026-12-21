@@ -413,5 +413,8 @@ FURYSDPSTOOLSET_BOSS_DMG = "Nur Schaden an Bossen zählen",
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "In einem Kampf mit einem Boss zählt jede Zahl (DPS, die Felder, der Kampf, beide Blätter) nur deinen Schaden an Bossen. Ein Kampf ohne Boss zählt alles, ebenso der DPS-Test an der Puppe.",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "In diesem Kampf zählt nur der Schaden an Bossen.",
 FURYSDPSTOOLSET_ONLY_DUMMY = "Nur die Übungspuppe für Prüfungen zählt: Target Iron Atronach, Trial (21 Millionen Leben). Kleinere Puppen und andere Gegner zählen nicht.",
+FURYSDPSTOOLSET_ALPHA_TITLE = "Alphatest",
+FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolset ist noch in Entwicklung. Es braucht echte Rückmeldungen von Schadensausteilern, um ausgereift zu werden.\n\nWenn etwas falsch ist, fehlt oder dich stört, schreib es mir bitte in die Kommentare.",
+FURYSDPSTOOLSET_ALPHA_OPEN = "Kommentare öffnen",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

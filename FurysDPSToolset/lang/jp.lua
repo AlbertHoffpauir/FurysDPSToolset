@@ -413,5 +413,8 @@ FURYSDPSTOOLSET_BOSS_DMG = "ボスへのダメージだけを数える",
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "ボスのいる戦闘では、すべての数値（DPS、ボックス、戦闘、2枚のシート）がボスへのダメージだけを数えます。ボスのいない戦闘とダミーでのDPSテストはすべてを数えます。",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "この戦闘ではボスへのダメージだけを数えています。",
 FURYSDPSTOOLSET_ONLY_DUMMY = "有効なのは試練用の練習ダミーだけです: Target Iron Atronach, Trial (体力2100万)。小さいダミーやほかの敵は数えません。",
+FURYSDPSTOOLSET_ALPHA_TITLE = "アルファテスト",
+FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolsetはまだ開発中です。完成度を高めるには、ダメージ役の皆さんの実際の意見が必要です。\n\n間違っている所、足りない所、邪魔になる所があれば、コメントで教えてください。",
+FURYSDPSTOOLSET_ALPHA_OPEN = "コメントを開く",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

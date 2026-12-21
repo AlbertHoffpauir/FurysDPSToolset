@@ -413,5 +413,8 @@ FURYSDPSTOOLSET_BOSS_DMG = "只统计对首领的伤害",
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "在有首领的战斗中，所有数字（DPS、各个框、战斗、两张表）只统计你对首领的伤害。没有首领的战斗和假人上的 DPS 测试会统计全部伤害。",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "这场战斗只统计对首领的伤害。",
 FURYSDPSTOOLSET_ONLY_DUMMY = "只有试炼练习假人才算数：Target Iron Atronach, Trial（2100 万生命）。较小的假人和其他敌人不算。",
+FURYSDPSTOOLSET_ALPHA_TITLE = "Alpha 测试",
+FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolset 仍在开发中。它需要输出玩家的真实反馈来完善。\n\n如果有错误、缺少的内容或妨碍你的地方，请在评论中告诉我。",
+FURYSDPSTOOLSET_ALPHA_OPEN = "打开评论",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

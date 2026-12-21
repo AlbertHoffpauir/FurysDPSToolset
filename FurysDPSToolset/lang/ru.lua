@@ -413,5 +413,8 @@ FURYSDPSTOOLSET_BOSS_DMG = "Считать только урон по босса
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "В бою с боссом каждое число (DPS, окна, бой, оба листа) считает только ваш урон по боссам. Бой без босса считает всё, как и тест DPS на манекене.",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "В этом бою учитывается только урон по боссам.",
 FURYSDPSTOOLSET_ONLY_DUMMY = "Засчитывается только тренировочный манекен испытаний: Target Iron Atronach, Trial (21 миллион здоровья). Манекены поменьше и другие враги не засчитываются.",
+FURYSDPSTOOLSET_ALPHA_TITLE = "Альфа-тест",
+FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolset ещё в разработке. Ему нужны настоящие отзывы бойцов, наносящих урон, чтобы стать надёжным.\n\nЕсли что-то не так, чего-то не хватает или что-то мешает, напишите мне в комментариях.",
+FURYSDPSTOOLSET_ALPHA_OPEN = "Открыть комментарии",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

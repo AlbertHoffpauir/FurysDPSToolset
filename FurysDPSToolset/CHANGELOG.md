@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.21.11
+- Alpha test: a one-time note the first time the window opens. The addon is still under development and needs feedback from damage dealers; a button opens the comments.
+
 ## 2026.12.21.10
 - DPS test: when you leave combat and no fight was recorded (only light attacks), the test stops itself after 5 seconds.
 - Decimals use the decimal mark of your game language (12.5 in English, 12,5 in German).
