@@ -1,6 +1,6 @@
 Fury's DPS Toolset language notes
 
-Texts: FurysDPSToolset/lang/strings.lua (English) and lang/<xx>.lua (de fr es ru jp zh). lang/en.lua stays empty on purpose.
+Texts: FurysDPSToolset/lang/strings.lua (English, keys without a prefix, read with LibFury:Texts; keybind names keep their SI_BINDING_NAME_ ids) and lang/<xx>.lua (de fr es ru jp zh). lang/en.lua stays empty on purpose.
 Check: python3 langtool.py check <addon folder> must say RESULT: OK.
 
 MATCH_BELOW and MATCH_HEALTH are not shown to players. They are lower-case words, separated by commas, that the addon looks for in a skill's own text to find a finisher: a number from 10 to 60 with a percent sign near one of the MATCH_BELOW words and one of the MATCH_HEALTH words. If a finisher is not found on a client language, these two lines are what to fix.

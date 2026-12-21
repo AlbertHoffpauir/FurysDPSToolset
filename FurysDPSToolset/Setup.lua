@@ -10,6 +10,7 @@
 -- Read when the tab opens or on Check again.
 
 local DT = FurysDPSToolset
+local S = LibFury:Texts("FurysDPSToolset")   -- this addon's texts (lang/strings.lua)
 local SU = {}
 DT.Setup = SU
 
@@ -19,20 +20,20 @@ local STATS = { STAT_POWER, STAT_SPELL_POWER, STAT_CRITICAL_STRIKE, STAT_SPELL_C
 
 local function Left(seconds)
     local minutes = math.floor(seconds / 60)
-    if minutes >= 60 then return string.format(GetString(FURYSDPSTOOLSET_H_M), math.floor(minutes / 60), minutes % 60) end
-    return string.format(GetString(FURYSDPSTOOLSET_M), minutes)
+    if minutes >= 60 then return string.format(S.H_M, math.floor(minutes / 60), minutes % 60) end
+    return string.format(S.M, minutes)
 end
 
 local function Numbers(L, line)
     local T = DT.Theme
     local armor = DT.Fight.ENEMY_ARMOR
-    L.Add(GetString(FURYSDPSTOOLSET_SETUP_NUMBERS), "title")
+    L.Add(S.SETUP_NUMBERS, "title")
     local pen = math.max(GetPlayerStat(STAT_PHYSICAL_PENETRATION), GetPlayerStat(STAT_SPELL_PENETRATION))
-    L.Add(string.format(GetString(FURYSDPSTOOLSET_SETUP_PEN), T.Num(pen), T.Num(armor)), pen > armor and "warn" or nil)
-    L.Add(GetString(FURYSDPSTOOLSET_SETUP_PEN_NOTE), "sub", 2)
+    L.Add(string.format(S.SETUP_PEN, T.Num(pen), T.Num(armor)), pen > armor and "warn" or nil)
+    L.Add(S.SETUP_PEN_NOTE, "sub", 2)
     local _, _, crit = GetAdvancedStatValue(ADVANCED_STAT_DISPLAY_TYPE_CRITICAL_DAMAGE)
     if crit and crit > 0 then
-        L.Add(string.format(GetString(FURYSDPSTOOLSET_SETUP_CRIT), zo_round(crit), CRIT_CAP), crit > CRIT_CAP and "warn" or nil)
+        L.Add(string.format(S.SETUP_CRIT, zo_round(crit), CRIT_CAP), crit > CRIT_CAP and "warn" or nil)
     end
     for _, stat in ipairs(STATS) do
         local name = zo_strformat("<<1>>", GetString("SI_DERIVEDSTATS", stat))
@@ -47,34 +48,34 @@ end
 
 local function Bars(L)
     local sk = DT.Skills.Scan()
-    L.Add(GetString(FURYSDPSTOOLSET_SETUP_BARS), "title")
+    L.Add(S.SETUP_BARS, "title")
     if #sk.rows > 0 then
         local names = {}
         for _, info in ipairs(sk.rows) do names[#names + 1] = string.format("%s (%d s)", info.name, zo_round(info.dur / 1000)) end
-        L.Add(string.format(GetString(FURYSDPSTOOLSET_SETUP_KEEP), #sk.rows, table.concat(names, ", ")))
+        L.Add(string.format(S.SETUP_KEEP, #sk.rows, table.concat(names, ", ")))
     else
-        L.Add(GetString(FURYSDPSTOOLSET_NOTHING_TO_KEEP), "sub")
+        L.Add(S.NOTHING_TO_KEEP, "sub")
     end
     local fin = {}
     for _, info in ipairs(sk.skills) do
-        if info.line then fin[#fin + 1] = string.format(GetString(FURYSDPSTOOLSET_SETUP_FINISHER_ONE), info.name, info.line) end
+        if info.line then fin[#fin + 1] = string.format(S.SETUP_FINISHER_ONE, info.name, info.line) end
     end
     if #fin > 0 then
-        L.Add(string.format(GetString(FURYSDPSTOOLSET_SETUP_FINISHER), table.concat(fin, ", ")))
+        L.Add(string.format(S.SETUP_FINISHER, table.concat(fin, ", ")))
     else
-        L.Add(GetString(FURYSDPSTOOLSET_SETUP_NO_FINISHER), "sub")
+        L.Add(S.SETUP_NO_FINISHER, "sub")
     end
     if sk.ults > 0 then
-        L.Add(string.format(GetString(FURYSDPSTOOLSET_SETUP_ULT), sk.ults, sk.ultCost))
+        L.Add(string.format(S.SETUP_ULT, sk.ults, sk.ultCost))
     else
-        L.Add(GetString(FURYSDPSTOOLSET_SETUP_NO_ULT), "warn")
+        L.Add(S.SETUP_NO_ULT, "warn")
     end
     for _, e in ipairs(sk.enchants) do
         local barIndex = e.bar == HOTBAR_CATEGORY_BACKUP and 2 or 1
         if e.poison then
-            L.Add(string.format(GetString(FURYSDPSTOOLSET_FIX_POISON), barIndex) .. " " .. string.format(GetString(FURYSDPSTOOLSET_FIX_POISON_DETAIL), e.name), "warn")
+            L.Add(string.format(S.FIX_POISON, barIndex) .. " " .. string.format(S.FIX_POISON_DETAIL, e.name), "warn")
         else
-            L.Add(string.format(GetString(FURYSDPSTOOLSET_SETUP_ENCHANT), barIndex, e.name, DT.Theme.Fmt("%.1f", e.cd / 1000)))
+            L.Add(string.format(S.SETUP_ENCHANT, barIndex, e.name, DT.Theme.Fmt("%.1f", e.cd / 1000)))
         end
     end
     local empty = 12 - sk.slotted
@@ -83,7 +84,7 @@ end
 
 -- Generic gear lines: counts only, never a named set or piece.
 local function Gear(L)
-    L.Add(GetString(FURYSDPSTOOLSET_SETUP_GEAR), "title")
+    L.Add(S.SETUP_GEAR, "title")
     local cap = GetChampionPointsPlayerProgressionCap()
     local capped = GetPlayerChampionPointsEarned() >= cap
     local total, notGold, under, noEnchant, noTrait = 0, 0, 0, 0, 0
@@ -99,32 +100,32 @@ local function Gear(L)
         end
     end
     local lines = {
-        { notGold, FURYSDPSTOOLSET_GEAR_NOT_GOLD }, { under, FURYSDPSTOOLSET_GEAR_UNDER_LEVEL },
-        { noEnchant, FURYSDPSTOOLSET_GEAR_NO_ENCHANT }, { noTrait, FURYSDPSTOOLSET_GEAR_NO_TRAIT },
+        { notGold, S.GEAR_NOT_GOLD }, { under, S.GEAR_UNDER_LEVEL },
+        { noEnchant, S.GEAR_NO_ENCHANT }, { noTrait, S.GEAR_NO_TRAIT },
     }
     local any = false
     for _, l in ipairs(lines) do
         if l[1] > 0 then
             any = true
-            L.Add(string.format(GetString(l[2]), l[1], total), "warn")
+            L.Add(string.format(l[2], l[1], total), "warn")
         end
     end
-    if not any then L.Add(CHECK .. string.format(GetString(FURYSDPSTOOLSET_GEAR_GOOD), total), "good") end
+    if not any then L.Add(CHECK .. string.format(S.GEAR_GOOD, total), "good") end
 end
 
 local function Ready(L, empty)
-    L.Add(GetString(FURYSDPSTOOLSET_SETUP_READY), "title")
+    L.Add(S.SETUP_READY, "title")
     local food, left = DT.Report.Food()
     if food then
-        L.Add(CHECK .. string.format(GetString(FURYSDPSTOOLSET_SETUP_FOOD), food, Left(left)), "good")
+        L.Add(CHECK .. string.format(S.SETUP_FOOD, food, Left(left)), "good")
     else
-        L.Add(GetString(FURYSDPSTOOLSET_SETUP_NO_FOOD), "warn")
+        L.Add(S.SETUP_NO_FOOD, "warn")
     end
     local mundus = DT.Report.Mundus()
     if #mundus > 0 then
-        L.Add(CHECK .. string.format(GetString(FURYSDPSTOOLSET_SETUP_MUNDUS), table.concat(mundus, ", ")), "good")
+        L.Add(CHECK .. string.format(S.SETUP_MUNDUS, table.concat(mundus, ", ")), "good")
     else
-        L.Add(GetString(FURYSDPSTOOLSET_SETUP_NO_MUNDUS), "warn")
+        L.Add(S.SETUP_NO_MUNDUS, "warn")
     end
     local charge = 100
     for _, slot in ipairs(DT.Report.WORN) do
@@ -133,17 +134,17 @@ local function Ready(L, empty)
             if maxCharges > 0 then charge = math.min(charge, zo_round(charges / maxCharges * 100)) end
         end
     end
-    L.Add((charge >= 10 and CHECK or "") .. string.format(GetString(FURYSDPSTOOLSET_SETUP_CHARGE), charge), charge >= 10 and "good" or "warn")
-    if empty > 0 then L.Add(string.format(GetString(FURYSDPSTOOLSET_SETUP_EMPTY_SLOTS), empty), "warn") end
+    L.Add((charge >= 10 and CHECK or "") .. string.format(S.SETUP_CHARGE, charge), charge >= 10 and "good" or "warn")
+    if empty > 0 then L.Add(string.format(S.SETUP_EMPTY_SLOTS, empty), "warn") end
     local cp = 0
     for index = 1, GetNumChampionDisciplines() do cp = cp + GetNumUnspentChampionPoints(GetChampionDisciplineId(index)) end
     local unspent = {
-        { GetAvailableSkillPoints(), FURYSDPSTOOLSET_SETUP_SKILL_POINTS },
-        { GetAttributeUnspentPoints(), FURYSDPSTOOLSET_SETUP_ATTRIBUTE_POINTS },
-        { cp, FURYSDPSTOOLSET_SETUP_CHAMPION_POINTS },
+        { GetAvailableSkillPoints(), S.SETUP_SKILL_POINTS },
+        { GetAttributeUnspentPoints(), S.SETUP_ATTRIBUTE_POINTS },
+        { cp, S.SETUP_CHAMPION_POINTS },
     }
     for _, u in ipairs(unspent) do
-        if u[1] > 0 then L.Add(string.format(GetString(u[2]), u[1]), "warn") end
+        if u[1] > 0 then L.Add(string.format(u[2], u[1]), "warn") end
     end
 end
 
@@ -162,7 +163,7 @@ local function Compare(L)
 end
 
 function SU.Fill(L, line)
-    L.Add(GetString(FURYSDPSTOOLSET_SETUP_INTRO), "sub", 0)
+    L.Add(S.SETUP_INTRO, "sub", 0)
     Numbers(L, line)
     local empty = Bars(L)
     Gear(L)

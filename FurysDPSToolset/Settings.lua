@@ -2,6 +2,7 @@
 -- One box per feature; inside each, what it shows, then when it shows, then its look.
 
 local DT = FurysDPSToolset
+local S, LF = LibFury:Texts("FurysDPSToolset"), LibFury:Texts("LibFury")   -- this addon's texts (lang/strings.lua) and LibFury's
 
 local panel
 -- Every switch and slider by its saved field, so Start here (Walkthrough.lua) shows the same ones.
@@ -38,7 +39,7 @@ local function Box(name, tip, groups, state)
     end
     return { type = "submenu", name = name, controls = controls,
              state = state and function() return DT.SV()[state] == true end or nil,
-             tooltip = string.format(GetString(FURYSDPSTOOLSET_BOX_TIP), name, tip) }
+             tooltip = string.format(S.BOX_TIP, name, tip) }
 end
 
 local function Off(field) return function() return not DT.SV()[field] end end
@@ -46,16 +47,16 @@ local function Off(field) return function() return not DT.SV()[field] end end
 -- The same four "when it shows" choices on every box (the same in Fury's other role toolsets).
 local function When(key)
     local off = Off(key .. "On")
-    return { heading = GetString(FURYSDPSTOOLSET_WHEN_IT_SHOWS),
-        Switch(key .. "CombatOnly", GetString(LIBFURY_W_ONLY_IN_COMBAT), GetString(FURYSDPSTOOLSET_COMBAT_ONLY_TIP), off),
-        Switch(key .. "DpsOnly", GetString(FURYSDPSTOOLSET_ONLY_DPS_ROLE), GetString(FURYSDPSTOOLSET_ONLY_DPS_ROLE_TIP), off),
-        Switch(key .. "Stay", GetString(FURYSDPSTOOLSET_STAY), GetString(FURYSDPSTOOLSET_STAY_TIP),
+    return { heading = S.WHEN_IT_SHOWS,
+        Switch(key .. "CombatOnly", LF.W_ONLY_IN_COMBAT, S.COMBAT_ONLY_TIP, off),
+        Switch(key .. "DpsOnly", S.ONLY_DPS_ROLE, S.ONLY_DPS_ROLE_TIP, off),
+        Switch(key .. "Stay", S.STAY, S.STAY_TIP,
             function() return not DT.SV()[key .. "On"] or not DT.SV()[key .. "CombatOnly"] end) }
 end
 
 local function Look(key)
-    return { heading = GetString(LIBFURY_W_LOOK),
-        Slider(key .. "Scale", GetString(LIBFURY_W_SIZE), GetString(FURYSDPSTOOLSET_SIZE_TIP), 50, 150, 5, Off(key .. "On")) }
+    return { heading = LF.W_LOOK,
+        Slider(key .. "Scale", LF.W_SIZE, S.SIZE_TIP, 50, 150, 5, Off(key .. "On")) }
 end
 
 function DT.InitSettings()
@@ -73,80 +74,80 @@ function DT.InitSettings()
 
     local alertsOff = Off("alertsOn")
     local options = {
-        { type = "description", text = GetString(FURYSDPSTOOLSET_SETTINGS_INTRO) },
-        { type = "button", name = GetString(FURYSDPSTOOLSET_START_HERE), width = "half",
-          tooltip = GetString(FURYSDPSTOOLSET_START_HERE_TIP), func = function() DT.ShowWalkthrough() end },
-        { type = "button", name = GetString(FURYSDPSTOOLSET_MOVE_BOXES), width = "half",
-          tooltip = GetString(FURYSDPSTOOLSET_MOVE_BOXES_TIP), func = function() DT.Theme.StartMoving(DT.OpenSettings) end },
-        { type = "button", name = GetString(FURYSDPSTOOLSET_FIGHTS), width = "half",
-          tooltip = GetString(FURYSDPSTOOLSET_FIGHTS_TIP), func = function() DT.ShowPage("fights") end },
-        { type = "button", name = GetString(FURYSDPSTOOLSET_DPS_TEST), width = "half",
-          tooltip = GetString(FURYSDPSTOOLSET_DPS_TEST_TIP), func = function() DT.ShowPage("test") end },
+        { type = "description", text = S.SETTINGS_INTRO },
+        { type = "button", name = S.START_HERE, width = "half",
+          tooltip = S.START_HERE_TIP, func = function() DT.ShowWalkthrough() end },
+        { type = "button", name = S.MOVE_BOXES, width = "half",
+          tooltip = S.MOVE_BOXES_TIP, func = function() DT.Theme.StartMoving(DT.OpenSettings) end },
+        { type = "button", name = S.FIGHTS, width = "half",
+          tooltip = S.FIGHTS_TIP, func = function() DT.ShowPage("fights") end },
+        { type = "button", name = S.DPS_TEST, width = "half",
+          tooltip = S.DPS_TEST_TIP, func = function() DT.ShowPage("test") end },
 
-        Box(GetString(FURYSDPSTOOLSET_WHERE_ARE_YOU), GetString(FURYSDPSTOOLSET_WHERE_ARE_YOU_TIP), {
-            { { type = "description", text = GetString(FURYSDPSTOOLSET_STEPS_INTRO) },
+        Box(S.WHERE_ARE_YOU, S.WHERE_ARE_YOU_TIP, {
+            { { type = "description", text = S.STEPS_INTRO },
               { type = "button", name = DT.STEPS[1].name, tooltip = DT.STEPS[1].text, width = "full", func = function() DT.PickStep(1) end },
               { type = "button", name = DT.STEPS[2].name, tooltip = DT.STEPS[2].text, width = "full", func = function() DT.PickStep(2) end },
               { type = "button", name = DT.STEPS[3].name, tooltip = DT.STEPS[3].text, width = "full", func = function() DT.PickStep(3) end },
-              Switch("heavyBuild", GetString(FURYSDPSTOOLSET_HEAVY_BUILD), GetString(FURYSDPSTOOLSET_HEAVY_BUILD_TIP)) },
+              Switch("heavyBuild", S.HEAVY_BUILD, S.HEAVY_BUILD_TIP) },
         }),
 
-        Box(GetString(FURYSDPSTOOLSET_ALERTS), GetString(FURYSDPSTOOLSET_ALERTS_TIP), {
-            { heading = GetString(FURYSDPSTOOLSET_WHAT_IT_SHOWS),
-              Switch("alertsOn", GetString(FURYSDPSTOOLSET_SHOW_ALERTS), GetString(FURYSDPSTOOLSET_ALERTS_TIP)),
-              Switch("alertFinisher", GetString(FURYSDPSTOOLSET_ALERT_FINISHER), GetString(FURYSDPSTOOLSET_ALERT_FINISHER_TIP), alertsOff),
-              Switch("alertOff", GetString(FURYSDPSTOOLSET_ALERT_OFF), GetString(FURYSDPSTOOLSET_ALERT_OFF_TIP), alertsOff),
-              Switch("alertUlt", GetString(LIBFURY_W_ULTIMATE_READY), GetString(FURYSDPSTOOLSET_ALERT_ULT_TIP), alertsOff),
-              Switch("alertDry", GetString(FURYSDPSTOOLSET_ALERT_DRY), GetString(FURYSDPSTOOLSET_ALERT_DRY_TIP), alertsOff),
-              Slider("dryPct", GetString(FURYSDPSTOOLSET_DRY_PCT), GetString(FURYSDPSTOOLSET_DRY_PCT_TIP), 5, 50, 5, alertsOff),
-              Switch("alertPotion", GetString(FURYSDPSTOOLSET_ALERT_POTION), GetString(FURYSDPSTOOLSET_ALERT_POTION_TIP), alertsOff) },
+        Box(S.ALERTS, S.ALERTS_TIP, {
+            { heading = S.WHAT_IT_SHOWS,
+              Switch("alertsOn", S.SHOW_ALERTS, S.ALERTS_TIP),
+              Switch("alertFinisher", S.ALERT_FINISHER, S.ALERT_FINISHER_TIP, alertsOff),
+              Switch("alertOff", S.ALERT_OFF, S.ALERT_OFF_TIP, alertsOff),
+              Switch("alertUlt", LF.W_ULTIMATE_READY, S.ALERT_ULT_TIP, alertsOff),
+              Switch("alertDry", S.ALERT_DRY, S.ALERT_DRY_TIP, alertsOff),
+              Slider("dryPct", S.DRY_PCT, S.DRY_PCT_TIP, 5, 50, 5, alertsOff),
+              Switch("alertPotion", S.ALERT_POTION, S.ALERT_POTION_TIP, alertsOff) },
             When("alerts"), Look("alerts"),
         }, "alertsOn"),
 
-        Box(GetString(LIBFURY_W_CHARACTERS), GetString(LIBFURY_CHAR_BOX_TIP), { DT.chars.Controls() }),
+        Box(LF.W_CHARACTERS, LF.CHAR_BOX_TIP, { DT.chars.Controls() }),
 
-        Box(GetString(LIBFURY_BOX_DEBUFFS), GetString(FURYSDPSTOOLSET_DEB_TIP), {
-            { heading = GetString(FURYSDPSTOOLSET_WHAT_IT_SHOWS),
-              Switch("debOn", GetString(FURYSDPSTOOLSET_SHOW_DEB), GetString(FURYSDPSTOOLSET_DEB_TIP)) },
+        Box(LF.BOX_DEBUFFS, S.DEB_TIP, {
+            { heading = S.WHAT_IT_SHOWS,
+              Switch("debOn", S.SHOW_DEB, S.DEB_TIP) },
             When("deb"), Look("deb"),
         }, "debOn"),
 
-        Box(GetString(FURYSDPSTOOLSET_FIGHTS), GetString(FURYSDPSTOOLSET_FIGHTS_TIP), {
-            { heading = GetString(FURYSDPSTOOLSET_WHAT_IT_SHOWS),
-              Switch("fightsOn", GetString(FURYSDPSTOOLSET_KEEP_FIGHTS), GetString(FURYSDPSTOOLSET_KEEP_FIGHTS_TIP)),
-              Switch("fightsBossOnly", GetString(FURYSDPSTOOLSET_BOSS_ONLY), GetString(FURYSDPSTOOLSET_BOSS_ONLY_TIP), Off("fightsOn")),
-              Switch("bossDmgOnly", GetString(FURYSDPSTOOLSET_BOSS_DMG), GetString(FURYSDPSTOOLSET_BOSS_DMG_TIP)),
-              Switch("fightsDpsOnly", GetString(FURYSDPSTOOLSET_ONLY_DPS_ROLE), GetString(FURYSDPSTOOLSET_FIGHTS_DPS_ONLY_TIP), Off("fightsOn")),
-              Slider("fightsMinSeconds", GetString(FURYSDPSTOOLSET_MIN_SECONDS), GetString(FURYSDPSTOOLSET_MIN_SECONDS_TIP), 5, 120, 5, Off("fightsOn")) },
-            { heading = GetString(FURYSDPSTOOLSET_WHEN_IT_SHOWS),
-              Switch("fightsOpen", GetString(FURYSDPSTOOLSET_OPEN_AFTER), GetString(FURYSDPSTOOLSET_OPEN_AFTER_TIP), Off("fightsOn")),
-              { type = "button", name = GetString(LIBFURY_W_DELETE_ALL_FIGHTS), tooltip = GetString(FURYSDPSTOOLSET_DELETE_FIGHTS_TIP),
-                isDangerous = true, warning = GetString(FURYSDPSTOOLSET_DELETE_FIGHTS_TIP),
+        Box(S.FIGHTS, S.FIGHTS_TIP, {
+            { heading = S.WHAT_IT_SHOWS,
+              Switch("fightsOn", S.KEEP_FIGHTS, S.KEEP_FIGHTS_TIP),
+              Switch("fightsBossOnly", S.BOSS_ONLY, S.BOSS_ONLY_TIP, Off("fightsOn")),
+              Switch("bossDmgOnly", S.BOSS_DMG, S.BOSS_DMG_TIP),
+              Switch("fightsDpsOnly", S.ONLY_DPS_ROLE, S.FIGHTS_DPS_ONLY_TIP, Off("fightsOn")),
+              Slider("fightsMinSeconds", S.MIN_SECONDS, S.MIN_SECONDS_TIP, 5, 120, 5, Off("fightsOn")) },
+            { heading = S.WHEN_IT_SHOWS,
+              Switch("fightsOpen", S.OPEN_AFTER, S.OPEN_AFTER_TIP, Off("fightsOn")),
+              { type = "button", name = LF.W_DELETE_ALL_FIGHTS, tooltip = S.DELETE_FIGHTS_TIP,
+                isDangerous = true, warning = S.DELETE_FIGHTS_TIP,
                 func = function() DT.SV().fights = {} DT.RefreshPage() end, width = "half" } },
         }, "fightsOn"),
 
-        Box(GetString(FURYSDPSTOOLSET_PLACES), GetString(FURYSDPSTOOLSET_PLACES_TIP), {
-            { { type = "button", name = GetString(FURYSDPSTOOLSET_MOVE_BOXES), tooltip = GetString(FURYSDPSTOOLSET_MOVE_BOXES_TIP),
+        Box(S.PLACES, S.PLACES_TIP, {
+            { { type = "button", name = S.MOVE_BOXES, tooltip = S.MOVE_BOXES_TIP,
                 func = function() DT.Theme.StartMoving(DT.OpenSettings) end, width = "half" },
-              { type = "button", name = GetString(FURYSDPSTOOLSET_RESET_PLACES), tooltip = GetString(FURYSDPSTOOLSET_RESET_PLACES_TIP),
+              { type = "button", name = S.RESET_PLACES, tooltip = S.RESET_PLACES_TIP,
                 func = function() DT.ResetPlaces() end, width = "half" } },
         }),
 
-        Box(GetString(FURYSDPSTOOLSET_RHYTHM), GetString(FURYSDPSTOOLSET_RHYTHM_TIP), {
-            { heading = GetString(FURYSDPSTOOLSET_WHAT_IT_SHOWS),
-              Switch("rhythmOn", GetString(FURYSDPSTOOLSET_SHOW_RHYTHM), GetString(FURYSDPSTOOLSET_RHYTHM_TIP)) },
+        Box(S.RHYTHM, S.RHYTHM_TIP, {
+            { heading = S.WHAT_IT_SHOWS,
+              Switch("rhythmOn", S.SHOW_RHYTHM, S.RHYTHM_TIP) },
             When("rhythm"), Look("rhythm"),
         }, "rhythmOn"),
 
-        Box(GetString(LIBFURY_BOX_SETS), GetString(FURYSDPSTOOLSET_SETS_TIP), {
-            { heading = GetString(FURYSDPSTOOLSET_WHAT_IT_SHOWS),
-              Switch("setsOn", GetString(FURYSDPSTOOLSET_SHOW_SETS), GetString(FURYSDPSTOOLSET_SETS_TIP)) },
+        Box(LF.BOX_SETS, S.SETS_TIP, {
+            { heading = S.WHAT_IT_SHOWS,
+              Switch("setsOn", S.SHOW_SETS, S.SETS_TIP) },
             When("sets"), Look("sets"),
         }, "setsOn"),
 
-        Box(GetString(FURYSDPSTOOLSET_KEEP_TITLE), GetString(FURYSDPSTOOLSET_KEEP_TIP), {
-            { heading = GetString(FURYSDPSTOOLSET_WHAT_IT_SHOWS),
-              Switch("keepOn", GetString(FURYSDPSTOOLSET_SHOW_KEEP), GetString(FURYSDPSTOOLSET_KEEP_TIP)) },
+        Box(S.KEEP_TITLE, S.KEEP_TIP, {
+            { heading = S.WHAT_IT_SHOWS,
+              Switch("keepOn", S.SHOW_KEEP, S.KEEP_TIP) },
             When("keep"), Look("keep"),
         }, "keepOn"),
     }

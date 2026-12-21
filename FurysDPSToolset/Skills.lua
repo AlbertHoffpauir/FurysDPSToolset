@@ -12,11 +12,12 @@
 --                        poison takes the enchant's place)
 
 local DT = FurysDPSToolset
-local S = {}
-DT.Skills = S
+local S = LibFury:Texts("FurysDPSToolset")   -- this addon's texts (lang/strings.lua)
+local SK = {}
+DT.Skills = SK
 
 local BARS = { HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }
-S.BARS = BARS
+SK.BARS = BARS
 local KEEP_MIN_MS = 8000
 local ENCHANT_CD = 4000
 local GCD_MS = 1000
@@ -31,7 +32,7 @@ local function Words(id)
     local list = words[id]
     if list then return list end
     list = {}
-    for word in string.gmatch(GetString(id), "[^,]+") do list[#list + 1] = word end
+    for word in string.gmatch(id, "[^,]+") do list[#list + 1] = word end
     words[id] = list
     return list
 end
@@ -49,7 +50,7 @@ local function Plain(text)
 end
 
 -- The ability on a slot, or 0 (scribed skills give their real ability).
-function S.SlotAbility(slot, bar)
+function SK.SlotAbility(slot, bar)
     local kind, id = GetSlotType(slot, bar), GetSlotBoundId(slot, bar)
     if kind == ACTION_TYPE_CRAFTED_ABILITY then return GetAbilityIdForCraftedAbilityId(id) end
     if kind ~= ACTION_TYPE_ABILITY then return 0 end
@@ -67,7 +68,7 @@ local function FinisherLine(low)
         local n = tonumber(num)
         if n and n >= 10 and n <= 60 then
             local around = string.sub(low, math.max(1, s - 40), math.min(#low, e + 40))
-            if HasWord(around, FURYSDPSTOOLSET_MATCH_BELOW) and HasWord(around, FURYSDPSTOOLSET_MATCH_HEALTH) then
+            if HasWord(around, S.MATCH_BELOW) and HasWord(around, S.MATCH_HEALTH) then
                 if not best or n > best then best = n end
             end
         end
@@ -118,11 +119,11 @@ local function ReadEnchants(sk)
     end
 end
 
-function S.Scan()
+function SK.Scan()
     local sk = { skills = {}, byAbility = {}, byName = {}, rows = {}, enchants = {}, ultCost = 0, ults = 0, slotted = 0 }
     for _, bar in ipairs(BARS) do
         for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
-            local id = S.SlotAbility(slot, bar)
+            local id = SK.SlotAbility(slot, bar)
             if id ~= 0 then
                 sk.slotted = sk.slotted + 1
                 local info = sk.byAbility[id]
@@ -151,7 +152,7 @@ end
 -- One shared copy for read-only users, read again only when bars or worn gear changed.
 local cache, cacheSig = nil, nil
 local sigParts = {}
-function S.Cached()
+function SK.Cached()
     local n = 0
     for _, bar in ipairs(BARS) do
         for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
@@ -163,13 +164,13 @@ function S.Cached()
     end
     for i = #sigParts, n + 1, -1 do sigParts[i] = nil end
     local sig = table.concat(sigParts, ",")
-    if not cache or sig ~= cacheSig then cache, cacheSig = S.Scan(), sig end
+    if not cache or sig ~= cacheSig then cache, cacheSig = SK.Scan(), sig end
     return cache
 end
 
 -- The weapon enchant an ability name belongs to: the enchant's own name on the item holds it
 -- (or the other way round). nil for anything else.
-function S.EnchantFor(sk, abilityName)
+function SK.EnchantFor(sk, abilityName)
     local low = zo_strlower(abilityName or "")
     if low == "" then return nil end
     for _, e in ipairs(sk.enchants) do
@@ -180,17 +181,17 @@ end
 
 -- /fdps skills: what the addon read from your bars and weapons.
 function DT.PrintSkills()
-    local sk = S.Scan()
-    DT.Msg(GetString(FURYSDPSTOOLSET_SKILLS_READ))
+    local sk = SK.Scan()
+    DT.Msg(S.SKILLS_READ)
     for _, info in ipairs(sk.skills) do
         local tags = {}
-        if info.keep then tags[#tags + 1] = string.format(GetString(FURYSDPSTOOLSET_SKILLS_KEEP), zo_round(info.dur / 1000)) end
-        if info.line then tags[#tags + 1] = string.format(GetString(FURYSDPSTOOLSET_SKILLS_FINISHER), info.line) end
-        if info.ult then tags[#tags + 1] = GetString(FURYSDPSTOOLSET_ULTIMATE) end
+        if info.keep then tags[#tags + 1] = string.format(S.SKILLS_KEEP, zo_round(info.dur / 1000)) end
+        if info.line then tags[#tags + 1] = string.format(S.SKILLS_FINISHER, info.line) end
+        if info.ult then tags[#tags + 1] = S.ULTIMATE end
         DT.Msg(info.name .. (#tags > 0 and (": " .. table.concat(tags, ", ")) or ""))
     end
-    if sk.ults > 0 then DT.Msg(string.format(GetString(FURYSDPSTOOLSET_SKILLS_ULT_COST), sk.ultCost)) end
+    if sk.ults > 0 then DT.Msg(string.format(S.SKILLS_ULT_COST, sk.ultCost)) end
     for _, e in ipairs(sk.enchants) do
-        DT.Msg(string.format(GetString(FURYSDPSTOOLSET_SKILLS_ENCHANT), e.name, DT.Theme.Fmt("%.1f", e.cd / 1000)))
+        DT.Msg(string.format(S.SKILLS_ENCHANT, e.name, DT.Theme.Fmt("%.1f", e.cd / 1000)))
     end
 end

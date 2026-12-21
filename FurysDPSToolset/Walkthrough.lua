@@ -4,6 +4,7 @@
 -- you to the settings: every choice is made right here.
 
 local DT = FurysDPSToolset
+local S, LF = LibFury:Texts("FurysDPSToolset"), LibFury:Texts("LibFury")   -- this addon's texts (lang/strings.lua) and LibFury's
 
 -- The place of the "Place your boxes" step in the list in DT.ShowWalkthrough.
 local MOVE_STEP = 9
@@ -23,7 +24,7 @@ local function O(field, suggested)
     return option
 end
 
-local function Text(id) return { type = "description", text = GetString(id) } end
+local function Text(id) return { type = "description", text = id } end
 
 local function Box(key, extra)
     local controls = { O(key .. "On") }
@@ -36,9 +37,9 @@ local function Box(key, extra)
 end
 
 local function StepWelcome()
-    return { title = GetString(FURYSDPSTOOLSET_WALK_WELCOME), note = GetString(FURYSDPSTOOLSET_WALK_NOTE_FIRST),
-        intro = GetString(FURYSDPSTOOLSET_WALK_WELCOME_INTRO),
-        controls = { Text(FURYSDPSTOOLSET_WALK_WELCOME_A), Text(FURYSDPSTOOLSET_WALK_ROLE), Text(LIBFURY_W_CLICK_NEXT_TO_START) } }
+    return { title = S.WALK_WELCOME, note = S.WALK_NOTE_FIRST,
+        intro = S.WALK_WELCOME_INTRO,
+        controls = { Text(S.WALK_WELCOME_A), Text(S.WALK_ROLE), Text(LF.W_CLICK_NEXT_TO_START) } }
 end
 
 local function StepWhere()
@@ -49,82 +50,82 @@ local function StepWhere()
         controls[#controls + 1] = { type = "description", text = step.text }
     end
     controls[#controls + 1] = O("heavyBuild")
-    return { title = GetString(FURYSDPSTOOLSET_WHERE_ARE_YOU), intro = GetString(FURYSDPSTOOLSET_WALK_STEPS_INTRO), controls = controls }
+    return { title = S.WHERE_ARE_YOU, intro = S.WALK_STEPS_INTRO, controls = controls }
 end
 
 local function StepRhythm()
-    return { title = GetString(FURYSDPSTOOLSET_RHYTHM), intro = GetString(FURYSDPSTOOLSET_GUIDE_2_A), controls = Box("rhythm") }
+    return { title = S.RHYTHM, intro = S.GUIDE_2_A, controls = Box("rhythm") }
 end
 
 local function StepKeep()
-    return { title = GetString(FURYSDPSTOOLSET_KEEP_TITLE), intro = GetString(FURYSDPSTOOLSET_GUIDE_3_A), controls = Box("keep") }
+    return { title = S.KEEP_TITLE, intro = S.GUIDE_3_A, controls = Box("keep") }
 end
 
 local function StepAlerts()
-    return { title = GetString(FURYSDPSTOOLSET_ALERTS), intro = GetString(FURYSDPSTOOLSET_GUIDE_4_A),
+    return { title = S.ALERTS, intro = S.GUIDE_4_A,
         controls = Box("alerts", { "alertFinisher", "alertOff", "alertUlt", "alertDry", "dryPct", "alertPotion" }) }
 end
 
 local function StepDebuffs()
-    return { title = GetString(LIBFURY_BOX_DEBUFFS), intro = GetString(FURYSDPSTOOLSET_DEB_TIP), controls = Box("deb") }
+    return { title = LF.BOX_DEBUFFS, intro = S.DEB_TIP, controls = Box("deb") }
 end
 
 local function StepSets()
-    return { title = GetString(LIBFURY_BOX_SETS), intro = GetString(FURYSDPSTOOLSET_SETS_TIP), controls = Box("sets") }
+    return { title = LF.BOX_SETS, intro = S.SETS_TIP, controls = Box("sets") }
 end
 
 local function StepFights()
-    return { title = GetString(FURYSDPSTOOLSET_FIGHTS), intro = GetString(FURYSDPSTOOLSET_GUIDE_5_A),
+    return { title = S.FIGHTS, intro = S.GUIDE_5_A,
         controls = { O("fightsOn"), O("fightsBossOnly"), O("bossDmgOnly"), O("fightsDpsOnly", true), O("fightsMinSeconds"), O("fightsOpen"),
-            Text(FURYSDPSTOOLSET_GUIDE_5_B) } }
+            Text(S.GUIDE_5_B) } }
 end
 
 local function StepMove()
-    return { title = GetString(FURYSDPSTOOLSET_WALK_MOVE_TITLE), intro = GetString(FURYSDPSTOOLSET_WALK_MOVE_INTRO),
+    return { title = S.WALK_MOVE_TITLE, intro = S.WALK_MOVE_INTRO,
         controls = {
-            { type = "button", name = GetString(FURYSDPSTOOLSET_MOVE_BOXES), width = "half",
-              tooltip = GetString(FURYSDPSTOOLSET_MOVE_BOXES_TIP),
+            { type = "button", name = S.MOVE_BOXES, width = "half",
+              tooltip = S.MOVE_BOXES_TIP,
               func = function()
                   walk:Hide()
                   DT.Theme.StartMoving(function() walk:Show(MOVE_STEP) end)
               end },
-            { type = "button", name = GetString(FURYSDPSTOOLSET_RESET_PLACES), width = "half",
-              tooltip = GetString(FURYSDPSTOOLSET_RESET_PLACES_TIP),
+            { type = "button", name = S.RESET_PLACES, width = "half",
+              tooltip = S.RESET_PLACES_TIP,
               func = function() DT.ResetPlaces() end },
-            Text(FURYSDPSTOOLSET_WALK_MOVE_1), Text(LIBFURY_W_2_WHEN_YOU_ARE_HAPPY_CLICK),
+            Text(S.WALK_MOVE_1), Text(LF.W_2_WHEN_YOU_ARE_HAPPY_CLICK),
         } }
 end
 
 local function StepTest()
-    return { title = GetString(FURYSDPSTOOLSET_DPS_TEST), intro = GetString(FURYSDPSTOOLSET_GUIDE_6_A),
+    return { title = S.DPS_TEST, intro = S.GUIDE_6_A,
         controls = {
-            Text(FURYSDPSTOOLSET_GUIDE_6_B), Text(FURYSDPSTOOLSET_GUIDE_6_C),
-            { type = "button", name = GetString(FURYSDPSTOOLSET_DPS_TEST), width = "half",
-              tooltip = GetString(FURYSDPSTOOLSET_DPS_TEST_TIP),
+            Text(S.GUIDE_6_B), Text(S.GUIDE_6_C),
+            { type = "button", name = S.DPS_TEST, width = "half",
+              tooltip = S.DPS_TEST_TIP,
               func = function() walk:Hide() DT.ShowPage("test") end },
         } }
 end
 
 local function StepDone()
     local parts = {
-        { "rhythmOn", GetString(FURYSDPSTOOLSET_RHYTHM) }, { "keepOn", GetString(FURYSDPSTOOLSET_KEEP_TITLE) },
-        { "alertsOn", GetString(FURYSDPSTOOLSET_ALERTS) }, { "debOn", GetString(LIBFURY_BOX_DEBUFFS) },
-        { "setsOn", GetString(LIBFURY_BOX_SETS) }, { "fightsOn", GetString(FURYSDPSTOOLSET_FIGHTS) },
+        { "rhythmOn", S.RHYTHM }, { "keepOn", S.KEEP_TITLE },
+        { "alertsOn", S.ALERTS }, { "debOn", LF.BOX_DEBUFFS },
+        { "setsOn", LF.BOX_SETS }, { "fightsOn", S.FIGHTS },
     }
-    return { title = GetString(FURYSDPSTOOLSET_WALK_DONE_TITLE), note = GetString(FURYSDPSTOOLSET_WALK_NOTE_LAST),
+    return { title = S.WALK_DONE_TITLE, note = S.WALK_NOTE_LAST,
         controls = {
             { type = "description", text = function()
                 local sv, names = DT.SV(), {}
                 for _, part in ipairs(parts) do
                     if sv[part[1]] then names[#names + 1] = part[2] end
                 end
-                if #names == 0 then return GetString(FURYSDPSTOOLSET_WALK_DONE_NONE) end
-                return string.format(GetString(FURYSDPSTOOLSET_WALK_DONE_COUNT), #names, #parts, table.concat(names, ", "))
+                if #names == 0 then return S.WALK_DONE_NONE end
+                return string.format(S.WALK_DONE_COUNT, #names, #parts, table.concat(names, ", "))
               end },
-            { type = "button", name = GetString(FURYSDPSTOOLSET_WALK_WHAT_EACH), width = "half",
-              tooltip = GetString(FURYSDPSTOOLSET_WALK_WHAT_EACH_TIP),
+            { type = "button", name = S.WALK_WHAT_EACH, width = "half",
+              tooltip = S.WALK_WHAT_EACH_TIP,
               func = function() walk:Hide() DT.ShowGuide() end },
-            Text(FURYSDPSTOOLSET_GUIDE_7_A),
+            Text(S.GUIDE_7_A),
         } }
 end
 
@@ -136,7 +137,7 @@ function DT.ShowWalkthrough()
     DT.HidePage()
     if not walk then
         walk = DT.Theme.SettingsWindow(nil, {
-            title = GetString(FURYSDPSTOOLSET_WALK_TITLE), version = DT.version,
+            title = S.WALK_TITLE, version = DT.version,
             -- MOVE_STEP (top of the file) is the place of StepMove here.
             steps = { StepWelcome(), StepWhere(), StepRhythm(), StepKeep(), StepAlerts(), StepDebuffs(), StepSets(), StepFights(), StepMove(), StepTest(), StepDone() },
         })
