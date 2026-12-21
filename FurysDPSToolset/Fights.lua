@@ -266,6 +266,7 @@ function FG.Fill(L)
     L.Add(string.format(GetString(FURYSDPSTOOLSET_FIGHT_N_OF), index, #sv.fights), "sub", 0)
     if rec.title then L.Add(rec.title, "title", 6) end
     L.Add(DT.Report.Head(rec), "good")
+    if rec.bossDmg then L.Add(GetString(FURYSDPSTOOLSET_BOSS_DMG_NOTE), "sub") end
     if rec.kept then L.Add(GetString(FURYSDPSTOOLSET_FIGHT_KEPT), "sub") end
     if rec.build then L.Add(string.format(GetString(LIBFURY_ARMORY_BUILD), rec.build), "sub") end
     local win = DT.PageWindow()

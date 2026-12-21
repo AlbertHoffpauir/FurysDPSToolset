@@ -20,7 +20,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.21.06"
+DT.version = "2026.12.21.07"
 
 local defaults = {
     welcomed = false,
@@ -58,10 +58,25 @@ local defaults = {
     alertsScale = 100,
     alertsX = 0, alertsY = -260,
 
+    -- Enemy debuffs and Set timers (2026.12.21.07: the boxes LibFury draws for every role toolset)
+    debOn = false,
+    debCombatOnly = false,
+    debDpsOnly = false,
+    debStay = false,
+    debScale = 100,
+    debX = -420, debY = -120,
+    setsOn = false,
+    setsCombatOnly = false,
+    setsDpsOnly = false,
+    setsStay = false,
+    setsScale = 100,
+    setsX = 420, setsY = -120,
+
     -- Fights
     fightsOn = false,           -- keep fights
     fightsOpen = false,         -- open the fight after it ends
     fightsBossOnly = true,
+    bossDmgOnly = false,        -- in a fight with a boss, count only the damage on bosses
     fightsDpsOnly = false,
     fightsMinSeconds = 20,
     fights = {},                -- newest first: up to 10, plus the ones you keep (up to 20)
@@ -295,10 +310,11 @@ LibFury.Roles.Register("dps", {
             if card.account == me then return { tier = card.tier, time = card.time, code = card.code, verify = "/fdps verify" } end
         end
     end,
+    check = function(code, account) return DT.Test.CheckText(code, account) end,
 })
 
 function DT.ResetPlaces()
-    for _, key in ipairs({ "alertsX", "alertsY", "keepX", "keepY", "rhythmX", "rhythmY" }) do
+    for _, key in ipairs({ "alertsX", "alertsY", "debX", "debY", "keepX", "keepY", "rhythmX", "rhythmY", "setsX", "setsY" }) do
         sv[key] = defaults[key]
     end
     DT.RefreshAll()
@@ -319,7 +335,7 @@ DT.STEPS = {
       on = { "keepOn", "alertsOn" } },
     { key = "trial",   name = GetString(LIBFURY_W_TRIALS),
       text = GetString(FURYSDPSTOOLSET_STEP_TRIALS_TEXT),
-      on = { "alertPotion" } },
+      on = { "alertPotion", "debOn", "setsOn" } },
 }
 
 function DT.PickStep(index)

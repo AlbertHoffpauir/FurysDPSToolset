@@ -406,5 +406,12 @@ FURYSDPSTOOLSET_GRAPH_NOTE = "Bars: your damage per second in each stretch of th
 FURYSDPSTOOLSET_CARD_KEEP_TIP = "Keeps this card however many newer cards come after it. Your 10 newest cards stay anyway, plus up to 5 you mark with Keep. Press again to let it go with the others.",
 FURYSDPSTOOLSET_CARD_KEPT = "Kept. It stays until you let it go.",
 FURYSDPSTOOLSET_CARD_KEPT_FULL = "You already keep %d cards. Let one go first.",
+FURYSDPSTOOLSET_SHOW_DEB = "Show the enemy debuffs box",
+FURYSDPSTOOLSET_DEB_TIP = "The boss and your current target, each with the enemy's name and the seconds left on each Major and Minor debuff and on yours. A green row is from you, gold has under 3 seconds left. The game hides some effects other players apply, so a few rows may show only your own. With more than one of Fury's role toolsets installed, this box shows once.",
+FURYSDPSTOOLSET_SHOW_SETS = "Show the set timers box",
+FURYSDPSTOOLSET_SETS_TIP = "A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again, counted from the last time the game showed it fire. Nothing to set up: what you wear decides what shows. On a non-English game client the cooldown can't be read, so the line shows how long ago the set last fired. With more than one of Fury's role toolsets installed, this box shows once.",
+FURYSDPSTOOLSET_BOSS_DMG = "Count only damage on bosses",
+FURYSDPSTOOLSET_BOSS_DMG_TIP = "In a fight with a boss, every number (DPS, the boxes, the fight, both sheets) counts only your damage on bosses. A fight with no boss counts everything, and so does the DPS test on the dummy.",
+FURYSDPSTOOLSET_BOSS_DMG_NOTE = "Only damage on bosses is counted in this fight.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

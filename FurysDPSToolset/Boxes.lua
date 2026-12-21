@@ -217,3 +217,21 @@ function DT.RefreshBoxes()
     Update()
 end
 DT.OnRefresh(DT.RefreshBoxes)
+
+------------------------------------------------------------------------------
+-- Enemy debuffs and Set timers (2026.12.21.07): drawn by LibFury.RoleBox, the piece Fury's role
+-- toolsets share, so with more than one toolset installed each box shows once. Nothing here
+-- listens or runs while its switch is off.
+------------------------------------------------------------------------------
+local function RoleBox(make, key, name)
+    DT.OnRefresh(make({
+        name = NAME .. name, role = "dps", T = DT.Theme,
+        on = function() return DT.SV()[key .. "On"] == true end,
+        when = function() return Shown(key) end,
+        moving = function() return DT.SV().moving == true end,
+        makeBox = function(control) return DT.MakeBox(control, key .. "X", key .. "Y", key .. "Scale") end,
+        label = DT.Label,
+    }))
+end
+RoleBox(LibFury.RoleBox.Debuffs, "deb", "Debuffs")
+RoleBox(LibFury.RoleBox.Sets, "sets", "Sets")

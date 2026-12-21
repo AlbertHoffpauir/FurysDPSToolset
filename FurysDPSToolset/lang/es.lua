@@ -405,5 +405,12 @@ FURYSDPSTOOLSET_GRAPH_NOTE = "Barras: tu daño por segundo en cada tramo del com
 FURYSDPSTOOLSET_CARD_KEEP_TIP = "Conserva esta tarjeta sin importar cuántas tarjetas nuevas lleguen después. Tus 10 tarjetas más recientes se quedan de todos modos, más hasta 5 que marques con Conservar. Pulsa otra vez para dejar que se vaya con las demás.",
 FURYSDPSTOOLSET_CARD_KEPT = "Conservada. Se queda hasta que la sueltes.",
 FURYSDPSTOOLSET_CARD_KEPT_FULL = "Ya conservas %d tarjetas. Suelta una primero.",
+FURYSDPSTOOLSET_SHOW_DEB = "Mostrar el cuadro de desventajas enemigas",
+FURYSDPSTOOLSET_DEB_TIP = "El jefe y tu objetivo actual, cada uno con el nombre del enemigo y los segundos que quedan de cada perjuicio mayor y menor y de los tuyos. Una fila verde es tuya, la dorada tiene menos de 3 segundos. El juego oculta algunos efectos que aplican otros jugadores, así que algunas filas pueden mostrar solo los tuyos. Con más de uno de los toolsets de rol de Fury instalados, este cuadro se muestra una sola vez.",
+FURYSDPSTOOLSET_SHOW_SETS = "Mostrar el cuadro de temporizadores de conjunto",
+FURYSDPSTOOLSET_SETS_TIP = "Una línea por cada conjunto que llevas cuyo bonus tiene enfriamiento: listo, o los segundos hasta que pueda activarse, contados desde la última activación que mostró el juego. Nada que configurar: lo que llevas decide. En un cliente que no está en inglés no se puede leer el enfriamiento, así que la línea muestra hace cuánto se activó. Con más de uno de los toolsets de rol de Fury instalados, este cuadro se muestra una sola vez.",
+FURYSDPSTOOLSET_BOSS_DMG = "Contar solo el daño a jefes",
+FURYSDPSTOOLSET_BOSS_DMG_TIP = "En un combate con jefe, cada número (DPS, los cuadros, el combate, las dos hojas) cuenta solo tu daño a jefes. Un combate sin jefe lo cuenta todo, igual que la prueba de DPS en el muñeco.",
+FURYSDPSTOOLSET_BOSS_DMG_NOTE = "En este combate solo se cuenta el daño a jefes.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

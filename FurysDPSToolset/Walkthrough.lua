@@ -6,7 +6,7 @@
 local DT = FurysDPSToolset
 
 -- The place of the "Place your boxes" step in the list in DT.ShowWalkthrough.
-local MOVE_STEP = 7
+local MOVE_STEP = 9
 local walk
 
 -- The same switch or slider as on the settings page (a copy that reads and writes the same
@@ -65,9 +65,17 @@ local function StepAlerts()
         controls = Box("alerts", { "alertFinisher", "alertOff", "alertUlt", "alertDry", "dryPct", "alertPotion" }) }
 end
 
+local function StepDebuffs()
+    return { title = GetString(LIBFURY_BOX_DEBUFFS), intro = GetString(FURYSDPSTOOLSET_DEB_TIP), controls = Box("deb") }
+end
+
+local function StepSets()
+    return { title = GetString(LIBFURY_BOX_SETS), intro = GetString(FURYSDPSTOOLSET_SETS_TIP), controls = Box("sets") }
+end
+
 local function StepFights()
     return { title = GetString(FURYSDPSTOOLSET_FIGHTS), intro = GetString(FURYSDPSTOOLSET_GUIDE_5_A),
-        controls = { O("fightsOn"), O("fightsBossOnly"), O("fightsDpsOnly", true), O("fightsMinSeconds"), O("fightsOpen"),
+        controls = { O("fightsOn"), O("fightsBossOnly"), O("bossDmgOnly"), O("fightsDpsOnly", true), O("fightsMinSeconds"), O("fightsOpen"),
             Text(FURYSDPSTOOLSET_GUIDE_5_B) } }
 end
 
@@ -100,7 +108,8 @@ end
 local function StepDone()
     local parts = {
         { "rhythmOn", GetString(FURYSDPSTOOLSET_RHYTHM) }, { "keepOn", GetString(FURYSDPSTOOLSET_KEEP_TITLE) },
-        { "alertsOn", GetString(FURYSDPSTOOLSET_ALERTS) }, { "fightsOn", GetString(FURYSDPSTOOLSET_FIGHTS) },
+        { "alertsOn", GetString(FURYSDPSTOOLSET_ALERTS) }, { "debOn", GetString(LIBFURY_BOX_DEBUFFS) },
+        { "setsOn", GetString(LIBFURY_BOX_SETS) }, { "fightsOn", GetString(FURYSDPSTOOLSET_FIGHTS) },
     }
     return { title = GetString(FURYSDPSTOOLSET_WALK_DONE_TITLE), note = GetString(FURYSDPSTOOLSET_WALK_NOTE_LAST),
         controls = {
@@ -122,11 +131,14 @@ end
 function DT.ShowWalkthrough()
     DT.SV().walkthroughPending = false
     DT.HideGuide()
+    -- 2026.12.21.07: Start here is see-through like every window, so the DPS Toolset window
+    -- under it showed its text between the options. It closes while Start here is open.
+    DT.HidePage()
     if not walk then
         walk = DT.Theme.SettingsWindow(nil, {
             title = GetString(FURYSDPSTOOLSET_WALK_TITLE), version = DT.version,
             -- MOVE_STEP (top of the file) is the place of StepMove here.
-            steps = { StepWelcome(), StepWhere(), StepRhythm(), StepKeep(), StepAlerts(), StepFights(), StepMove(), StepTest(), StepDone() },
+            steps = { StepWelcome(), StepWhere(), StepRhythm(), StepKeep(), StepAlerts(), StepDebuffs(), StepSets(), StepFights(), StepMove(), StepTest(), StepDone() },
         })
     end
     walk:Show(1)

@@ -405,5 +405,12 @@ FURYSDPSTOOLSET_GRAPH_NOTE = "棒: 戦闘の各区間での1秒あたりのダ�
 FURYSDPSTOOLSET_CARD_KEEP_TIP = "後からどれだけ新しいカードが来ても、このカードを残します。最新の10枚はいつも残り、さらに「残す」を付けたカードを5枚まで残せます。もう一度押すと、他のカードと同じように消えていきます。",
 FURYSDPSTOOLSET_CARD_KEPT = "残しています。外すまで消えません。",
 FURYSDPSTOOLSET_CARD_KEPT_FULL = "すでに %d 枚のカードを残しています。先に 1 枚外してください。",
+FURYSDPSTOOLSET_SHOW_DEB = "敵デバフ表示を出す",
+FURYSDPSTOOLSET_DEB_TIP = "ボスと現在のターゲットについて、敵の名前と、各メジャー・マイナーデバフおよび自分のデバフの残り秒数を表示します。緑の行は自分が付けたもの、金色は残り3秒未満です。ゲームは他のプレイヤーが付けた効果の一部を隠すため、自分の分しか表示されない行もあります。Furyのロール用ツールセットを複数入れている場合、このボックスは一度だけ表示されます。",
+FURYSDPSTOOLSET_SHOW_SETS = "セットタイマー表示を出す",
+FURYSDPSTOOLSET_SETS_TIP = "クールダウンのあるボーナスを持つ装備中のセットごとに1行: 準備完了、または再発動までの秒数（ゲームが最後に発動を示した時点から）。設定は不要で、装備が表示を決めます。英語以外のクライアントではクールダウンを読めないため、最後の発動からの経過時間を表示します。Furyのロール用ツールセットを複数入れている場合、このボックスは一度だけ表示されます。",
+FURYSDPSTOOLSET_BOSS_DMG = "ボスへのダメージだけを数える",
+FURYSDPSTOOLSET_BOSS_DMG_TIP = "ボスのいる戦闘では、すべての数値（DPS、ボックス、戦闘、2枚のシート）がボスへのダメージだけを数えます。ボスのいない戦闘とダミーでのDPSテストはすべてを数えます。",
+FURYSDPSTOOLSET_BOSS_DMG_NOTE = "この戦闘ではボスへのダメージだけを数えています。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

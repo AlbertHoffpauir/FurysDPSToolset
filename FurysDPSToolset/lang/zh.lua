@@ -405,5 +405,12 @@ FURYSDPSTOOLSET_GRAPH_NOTE = "柱：战斗每一段中你的每秒伤害。线�
 FURYSDPSTOOLSET_CARD_KEEP_TIP = "无论之后有多少新卡，都保留这张卡。你最新的 10 张卡本来就会保留，另外最多还能用“保留”标记 5 张。再按一次，它会和其他卡一样被替换掉。",
 FURYSDPSTOOLSET_CARD_KEPT = "已保留。在你取消之前一直都在。",
 FURYSDPSTOOLSET_CARD_KEPT_FULL = "你已经保留了 %d 张卡。请先取消一张。",
+FURYSDPSTOOLSET_SHOW_DEB = "显示敌人减益框",
+FURYSDPSTOOLSET_DEB_TIP = "首领和你当前的目标，各自显示敌人名称以及每个强效和弱效减益和你自己的减益的剩余秒数。绿色行来自你，金色表示剩余不到 3 秒。游戏会隐藏其他玩家施加的部分效果，所以有些行可能只显示你自己的。安装了多个 Fury 职责工具集时，这个框只显示一次。",
+FURYSDPSTOOLSET_SHOW_SETS = "显示套装计时框",
+FURYSDPSTOOLSET_SETS_TIP = "每件带冷却加成的已穿戴套装一行：就绪，或距离可再次触发的秒数（从游戏最后一次显示触发时算起）。无需设置：穿什么就显示什么。非英文客户端无法读取冷却，所以显示距离上次触发多久。安装了多个 Fury 职责工具集时，这个框只显示一次。",
+FURYSDPSTOOLSET_BOSS_DMG = "只统计对首领的伤害",
+FURYSDPSTOOLSET_BOSS_DMG_TIP = "在有首领的战斗中，所有数字（DPS、各个框、战斗、两张表）只统计你对首领的伤害。没有首领的战斗和假人上的 DPS 测试会统计全部伤害。",
+FURYSDPSTOOLSET_BOSS_DMG_NOTE = "这场战斗只统计对首领的伤害。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

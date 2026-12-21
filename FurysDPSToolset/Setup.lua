@@ -147,11 +147,26 @@ local function Ready(L, empty)
     end
 end
 
+-- Compare gear: the shared part of Fury's role toolsets (LibFury.Compare), kept per character.
+local function Compare(L)
+    local sv = DT.SV()
+    local id = GetCurrentCharacterId()
+    LibFury.Compare.Fill({ T = DT.Theme, L = L, role = "dps", name = "FurysDPSToolset_Compare",
+        parent = DT.PageWindow() and DT.PageWindow().child,
+        get = function() return sv.compare and sv.compare[id] end,
+        set = function(saved)
+            sv.compare = sv.compare or {}
+            sv.compare[id] = saved
+        end,
+        redraw = function() DT.RefreshPage() end })
+end
+
 function SU.Fill(L, line)
     L.Add(GetString(FURYSDPSTOOLSET_SETUP_INTRO), "sub", 0)
     Numbers(L, line)
     local empty = Bars(L)
     Gear(L)
+    Compare(L)
     Ready(L, empty)
 end
 

@@ -199,9 +199,20 @@ end
 -- Your damage (and your pets')
 ------------------------------------------------------------------------------
 local names = {}    -- raw ability name -> its formatted name
+local targetNames = {}   -- raw target name -> its formatted name
 local SERIES_MS, SERIES_MAX = 2000, 900   -- the graph: 2 second stretches, 30 minutes at most
 local function OnDamage(pet, result, isError, abilityName, _, _, _, _, targetName, targetType, hitValue)
     if isError or not F or hitValue <= 0 or targetType == COMBAT_UNIT_TYPE_PLAYER then return end
+    -- 2026.12.21.07 "Count only damage on bosses": in a fight with a boss, a hit on anything
+    -- else is left out of every number. A fight with no boss counts everything.
+    if F.bossNames then
+        local target = targetNames[targetName]
+        if not target then
+            target = zo_strformat("<<1>>", targetName)
+            targetNames[targetName] = target
+        end
+        if not F.bossNames[target] then return end
+    end
     local now = GetFrameTimeMilliseconds()
     F.firstHit = F.firstHit or now
     F.lastHit = now
@@ -327,6 +338,13 @@ local function Tick()
     F.bar = bar
     F.barTicks[bar] = (F.barTicks[bar] or 0) + 1
     if not F.boss and DoesUnitExist("boss1") then F.boss = true end
+    if F.boss and DT.SV().bossDmgOnly then
+        -- the bosses seen in this fight, by name (a boss that died stays on the list)
+        F.bossNames = F.bossNames or {}
+        for _, tag in ipairs(BOSS_TAGS) do
+            if DoesUnitExist(tag) then F.bossNames[zo_strformat("<<1>>", GetUnitName(tag))] = true end
+        end
+    end
     local target = DT.TargetUnit()
     if target then
         local share, max = Share(target, COMBAT_MECHANIC_FLAGS_HEALTH)
@@ -408,7 +426,7 @@ function FI.Record(endMs)
         normal = F.normal, crit = F.crit, blocked = F.blocked, shielded = F.shielded, hitsN = F.hitsN, hitsC = F.hitsC,
         casts = F.casts, lights = F.lights, heavies = F.heavies, misses = F.misses, swapMisses = F.swapMisses,
         weave = Avg(F.weaveMs, F.weaveN), longGap = F.longGap, breaks = F.breaks, lostMs = F.lostMs,
-        boss = F.boss or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax, version = DT.version,
+        boss = F.boss or nil, bossDmg = F.bossNames and true or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax, version = DT.version,
         setup = DT.Report.Snapshot(),
         series = F.series, seriesMs = SERIES_MS,
         build = LibFury.Roles.Build(),

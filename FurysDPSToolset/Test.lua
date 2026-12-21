@@ -238,7 +238,7 @@ function Q.Fill(L)
         end
     end
     -- With another role toolset installed: the newest card of every role.
-    local all = LibFury.Roles.CardLines(DT.Theme)
+    local all = LibFury.Roles.CardLines(DT.Theme, "/fdps verify")
     if all then
         L.Add(all.title, "title")
         for _, text in ipairs(all.lines) do L.Add(text) end
@@ -475,6 +475,14 @@ function Q.Verify(args)
         Say(GetString(FURYSDPSTOOLSET_VERIFY_HOW))
         return
     end
+    DT.ShowText(GetString(LIBFURY_W_VERIFY_A_CARD), GetString(FURYSDPSTOOLSET_WHAT_THE_CODE_SAYS), Q.CheckText(code, account), false)
+end
+
+-- What one code says, as text. A code for all roles ("T:.../H:.../D:...") goes to LibFury,
+-- which asks each role's toolset for its part.
+function Q.CheckText(code, account)
+    T = DT.Theme
+    if LibFury.Roles.IsAllCode(code) then return LibFury.Roles.CheckAll(code, account) end
     local card, why = ReadCode(code, account)
     local text
     if not card then
@@ -489,5 +497,5 @@ function Q.Verify(args)
             string.format(GetString(FURYSDPSTOOLSET_VERIFY_LINES), card.ok),
         }, "\n")
     end
-    DT.ShowText(GetString(LIBFURY_W_VERIFY_A_CARD), GetString(FURYSDPSTOOLSET_WHAT_THE_CODE_SAYS), text, false)
+    return text
 end

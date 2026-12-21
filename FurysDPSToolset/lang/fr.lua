@@ -405,5 +405,12 @@ FURYSDPSTOOLSET_GRAPH_NOTE = "Barres : vos dégâts par seconde sur chaque tranc
 FURYSDPSTOOLSET_CARD_KEEP_TIP = "Garde cette carte quel que soit le nombre de cartes plus récentes. Vos 10 cartes les plus récentes restent de toute façon, plus jusqu'à 5 que vous marquez avec Garder. Appuyez de nouveau pour la laisser partir avec les autres.",
 FURYSDPSTOOLSET_CARD_KEPT = "Gardée. Elle reste jusqu'à ce que vous la libériez.",
 FURYSDPSTOOLSET_CARD_KEPT_FULL = "Vous gardez déjà %d cartes. Libérez-en une d'abord.",
+FURYSDPSTOOLSET_SHOW_DEB = "Afficher la fenêtre des malus ennemis",
+FURYSDPSTOOLSET_DEB_TIP = "Le boss et votre cible actuelle, chacun avec le nom de l'ennemi et les secondes restantes de chaque affaiblissement majeur et mineur et des vôtres. Une ligne verte vient de vous, une ligne dorée a moins de 3 secondes restantes. Le jeu cache certains effets appliqués par d'autres joueurs, donc quelques lignes peuvent ne montrer que les vôtres. Avec plusieurs des toolsets de rôle de Fury installés, ce cadre ne s'affiche qu'une fois.",
+FURYSDPSTOOLSET_SHOW_SETS = "Afficher la fenêtre des minuteurs d'ensemble",
+FURYSDPSTOOLSET_SETS_TIP = "Une ligne par ensemble porté dont le bonus a un temps de recharge : prêt, ou les secondes avant qu'il puisse se déclencher, comptées depuis le dernier déclenchement montré par le jeu. Rien à configurer : ce que vous portez décide. Sur un client non anglais, le temps de recharge ne peut pas être lu, la ligne montre donc depuis quand l'ensemble s'est déclenché. Avec plusieurs des toolsets de rôle de Fury installés, ce cadre ne s'affiche qu'une fois.",
+FURYSDPSTOOLSET_BOSS_DMG = "Ne compter que les dégâts sur les boss",
+FURYSDPSTOOLSET_BOSS_DMG_TIP = "Dans un combat avec un boss, chaque chiffre (DPS, les cadres, le combat, les deux feuilles) ne compte que vos dégâts sur les boss. Un combat sans boss compte tout, comme le test DPS sur le mannequin.",
+FURYSDPSTOOLSET_BOSS_DMG_NOTE = "Seuls les dégâts sur les boss sont comptés dans ce combat.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -1,5 +1,13 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.21.07
+- New switch "Count only damage on bosses" (DPS Toolset settings > Fights, and Start here): in a fight with a boss, every number counts only your damage on bosses.
+- Start here: the DPS Toolset window no longer shows through behind the options.
+- New boxes: Enemy debuffs (the boss and your target, with the seconds left) and Set timers (your sets that have a cooldown). The same boxes as in Fury's other role toolsets; with more than one installed, each shows once.
+- Setup check: Compare gear. Save your numbers, change gear, and see what went up or down.
+- One check code: with cards in more than one role, "Your cards in every role" on the Test tab gives one code for all of them. The verify command of any Fury role toolset checks it and shows each role's part.
+- Needs LibFury 2026.12.21.21.
+
 ## 2026.12.21.06
 - Cards: a Keep button on the card. Your 10 newest cards stay as before, plus up to 5 you mark with Keep. The card also shows the Armory Toolset build it was earned with.
 - Test tab: with another Fury role toolset installed, "Your cards in every role" lists your newest card of each role with its level, date and check command. Needs LibFury 2026.12.21.17.

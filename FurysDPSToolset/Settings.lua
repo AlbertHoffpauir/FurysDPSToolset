@@ -105,10 +105,17 @@ function DT.InitSettings()
 
         Box(GetString(LIBFURY_W_CHARACTERS), GetString(LIBFURY_CHAR_BOX_TIP), { DT.chars.Controls() }),
 
+        Box(GetString(LIBFURY_BOX_DEBUFFS), GetString(FURYSDPSTOOLSET_DEB_TIP), {
+            { heading = GetString(FURYSDPSTOOLSET_WHAT_IT_SHOWS),
+              Switch("debOn", GetString(FURYSDPSTOOLSET_SHOW_DEB), GetString(FURYSDPSTOOLSET_DEB_TIP)) },
+            When("deb"), Look("deb"),
+        }, "debOn"),
+
         Box(GetString(FURYSDPSTOOLSET_FIGHTS), GetString(FURYSDPSTOOLSET_FIGHTS_TIP), {
             { heading = GetString(FURYSDPSTOOLSET_WHAT_IT_SHOWS),
               Switch("fightsOn", GetString(FURYSDPSTOOLSET_KEEP_FIGHTS), GetString(FURYSDPSTOOLSET_KEEP_FIGHTS_TIP)),
               Switch("fightsBossOnly", GetString(FURYSDPSTOOLSET_BOSS_ONLY), GetString(FURYSDPSTOOLSET_BOSS_ONLY_TIP), Off("fightsOn")),
+              Switch("bossDmgOnly", GetString(FURYSDPSTOOLSET_BOSS_DMG), GetString(FURYSDPSTOOLSET_BOSS_DMG_TIP)),
               Switch("fightsDpsOnly", GetString(FURYSDPSTOOLSET_ONLY_DPS_ROLE), GetString(FURYSDPSTOOLSET_FIGHTS_DPS_ONLY_TIP), Off("fightsOn")),
               Slider("fightsMinSeconds", GetString(FURYSDPSTOOLSET_MIN_SECONDS), GetString(FURYSDPSTOOLSET_MIN_SECONDS_TIP), 5, 120, 5, Off("fightsOn")) },
             { heading = GetString(FURYSDPSTOOLSET_WHEN_IT_SHOWS),
@@ -130,6 +137,12 @@ function DT.InitSettings()
               Switch("rhythmOn", GetString(FURYSDPSTOOLSET_SHOW_RHYTHM), GetString(FURYSDPSTOOLSET_RHYTHM_TIP)) },
             When("rhythm"), Look("rhythm"),
         }, "rhythmOn"),
+
+        Box(GetString(LIBFURY_BOX_SETS), GetString(FURYSDPSTOOLSET_SETS_TIP), {
+            { heading = GetString(FURYSDPSTOOLSET_WHAT_IT_SHOWS),
+              Switch("setsOn", GetString(FURYSDPSTOOLSET_SHOW_SETS), GetString(FURYSDPSTOOLSET_SETS_TIP)) },
+            When("sets"), Look("sets"),
+        }, "setsOn"),
 
         Box(GetString(FURYSDPSTOOLSET_KEEP_TITLE), GetString(FURYSDPSTOOLSET_KEEP_TIP), {
             { heading = GetString(FURYSDPSTOOLSET_WHAT_IT_SHOWS),

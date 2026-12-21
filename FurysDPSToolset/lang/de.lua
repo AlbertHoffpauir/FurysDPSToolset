@@ -405,5 +405,12 @@ FURYSDPSTOOLSET_GRAPH_NOTE = "Balken: dein Schaden pro Sekunde in jedem Abschnit
 FURYSDPSTOOLSET_CARD_KEEP_TIP = "Behält diese Karte, egal wie viele neuere Karten folgen. Deine 10 neuesten Karten bleiben ohnehin, dazu bis zu 5, die du mit Behalten markierst. Erneut drücken, damit sie wieder mit den anderen verschwindet.",
 FURYSDPSTOOLSET_CARD_KEPT = "Behalten. Sie bleibt, bis du sie freigibst.",
 FURYSDPSTOOLSET_CARD_KEPT_FULL = "Du behältst bereits %d Karten. Gib zuerst eine frei.",
+FURYSDPSTOOLSET_SHOW_DEB = "Fenster für Beeinträchtigungen auf Gegnern zeigen",
+FURYSDPSTOOLSET_DEB_TIP = "Der Boss und dein aktuelles Ziel, jeweils mit dem Namen des Gegners und den übrigen Sekunden jedes größeren und kleineren Schwächungseffekts und deiner eigenen. Eine grüne Zeile stammt von dir, Gold hat weniger als 3 Sekunden übrig. Das Spiel verbirgt manche Effekte anderer Spieler, daher zeigen einige Zeilen vielleicht nur deine eigenen. Sind mehrere von Furys Rollen-Toolsets installiert, erscheint dieses Feld nur einmal.",
+FURYSDPSTOOLSET_SHOW_SETS = "Set-Timer-Fenster zeigen",
+FURYSDPSTOOLSET_SETS_TIP = "Eine Zeile für jedes getragene Set, dessen Bonus eine Abklingzeit hat: bereit oder die Sekunden, bis es wieder auslösen kann, gezählt ab dem letzten Auslösen, das das Spiel gezeigt hat. Nichts einzurichten: Was du trägst, entscheidet. Auf einem nicht englischen Client kann die Abklingzeit nicht gelesen werden, daher zeigt die Zeile, wie lange das letzte Auslösen her ist. Sind mehrere von Furys Rollen-Toolsets installiert, erscheint dieses Feld nur einmal.",
+FURYSDPSTOOLSET_BOSS_DMG = "Nur Schaden an Bossen zählen",
+FURYSDPSTOOLSET_BOSS_DMG_TIP = "In einem Kampf mit einem Boss zählt jede Zahl (DPS, die Felder, der Kampf, beide Blätter) nur deinen Schaden an Bossen. Ein Kampf ohne Boss zählt alles, ebenso der DPS-Test an der Puppe.",
+FURYSDPSTOOLSET_BOSS_DMG_NOTE = "In diesem Kampf zählt nur der Schaden an Bossen.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
