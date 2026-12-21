@@ -17,7 +17,7 @@ It never tells you which skill or set to use. It shows what you did with your ow
 You need these free libraries. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.08 or newer). It holds the look, pop-ups, settings windows and the fight reader that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.13 or newer). It holds the look, pop-ups, settings windows and the fight reader that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
@@ -26,7 +26,7 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 
 1. Install the addon and the libraries, then start the game.
 2. Type `/fdps` in chat and press Enter. The DPS Toolset window opens, and the first time **Start here** opens over it: a walkthrough in its own window, one part per step, with the real switches in it.
-3. On **Where are you?**, pick **Starting out**, **Dungeons** or **Trials**, or turn on each part yourself in the steps after it.
+3. On **Where are you?**, pick **Starting out**, **Dungeons** or **Trials**. Your pick turns nothing on. It marks the switches that fit that step as (suggested) in the steps after it, and you turn on the ones you want.
 4. On **Place your boxes**, click **Move my boxes** and drag each box where you like it.
 5. Go hit something.
 
@@ -49,7 +49,7 @@ Five tabs.
 
 - **Overview**: your role, what your bars hold, which parts are on, your last fight and your last card.
 - **Setup check**: your penetration against the enemy's armor, your critical damage against the cap, what the addon read from your bars and weapons, generic gear lines (pieces that can still be upgraded to gold, pieces under your level, missing enchants or traits) and whether you are ready (food, mundus stone, weapon charge, empty slots, unspent points).
-- **Fights**: the newest 10 fights, each with its six lines, what to fix and its two sheets.
+- **Fights**: the newest 10 fights, each with a graph of its damage, its six lines, what to fix and its two sheets. **Keep** holds a fight past the newest 10 (up to 20), **Name** gives it a name, **Post** puts one line in chat, **Delete** removes it.
 - **Test**: the DPS test and your cards.
 - **Learn**: what damage guides agree on, the growth path, and short Why cards behind the numbers.
 
@@ -60,6 +60,10 @@ Five tabs.
 - **Alerts.** Finisher now, an effect is off, ultimate ready, running dry, potion ready. Each has its own switch.
 
 Every box has the same switches: only in combat, only when my group role is Damage, stay up after a fight, and size.
+
+## With Tank Toolset or Healer Toolset
+
+Each toolset works alone. When two or more are installed, a row of role tabs sits above each toolset window, so one click takes you from the DPS window to the tank or healer one. Next to it is **Follow my group role**: with it on, the boxes of each toolset show only while your group role is that role. All of them read the fight once, through LibFury.
 
 ## The two sheets
 
