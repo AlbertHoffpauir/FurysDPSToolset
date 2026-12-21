@@ -61,11 +61,11 @@ Cinco pestañas.
 - **Lo que mantienes.** Cada efecto de tus barras que dura 8 segundos o más, con los segundos que quedan desde tu último lanzamiento. Se pone rojo cuando el efecto se ha caído.
 - **Alertas.** Remate ahora, un efecto se cayó, habilidad máxima lista, te quedas sin recursos, poción lista. Cada una tiene su propio interruptor.
 
-Todos los cuadros tienen los mismos interruptores: solo en combate, solo cuando mi rol de grupo es Daño, dejarlo a la vista tras un combate, y tamaño.
+Todos los cuadros tienen los mismos interruptores: solo en combate, solo cuando mi rol de grupo es Daño, dejarlo a la vista tras un combate, y tamaño. Los ajustes también tienen un cuadro **Personajes**: todos tus personajes comparten los ajustes, o este personaje tiene los suyos. Las tarjetas siguen compartidas.
 
 ## Con Tank Toolset o Healer Toolset
 
-Cada toolset funciona solo. Cuando hay dos o más instalados, una fila de pestañas de rol se coloca encima de cada ventana de toolset, así que un clic te lleva de la ventana de DPS a la de tanque o sanador. Al lado está **Seguir mi rol de grupo**: activado, los cuadros de cada toolset solo se muestran mientras tu rol de grupo sea ese rol. Todos leen el combate una sola vez, a través de LibFury.
+Cada toolset funciona solo. Cuando hay dos o más instalados, una fila de pestañas de rol se coloca encima de cada ventana de toolset, así que un clic te lleva de la ventana de DPS a la de tanque o sanador. Al lado está **Seguir mi rol de grupo**: activado, los cuadros de cada toolset solo se muestran mientras tu rol de grupo sea ese rol. Todos leen el combate una sola vez, a través de LibFury. La pestaña Combates también muestra lo que los otros toolsets guardaron del mismo combate, así que un jugador de daño que muere ve el repaso de muertes del sanador. Un combate y una tarjeta recuerdan qué configuración de Armory Toolset estaba cargada.
 
 ## Las dos hojas
 
@@ -85,7 +85,7 @@ Un nivel necesita tanto su daño como sus líneas de juego:
 - **Avanzado**: 110.000 DPS y 4 de las 6 líneas en su meta.
 - **Experto**: 150.000 DPS y todas las líneas en su meta.
 
-Aprobar te da una **Tarjeta de Cualificación de DPS** con un código de comprobación. **Copiar para Discord** da un mensaje para pegar. Cualquiera con el addon puede comprobar una tarjeta con `/fdps verify CODE @account`.
+Aprobar te da una **Tarjeta de Cualificación de DPS** con un código de comprobación. **Copiar para Discord** da un mensaje para pegar. Cualquiera con el addon puede comprobar una tarjeta con `/fdps verify CODE @account`. **Conservar** en una tarjeta la guarda: tus 10 tarjetas más recientes se quedan de todos modos, más hasta 5 que marques con Conservar. Con Tank Toolset o Healer Toolset instalado, la pestaña Examen también lista tu tarjeta más reciente en cada rol.
 
 ## Comandos
 

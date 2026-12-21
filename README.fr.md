@@ -61,11 +61,11 @@ Cinq onglets.
 - **Ce que vous maintenez.** Chaque effet de vos barres qui dure 8 secondes ou plus, avec les secondes restantes depuis votre dernier lancement. Il devient rouge quand l'effet est tombé.
 - **Alertes.** Coup de grâce maintenant, un effet est tombé, ultime prêt, ressources presque vides, potion prête. Chacune a sa propre option.
 
-Chaque cadre a les mêmes options : seulement en combat, seulement quand mon rôle de groupe est Dégâts, rester affiché après un combat, et taille.
+Chaque cadre a les mêmes options : seulement en combat, seulement quand mon rôle de groupe est Dégâts, rester affiché après un combat, et taille. Les réglages ont aussi un cadre **Personnages** : tous vos personnages partagent les réglages, ou ce personnage reçoit les siens. Les cartes restent partagées.
 
 ## Avec Tank Toolset ou Healer Toolset
 
-Chaque toolset fonctionne seul. Quand deux ou plus sont installés, une rangée d'onglets de rôle se place au-dessus de chaque fenêtre de toolset : un clic vous mène de la fenêtre DPS à celle du tank ou du soigneur. À côté se trouve **Suivre mon rôle de groupe** : activé, les cadres de chaque toolset ne s'affichent que tant que votre rôle de groupe est ce rôle. Tous lisent le combat une seule fois, par LibFury.
+Chaque toolset fonctionne seul. Quand deux ou plus sont installés, une rangée d'onglets de rôle se place au-dessus de chaque fenêtre de toolset : un clic vous mène de la fenêtre DPS à celle du tank ou du soigneur. À côté se trouve **Suivre mon rôle de groupe** : activé, les cadres de chaque toolset ne s'affichent que tant que votre rôle de groupe est ce rôle. Tous lisent le combat une seule fois, par LibFury. L'onglet Combats montre aussi ce que les autres toolsets ont gardé sur le même combat : un joueur de dégâts qui meurt voit l'analyse des morts du soigneur. Un combat et une carte retiennent quel build Armory Toolset était chargé.
 
 ## Les deux feuilles
 
@@ -85,7 +85,7 @@ Un niveau demande à la fois ses dégâts et ses lignes de jeu :
 - **Avancé** : 110 000 DPS et 4 des 6 lignes à leur objectif.
 - **Expert** : 150 000 DPS et chaque ligne à son objectif.
 
-Réussir vous donne une **Carte de qualification DPS** avec un code de vérification. **Copier pour Discord** donne un message à coller. Toute personne ayant l'addon peut vérifier une carte avec `/fdps verify CODE @account`.
+Réussir vous donne une **Carte de qualification DPS** avec un code de vérification. **Copier pour Discord** donne un message à coller. Toute personne ayant l'addon peut vérifier une carte avec `/fdps verify CODE @account`. **Garder** sur une carte la conserve : vos 10 cartes les plus récentes restent de toute façon, plus jusqu'à 5 que vous marquez avec Garder. Avec Tank Toolset ou Healer Toolset installé, l'onglet Test liste aussi votre carte la plus récente dans chaque rôle.
 
 ## Commandes
 

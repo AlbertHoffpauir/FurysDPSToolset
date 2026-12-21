@@ -59,11 +59,11 @@ Five tabs.
 - **What you keep up.** Every effect on your bars that lasts 8 seconds or longer, with the seconds left since you last cast it. It turns red when the effect is off.
 - **Alerts.** Finisher now, an effect is off, ultimate ready, running dry, potion ready. Each has its own switch.
 
-Every box has the same switches: only in combat, only when my group role is Damage, stay up after a fight, and size.
+Every box has the same switches: only in combat, only when my group role is Damage, stay up after a fight, and size. The settings also have a **Characters** box: all your characters share the settings, or this character gets its own. Cards stay shared.
 
 ## With Tank Toolset or Healer Toolset
 
-Each toolset works alone. When two or more are installed, a row of role tabs sits above each toolset window, so one click takes you from the DPS window to the tank or healer one. Next to it is **Follow my group role**: with it on, the boxes of each toolset show only while your group role is that role. All of them read the fight once, through LibFury.
+Each toolset works alone. When two or more are installed, a row of role tabs sits above each toolset window, so one click takes you from the DPS window to the tank or healer one. Next to it is **Follow my group role**: with it on, the boxes of each toolset show only while your group role is that role. All of them read the fight once, through LibFury. The Fights tab also shows what the other toolsets saved about the same fight, so a damage dealer who dies sees the healer's death review. A fight and a card remember which Armory Toolset build was loaded.
 
 ## The two sheets
 
@@ -83,7 +83,7 @@ A level needs both its damage and its play lines:
 - **Advanced**: 110,000 DPS and 4 of the 6 lines at their aim.
 - **Expert**: 150,000 DPS and every line at its aim.
 
-Passing gives you a **DPS Qualification Card** with a check code. **Copy for Discord** gives one post to paste. Anyone with the addon can check a card with `/fdps verify CODE @account`.
+Passing gives you a **DPS Qualification Card** with a check code. **Copy for Discord** gives one post to paste. Anyone with the addon can check a card with `/fdps verify CODE @account`. **Keep** on a card holds it: your 10 newest cards stay anyway, plus up to 5 you mark with Keep. With Tank Toolset or Healer Toolset installed, the Test tab also lists your newest card in every role.
 
 ## Commands
 

@@ -61,11 +61,11 @@ Fünf Reiter.
 - **Was du aufrechterhältst.** Jeder Effekt auf deinen Leisten, der 8 Sekunden oder länger hält, mit den verbleibenden Sekunden seit deinem letzten Wirken. Er wird rot, wenn der Effekt aus ist.
 - **Alarme.** Finisher jetzt, ein Effekt ist aus, ultimative Fähigkeit bereit, Ressourcen gehen aus, Trank bereit. Jeder hat seinen eigenen Schalter.
 
-Jede Box hat dieselben Schalter: nur im Kampf, nur wenn meine Gruppenrolle Schaden ist, nach einem Kampf stehen lassen und Größe.
+Jede Box hat dieselben Schalter: nur im Kampf, nur wenn meine Gruppenrolle Schaden ist, nach einem Kampf stehen lassen und Größe. In den Einstellungen gibt es außerdem eine Box **Charaktere**: Alle deine Charaktere teilen die Einstellungen, oder dieser Charakter bekommt eigene. Karten bleiben geteilt.
 
 ## Mit Tank Toolset oder Healer Toolset
 
-Jedes Toolset arbeitet allein. Sind zwei oder mehr installiert, sitzt über jedem Toolset-Fenster eine Reihe von Rollenreitern, sodass ein Klick dich vom DPS-Fenster zum Tank- oder Heilerfenster bringt. Daneben steht **Meiner Gruppenrolle folgen**: Ist es an, zeigen sich die Boxen jedes Toolsets nur, solange deine Gruppenrolle diese Rolle ist. Alle lesen den Kampf einmal, über LibFury.
+Jedes Toolset arbeitet allein. Sind zwei oder mehr installiert, sitzt über jedem Toolset-Fenster eine Reihe von Rollenreitern, sodass ein Klick dich vom DPS-Fenster zum Tank- oder Heilerfenster bringt. Daneben steht **Meiner Gruppenrolle folgen**: Ist es an, zeigen sich die Boxen jedes Toolsets nur, solange deine Gruppenrolle diese Rolle ist. Alle lesen den Kampf einmal, über LibFury. Der Reiter Kämpfe zeigt außerdem, was die anderen Toolsets zum selben Kampf gespeichert haben, sodass ein Schadensausteiler, der stirbt, den Todesrückblick des Heilers sieht. Ein Kampf und eine Karte merken sich, welcher Armory-Toolset-Build geladen war.
 
 ## Die zwei Blätter
 
@@ -85,7 +85,7 @@ Eine Stufe braucht sowohl ihren Schaden als auch ihre Spielzeilen:
 - **Fortgeschritten**: 110.000 DPS und 4 der 6 Zeilen am Ziel.
 - **Experte**: 150.000 DPS und jede Zeile am Ziel.
 
-Wer besteht, bekommt eine **DPS-Qualifikationskarte** mit einem Prüfcode. **Für Discord kopieren** gibt einen Beitrag zum Einfügen. Jeder mit dem Addon kann eine Karte mit `/fdps verify CODE @account` prüfen.
+Wer besteht, bekommt eine **DPS-Qualifikationskarte** mit einem Prüfcode. **Für Discord kopieren** gibt einen Beitrag zum Einfügen. Jeder mit dem Addon kann eine Karte mit `/fdps verify CODE @account` prüfen. **Behalten** auf einer Karte hält sie fest: Deine 10 neuesten Karten bleiben ohnehin, dazu bis zu 5, die du mit Behalten markierst. Ist Tank Toolset oder Healer Toolset installiert, listet der Reiter Test außerdem deine neueste Karte in jeder Rolle.
 
 ## Befehle
 
