@@ -402,5 +402,8 @@ FURYSDPSTOOLSET_FIGHT_KEPT = "残しています。削除するまで消えま�
 FURYSDPSTOOLSET_FIGHT_KEPT_FULL = "すでに %d 件の戦闘を残しています。先に 1 件削除してください。",
 FURYSDPSTOOLSET_GRAPH_TITLE = "戦闘中のダメージ",
 FURYSDPSTOOLSET_GRAPH_NOTE = "棒: 戦闘の各区間での1秒あたりのダメージ。線: その時点までのDPS。",
+FURYSDPSTOOLSET_CARD_KEEP_TIP = "後からどれだけ新しいカードが来ても、このカードを残します。最新の10枚はいつも残り、さらに「残す」を付けたカードを5枚まで残せます。もう一度押すと、他のカードと同じように消えていきます。",
+FURYSDPSTOOLSET_CARD_KEPT = "残しています。外すまで消えません。",
+FURYSDPSTOOLSET_CARD_KEPT_FULL = "すでに %d 枚のカードを残しています。先に 1 枚外してください。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

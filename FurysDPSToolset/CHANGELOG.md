@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.21.06
+- Cards: a Keep button on the card. Your 10 newest cards stay as before, plus up to 5 you mark with Keep. The card also shows the Armory Toolset build it was earned with.
+- Test tab: with another Fury role toolset installed, "Your cards in every role" lists your newest card of each role with its level, date and check command. Needs LibFury 2026.12.21.17.
+
 ## 2026.12.21.05
 - One fight, every side: with Tank Toolset or Healer Toolset installed, the Fights tab also shows what they saved about the same fight (a damage dealer who dies sees the healer's death review), and they show your six lines.
 - Characters: a new settings box. All characters share the settings (as before) or this character gets its own. Cards stay shared.

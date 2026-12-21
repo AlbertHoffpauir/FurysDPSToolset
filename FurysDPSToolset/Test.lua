@@ -19,6 +19,22 @@ local TICK = 500
 local DUMMY_LOW, DUMMY_HIGH = 20500000, 21500000   -- the trial dummy's 21 million health
 local KILL_SHARE = 0.99
 local KEEP_CARDS = 10
+
+-- Which cards stay: the 10 newest, plus up to 5 you marked with Keep.
+local KEEP_MARKED = 5
+local function TrimCards(cards)
+    local plain = 0
+    for index = 1, #cards do
+        if not cards[index].kept then plain = plain + 1 end
+    end
+    for index = #cards, 1, -1 do
+        if plain <= KEEP_CARDS then break end
+        if not cards[index].kept then
+            table.remove(cards, index)
+            plain = plain - 1
+        end
+    end
+end
 local YES = "|t18:18:/esoui/art/cadwell/check.dds|t"
 local NO = "|t18:18:/esoui/art/buttons/decline_up.dds|t"
 
@@ -221,6 +237,12 @@ function Q.Fill(L)
             DT.Sheets.FixLines(L, lastRec)
         end
     end
+    -- With another role toolset installed: the newest card of every role.
+    local all = LibFury.Roles.CardLines(DT.Theme)
+    if all then
+        L.Add(all.title, "title")
+        for _, text in ipairs(all.lines) do L.Add(text) end
+    end
 end
 
 function Q.CanStart() return AllPass(Q.Checks()) and not run end
@@ -325,7 +347,7 @@ local function OnFightEnd(rec)
     card.code = MakeCode(card)
     rec.code = card.code
     table.insert(sv.cards, 1, card)
-    while #sv.cards > KEEP_CARDS do table.remove(sv.cards) end
+    TrimCards(sv.cards)
     local text = string.format(GetString(FURYSDPSTOOLSET_PASSED_TIER), TIERS[tier], T.Num(zo_round(rec.dps)))
     lastResult = { { text = text, kind = "good" } }
     Say(text)
@@ -362,6 +384,7 @@ local function FillCard()
     cardWin.prev:SetEnabled(shownCard < #cards)
     cardWin.next:SetEnabled(shownCard > 1)
     for _, button in ipairs(cardWin.needCard) do button:SetEnabled(card ~= nil) end
+    cardWin.keep:SetText(GetString(card and card.kept and FURYSDPSTOOLSET_FIGHT_UNKEEP or FURYSDPSTOOLSET_FIGHT_KEEP))
     if not card then
         L.Add(GetString(FURYSDPSTOOLSET_NO_CARDS), "sub")
         L.Done()
@@ -370,6 +393,8 @@ local function FillCard()
     local rec = card.rec
     L.Add(string.format(GetString(FURYSDPSTOOLSET_CARD_LEVEL), TIERS[card.tier], card.number), "good")
     L.Add(string.format("%s · %s · %s", card.account, card.character, DT.Theme.DateTime(card.time)), "sub")
+    if card.kept then L.Add(GetString(FURYSDPSTOOLSET_CARD_KEPT), "sub") end
+    if card.build then L.Add(string.format(GetString(LIBFURY_ARMORY_BUILD), card.build), "sub") end
     L.Add(string.format(GetString(FURYSDPSTOOLSET_CARD_DPS), Num(zo_round(card.dps)), DT.Clock(card.ms), rec.target or ""), "warn", 12)
     local function Mark(yes) return (yes and YES or NO) .. " " end
     L.Add(string.format(GetString(FURYSDPSTOOLSET_CARD_BASIC), Num(AIM.dps[1])), "title")
@@ -390,7 +415,7 @@ end
 function Q.ShowCard(index)
     T = DT.Theme
     if not cardWin then
-        cardWin = DT.NewWindow(NAME .. "Card", 620, 760, GetString(FURYSDPSTOOLSET_CARD_TITLE), 64)
+        cardWin = DT.NewWindow(NAME .. "Card", 760, 760, GetString(FURYSDPSTOOLSET_CARD_TITLE), 64)
         T.Paint(cardWin:GetNamedChild("Title"), T.GOLD)
         local function Card() return SV().cards[shownCard] end
         local function Button(suffix, text, tip, width, onClick, after)
@@ -414,7 +439,27 @@ function Q.ShowCard(index)
             function() shownCard = shownCard + 1; FillCard() end, copy)
         cardWin.next = Button("Next", GetString(FURYSDPSTOOLSET_NEWER), GetString(FURYSDPSTOOLSET_NEWER_CARD_TIP), 90,
             function() shownCard = shownCard - 1; FillCard() end, cardWin.prev)
-        cardWin.needCard = { one, two, copy }
+        -- Keep: this card stays however many newer ones come (up to 5 kept).
+        cardWin.keep = Button("Keep", GetString(FURYSDPSTOOLSET_FIGHT_KEEP), GetString(FURYSDPSTOOLSET_CARD_KEEP_TIP), 130, function()
+            local card = Card()
+            if not card then return end
+            if card.kept then
+                card.kept = nil
+                TrimCards(SV().cards)
+            else
+                local kept = 0
+                for _, other in ipairs(SV().cards) do
+                    if other.kept then kept = kept + 1 end
+                end
+                if kept >= KEEP_MARKED then
+                    Say(string.format(GetString(FURYSDPSTOOLSET_CARD_KEPT_FULL), KEEP_MARKED))
+                    return
+                end
+                card.kept = true
+            end
+            FillCard()
+        end, cardWin.next)
+        cardWin.needCard = { one, two, copy, cardWin.keep }
     end
     shownCard = index or 1
     FillCard()

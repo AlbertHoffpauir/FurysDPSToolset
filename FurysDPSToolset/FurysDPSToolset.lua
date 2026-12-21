@@ -20,7 +20,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.21.05"
+DT.version = "2026.12.21.06"
 
 local defaults = {
     welcomed = false,
@@ -288,6 +288,13 @@ LibFury.Roles.Register("dps", {
     -- One fight, every side: this toolset's lines about a saved fight, for the other toolsets.
     fight = function(from, to) return DT.Fights.Side(from, to) end,
     open = function(from, to) return DT.Fights.Open(from, to) end,
+    -- The newest card of the account that is logged in, for "Your cards in every role".
+    card = function()
+        local me = GetDisplayName()
+        for _, card in ipairs(DT.SV().cards) do
+            if card.account == me then return { tier = card.tier, time = card.time, code = card.code, verify = "/fdps verify" } end
+        end
+    end,
 })
 
 function DT.ResetPlaces()

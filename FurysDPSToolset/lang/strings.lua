@@ -403,5 +403,8 @@ FURYSDPSTOOLSET_FIGHT_KEPT = "Kept. It stays until you delete it.",
 FURYSDPSTOOLSET_FIGHT_KEPT_FULL = "You already keep %d fights. Delete one first.",
 FURYSDPSTOOLSET_GRAPH_TITLE = "Damage over the fight",
 FURYSDPSTOOLSET_GRAPH_NOTE = "Bars: your damage per second in each stretch of the fight. Line: your DPS up to that moment.",
+FURYSDPSTOOLSET_CARD_KEEP_TIP = "Keeps this card however many newer cards come after it. Your 10 newest cards stay anyway, plus up to 5 you mark with Keep. Press again to let it go with the others.",
+FURYSDPSTOOLSET_CARD_KEPT = "Kept. It stays until you let it go.",
+FURYSDPSTOOLSET_CARD_KEPT_FULL = "You already keep %d cards. Let one go first.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

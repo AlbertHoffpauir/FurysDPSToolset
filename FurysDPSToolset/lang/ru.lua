@@ -402,5 +402,8 @@ FURYSDPSTOOLSET_FIGHT_KEPT = "Сохранён. Останется, пока в�
 FURYSDPSTOOLSET_FIGHT_KEPT_FULL = "Вы уже сохранили %d боёв. Сначала удалите один.",
 FURYSDPSTOOLSET_GRAPH_TITLE = "Урон в ходе боя",
 FURYSDPSTOOLSET_GRAPH_NOTE = "Столбцы: ваш урон в секунду на каждом отрезке боя. Линия: ваш DPS к этому моменту.",
+FURYSDPSTOOLSET_CARD_KEEP_TIP = "Сохраняет эту карточку, сколько бы новых карточек ни появилось после неё. Ваши 10 последних карточек остаются в любом случае, плюс до 5, отмеченных кнопкой «Сохранить». Нажмите ещё раз, чтобы она уходила вместе с остальными.",
+FURYSDPSTOOLSET_CARD_KEPT = "Сохранена. Останется, пока вы её не отпустите.",
+FURYSDPSTOOLSET_CARD_KEPT_FULL = "Вы уже сохранили %d карточек. Сначала отпустите одну.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

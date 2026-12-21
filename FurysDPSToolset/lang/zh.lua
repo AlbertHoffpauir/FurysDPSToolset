@@ -402,5 +402,8 @@ FURYSDPSTOOLSET_FIGHT_KEPT = "已保留。在你删除之前一直都在。",
 FURYSDPSTOOLSET_FIGHT_KEPT_FULL = "你已经保留了 %d 场战斗。请先删除一场。",
 FURYSDPSTOOLSET_GRAPH_TITLE = "战斗中的伤害",
 FURYSDPSTOOLSET_GRAPH_NOTE = "柱：战斗每一段中你的每秒伤害。线：到那一刻为止你的 DPS。",
+FURYSDPSTOOLSET_CARD_KEEP_TIP = "无论之后有多少新卡，都保留这张卡。你最新的 10 张卡本来就会保留，另外最多还能用“保留”标记 5 张。再按一次，它会和其他卡一样被替换掉。",
+FURYSDPSTOOLSET_CARD_KEPT = "已保留。在你取消之前一直都在。",
+FURYSDPSTOOLSET_CARD_KEPT_FULL = "你已经保留了 %d 张卡。请先取消一张。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

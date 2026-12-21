@@ -402,5 +402,8 @@ FURYSDPSTOOLSET_FIGHT_KEPT = "Gardé. Il reste jusqu'à ce que vous le supprimie
 FURYSDPSTOOLSET_FIGHT_KEPT_FULL = "Vous gardez déjà %d combats. Supprimez-en un d'abord.",
 FURYSDPSTOOLSET_GRAPH_TITLE = "Dégâts au fil du combat",
 FURYSDPSTOOLSET_GRAPH_NOTE = "Barres : vos dégâts par seconde sur chaque tranche du combat. Ligne : votre DPS jusqu'à ce moment.",
+FURYSDPSTOOLSET_CARD_KEEP_TIP = "Garde cette carte quel que soit le nombre de cartes plus récentes. Vos 10 cartes les plus récentes restent de toute façon, plus jusqu'à 5 que vous marquez avec Garder. Appuyez de nouveau pour la laisser partir avec les autres.",
+FURYSDPSTOOLSET_CARD_KEPT = "Gardée. Elle reste jusqu'à ce que vous la libériez.",
+FURYSDPSTOOLSET_CARD_KEPT_FULL = "Vous gardez déjà %d cartes. Libérez-en une d'abord.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

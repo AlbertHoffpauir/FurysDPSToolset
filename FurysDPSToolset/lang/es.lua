@@ -402,5 +402,8 @@ FURYSDPSTOOLSET_FIGHT_KEPT = "Conservado. Se queda hasta que lo borres.",
 FURYSDPSTOOLSET_FIGHT_KEPT_FULL = "Ya conservas %d combates. Borra uno primero.",
 FURYSDPSTOOLSET_GRAPH_TITLE = "Daño a lo largo del combate",
 FURYSDPSTOOLSET_GRAPH_NOTE = "Barras: tu daño por segundo en cada tramo del combate. Línea: tu DPS hasta ese momento.",
+FURYSDPSTOOLSET_CARD_KEEP_TIP = "Conserva esta tarjeta sin importar cuántas tarjetas nuevas lleguen después. Tus 10 tarjetas más recientes se quedan de todos modos, más hasta 5 que marques con Conservar. Pulsa otra vez para dejar que se vaya con las demás.",
+FURYSDPSTOOLSET_CARD_KEPT = "Conservada. Se queda hasta que la sueltes.",
+FURYSDPSTOOLSET_CARD_KEPT_FULL = "Ya conservas %d tarjetas. Suelta una primero.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

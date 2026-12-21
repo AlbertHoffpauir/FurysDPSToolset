@@ -402,5 +402,8 @@ FURYSDPSTOOLSET_FIGHT_KEPT = "Behalten. Er bleibt, bis du ihn löschst.",
 FURYSDPSTOOLSET_FIGHT_KEPT_FULL = "Du behältst bereits %d Kämpfe. Lösche zuerst einen.",
 FURYSDPSTOOLSET_GRAPH_TITLE = "Schaden im Kampfverlauf",
 FURYSDPSTOOLSET_GRAPH_NOTE = "Balken: dein Schaden pro Sekunde in jedem Abschnitt des Kampfes. Linie: dein DPS bis zu diesem Moment.",
+FURYSDPSTOOLSET_CARD_KEEP_TIP = "Behält diese Karte, egal wie viele neuere Karten folgen. Deine 10 neuesten Karten bleiben ohnehin, dazu bis zu 5, die du mit Behalten markierst. Erneut drücken, damit sie wieder mit den anderen verschwindet.",
+FURYSDPSTOOLSET_CARD_KEPT = "Behalten. Sie bleibt, bis du sie freigibst.",
+FURYSDPSTOOLSET_CARD_KEPT_FULL = "Du behältst bereits %d Karten. Gib zuerst eine frei.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
