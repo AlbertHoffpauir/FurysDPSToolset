@@ -6,7 +6,7 @@
 - New boxes: Enemy debuffs (the boss and your target, with the seconds left) and Set timers (your sets that have a cooldown). The same boxes as in Fury's other role toolsets; with more than one installed, each shows once.
 - Setup check: Compare gear. Save your numbers, change gear, and see what went up or down.
 - One check code: with cards in more than one role, "Your cards in every role" on the Test tab gives one code for all of them. The verify command of any Fury role toolset checks it and shows each role's part.
-- Needs LibFury 2026.12.21.21.
+- Needs LibFury 2026.12.21.22.
 
 ## 2026.12.21.06
 - Cards: a Keep button on the card. Your 10 newest cards stay as before, plus up to 5 you mark with Keep. The card also shows the Armory Toolset build it was earned with.
