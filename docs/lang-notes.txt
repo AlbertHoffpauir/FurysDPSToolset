@@ -1,0 +1,14 @@
+Fury's DPS Toolset language notes
+
+Texts: FurysDPSToolset/lang/strings.lua (English) and lang/<xx>.lua (de fr es ru jp zh). lang/en.lua stays empty on purpose.
+Check: python3 langtool.py check <addon folder> must say RESULT: OK.
+
+MATCH_BELOW and MATCH_HEALTH are not shown to players. They are lower-case words, separated by commas, that the addon looks for in a skill's own text to find a finisher: a number from 10 to 60 with a percent sign near one of the MATCH_BELOW words and one of the MATCH_HEALTH words. If a finisher is not found on a client language, these two lines are what to fix.
+
+Game words used (the game client's own words win over a translator):
+- Light attack: de Leichter Angriff, fr Attaque légère, es Ataque ligero, ru Лёгкая атака, jp 通常攻撃, zh 轻攻击
+- Heavy attack: de Schwerer Angriff, fr Attaque lourde, es Ataque pesado, ru Мощная атака, jp 強攻撃, zh 重攻击
+- Ultimate: de Ultimative Fähigkeit, fr Ultime, es Habilidad máxima, ru Абсолютная способность, jp アルティメット, zh 终极技能
+- Finisher is our own generic word for a skill that hits harder on a low enemy: de Finisher, fr Coup de grâce, es Remate, ru Добивание, jp フィニッシャー, zh 终结技
+- Weave: de Weave / Weaving, fr Enchaînement, es Entrelazado, ru Плетение, jp 間 / ウィービング, zh 衔接
+Unverified against the game client: all of the above for ru, jp and zh; Major/Minor Breach names in every language.
