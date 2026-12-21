@@ -264,10 +264,17 @@ local function Tick()
     local F = DT.Fight.Current()
     if F and F.startMs >= run.armedAt and F.firstHit then   -- never a fight from before Start was pressed
         run.started = true
+        run.idleAt = nil
         local ms = GetFrameTimeMilliseconds() - F.firstHit
         ShowHud(string.format(GetString(FURYSDPSTOOLSET_TEST_CLOCK), DT.Clock(ms), T.Num(zo_round(F.dmg * 1000 / math.max(ms, 1000)))))
     elseif not run.started then
         ShowHud(GetString(FURYSDPSTOOLSET_HIT_THE_DUMMY))
+    elseif not IsUnitInCombat("player") then
+        -- 2026.12.21.10 (Albert: yes): the fight ended and nothing judged it (only light attacks,
+        -- so no fight was recorded). The test stops itself in place of staying armed with an old clock.
+        local now = GetFrameTimeMilliseconds()
+        run.idleAt = run.idleAt or now
+        if now - run.idleAt > 5000 then return Q.Cancel() end
     end
 end
 

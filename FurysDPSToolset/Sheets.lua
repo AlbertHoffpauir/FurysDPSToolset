@@ -24,9 +24,9 @@ local panels = {}
 local rec, page = nil, 1
 
 local function Pct(share) return DT.Pct(share) end
-local function Pct1(share) return string.format("%.1f%%", (share or 0) * 100) end
+local function Pct1(share) return DT.Theme.Fmt("%.1f%%", (share or 0) * 100) end
 local function Sec(ms) return DT.Sec(ms) end
-local function S1(ms) return string.format("%.1f", (ms or 0) / 1000) end
+local function S1(ms) return DT.Theme.Fmt("%.1f", (ms or 0) / 1000) end
 
 ------------------------------------------------------------------------------
 -- A panel: rows of cells in columns, titles, and wrapped lines, flowing down.
@@ -230,7 +230,7 @@ local function FillTwo()
         local v = rec.res[r[1]]
         if v then
             local fmt = r[1] == "ultimate" and "%.1f" or "%d"
-            a.Row({ r[2], string.format(fmt, v.g), string.format(fmt, v.s) },
+            a.Row({ r[2], DT.Theme.Fmt(fmt, v.g), DT.Theme.Fmt(fmt, v.s) },
                 { [3] = (r[1] ~= "ultimate" and v.s > v.g * 1.15) and "warn" or nil })
         end
     end
@@ -242,7 +242,7 @@ local function FillTwo()
     for _, s in ipairs(rec.stats) do
         local name = zo_strformat("<<1>>", GetString("SI_DERIVEDSTATS", s.stat))
         if s.stat == STAT_CRITICAL_STRIKE or s.stat == STAT_SPELL_CRITICAL then
-            b.Row({ name, string.format("%.1f%%", s.avg), string.format("%.1f%%", s.max) })
+            b.Row({ name, DT.Theme.Fmt("%.1f%%", s.avg), DT.Theme.Fmt("%.1f%%", s.max) })
         else
             b.Row({ name, T.Num(zo_round(s.avg)), T.Num(zo_round(s.max)) })
         end

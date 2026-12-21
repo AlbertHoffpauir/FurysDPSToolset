@@ -38,7 +38,7 @@ local function Numbers(L, line)
         local name = zo_strformat("<<1>>", GetString("SI_DERIVEDSTATS", stat))
         local value = GetPlayerStat(stat)
         if stat == STAT_CRITICAL_STRIKE or stat == STAT_SPELL_CRITICAL then
-            L.Add(string.format(line, name, string.format("%.1f%%", GetCriticalStrikeChance(value))))
+            L.Add(string.format(line, name, DT.Theme.Fmt("%.1f%%", GetCriticalStrikeChance(value))))
         else
             L.Add(string.format(line, name, T.Num(value)))
         end
@@ -74,7 +74,7 @@ local function Bars(L)
         if e.poison then
             L.Add(string.format(GetString(FURYSDPSTOOLSET_FIX_POISON), barIndex) .. " " .. string.format(GetString(FURYSDPSTOOLSET_FIX_POISON_DETAIL), e.name), "warn")
         else
-            L.Add(string.format(GetString(FURYSDPSTOOLSET_SETUP_ENCHANT), barIndex, e.name, string.format("%.1f", e.cd / 1000)))
+            L.Add(string.format(GetString(FURYSDPSTOOLSET_SETUP_ENCHANT), barIndex, e.name, DT.Theme.Fmt("%.1f", e.cd / 1000)))
         end
     end
     local empty = 12 - sk.slotted

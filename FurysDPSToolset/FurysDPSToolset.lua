@@ -20,7 +20,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.21.09"
+DT.version = "2026.12.21.10"
 
 local defaults = {
     welcomed = false,
@@ -100,7 +100,7 @@ end
 function DT.Pct(share) return zo_round((share or 0) * 100) .. "%" end
 
 -- Seconds with two decimals (weave times).
-function DT.Sec(ms) return string.format("%.2f", (ms or 0) / 1000) end
+function DT.Sec(ms) return DT.Theme.Fmt("%.2f", (ms or 0) / 1000) end
 
 ------------------------------------------------------------------------------
 -- Boxes on the game screen. One way of making them, the same as Fury's other role toolsets: a

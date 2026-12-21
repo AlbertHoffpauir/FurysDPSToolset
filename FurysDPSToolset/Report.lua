@@ -33,7 +33,7 @@ local FOOD_MIN, FOOD_MAX = 20 * 60, 3 * 60 * 60
 
 local function Pct(share) return DT.Pct(share) end
 local function Sec(ms) return DT.Sec(ms) end
-local function S1(ms) return string.format("%.1f", (ms or 0) / 1000) end
+local function S1(ms) return DT.Theme.Fmt("%.1f", (ms or 0) / 1000) end
 
 -- Your food or drink: its name and the seconds left, or nil.
 function R.Food()

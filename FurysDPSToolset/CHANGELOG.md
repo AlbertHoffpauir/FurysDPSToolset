@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.21.10
+- DPS test: when you leave combat and no fight was recorded (only light attacks), the test stops itself after 5 seconds.
+- Decimals use the decimal mark of your game language (12.5 in English, 12,5 in German).
+
 ## 2026.12.21.09
 - The jump icons to your other Fury addons now show in the title bar of the DPS Toolset window.
 - Enemy debuffs and Set timers with "Only in combat" on now show in a fight even when no other part of DPS Toolset is on.

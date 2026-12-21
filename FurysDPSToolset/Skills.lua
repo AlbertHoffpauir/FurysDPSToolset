@@ -191,6 +191,6 @@ function DT.PrintSkills()
     end
     if sk.ults > 0 then DT.Msg(string.format(GetString(FURYSDPSTOOLSET_SKILLS_ULT_COST), sk.ultCost)) end
     for _, e in ipairs(sk.enchants) do
-        DT.Msg(string.format(GetString(FURYSDPSTOOLSET_SKILLS_ENCHANT), e.name, string.format("%.1f", e.cd / 1000)))
+        DT.Msg(string.format(GetString(FURYSDPSTOOLSET_SKILLS_ENCHANT), e.name, DT.Theme.Fmt("%.1f", e.cd / 1000)))
     end
 end
