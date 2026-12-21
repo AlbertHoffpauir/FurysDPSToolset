@@ -63,6 +63,29 @@ function FG.Step(by)
     DT.RefreshPage()
 end
 
+-- One fight, every side (LibFury.Roles): the lines of the saved fight in a time window, for
+-- another role toolset's Fights tab; and opening that fight here.
+function FG.Side(from, to)
+    local rec = LibFury.Roles.Pick(DT.SV().fights, from, to, "time")
+    if not rec then return nil end
+    local lines = { DT.Report.Head(rec) }
+    for _, line in ipairs(DT.Report.Lines(rec)) do
+        lines[#lines + 1] = (line.ok and YES or NO) .. " " .. line.text
+    end
+    return lines
+end
+
+function FG.Open(from, to)
+    local fights = DT.SV().fights
+    local rec = LibFury.Roles.Pick(fights, from, to, "time")
+    if not rec then return false end
+    for index, other in ipairs(fights) do
+        if other == rec then shown = index end
+    end
+    DT.ShowPage("fights")
+    return true
+end
+
 ------------------------------------------------------------------------------
 -- Keep, Name, Post, Delete: a row of buttons under the fight's head line
 ------------------------------------------------------------------------------
@@ -244,6 +267,7 @@ function FG.Fill(L)
     if rec.title then L.Add(rec.title, "title", 6) end
     L.Add(DT.Report.Head(rec), "good")
     if rec.kept then L.Add(GetString(FURYSDPSTOOLSET_FIGHT_KEPT), "sub") end
+    if rec.build then L.Add(string.format(GetString(LIBFURY_ARMORY_BUILD), rec.build), "sub") end
     local win = DT.PageWindow()
     L.Control(ButtonRow(win), 10)
     keepButton:SetText(GetString(rec.kept and FURYSDPSTOOLSET_FIGHT_UNKEEP or FURYSDPSTOOLSET_FIGHT_KEEP))
@@ -258,4 +282,9 @@ function FG.Fill(L)
     end
     L.Add(GetString(FURYSDPSTOOLSET_WHAT_TO_FIX), "title")
     DT.Sheets.FixLines(L, rec)
+    -- What the other role toolsets you have saved about the same fight.
+    for _, side in ipairs(LibFury.Roles.Sides("dps", rec.time)) do
+        L.Add(side.title, "title")
+        for _, text in ipairs(side.lines) do L.Add(text) end
+    end
 end

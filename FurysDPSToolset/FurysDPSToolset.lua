@@ -20,7 +20,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.21.04"
+DT.version = "2026.12.21.05"
 
 local defaults = {
     welcomed = false,
@@ -285,6 +285,9 @@ LibFury.Roles.Register("dps", {
     show = function() DT.ShowPage() end,
     hide = function() DT.HidePage() end,
     refresh = function() DT.RefreshAll() end,
+    -- One fight, every side: this toolset's lines about a saved fight, for the other toolsets.
+    fight = function(from, to) return DT.Fights.Side(from, to) end,
+    open = function(from, to) return DT.Fights.Open(from, to) end,
 })
 
 function DT.ResetPlaces()
@@ -445,7 +448,9 @@ end
 local function OnAddOnLoaded(_, name)
     if name ~= DT.name then return end
     EVENT_MANAGER:UnregisterForEvent(DT.name, EVENT_ADD_ON_LOADED)
-    sv = DT.Theme.SavedVars("FurysDPSToolset_SV")
+    -- "All characters" or "This character only" (LibFury.Characters). Cards stay shared.
+    sv, DT.chars = LibFury.Characters(DT.Theme, DT.Theme.SavedVars("FurysDPSToolset_SV"),
+        { title = DT.title, keep = { "cards" }, panel = function() return DT.settingsPanel end })
     for key, value in pairs(defaults) do
         if sv[key] == nil then
             if type(value) == "table" then sv[key] = {} else sv[key] = value end

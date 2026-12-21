@@ -411,6 +411,7 @@ function FI.Record(endMs)
         boss = F.boss or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax, version = DT.version,
         setup = DT.Report.Snapshot(),
         series = F.series, seriesMs = SERIES_MS,
+        build = LibFury.Roles.Build(),
     }
     local span = F.firstCast and math.max((F.readyAt or lastHit) - F.firstCast, 1000) or 0
     rec.casting = span > 0 and zo_clamp(1 - F.lostMs / span, 0, 1) or 0

@@ -317,9 +317,11 @@ local function OnFightEnd(rec)
         return
     end
     local sv = SV()
-    sv.cardCount = sv.cardCount + 1
+    -- Cards are shared by all characters, so the count follows the newest card too.
+    sv.cardCount = math.max(sv.cardCount, sv.cards[1] and sv.cards[1].number or 0) + 1
     local card = { time = rec.time, tier = tier, dps = rec.dps, ms = rec.ms, ok = ok, lines = n, need = need,
-        account = rec.account, character = rec.character, number = sv.cardCount, rec = rec, version = DT.version }
+        account = rec.account, character = rec.character, number = sv.cardCount, rec = rec, version = DT.version,
+        build = rec.build }
     card.code = MakeCode(card)
     rec.code = card.code
     table.insert(sv.cards, 1, card)

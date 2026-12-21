@@ -1,5 +1,11 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.21.05
+- One fight, every side: with Tank Toolset or Healer Toolset installed, the Fights tab also shows what they saved about the same fight (a damage dealer who dies sees the healer's death review), and they show your six lines.
+- Characters: a new settings box. All characters share the settings (as before) or this character gets its own. Cards stay shared.
+- A fight and a card remember which Armory Toolset build was loaded, when Armory Toolset is installed.
+- Needs LibFury 2026.12.21.16.
+
 ## 2026.12.21.04
 - **With another Fury role toolset installed** (Tank, Healer, DPS): a row of role tabs sits on top of the window and switches between the toolsets' windows, and one switch on that row, "Follow my group role", makes every toolset show its boxes only while your group role is its role. With only this toolset installed nothing changes. Needs LibFury 2026.12.21.13.
 

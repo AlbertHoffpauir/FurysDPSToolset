@@ -103,6 +103,8 @@ function DT.InitSettings()
             When("alerts"), Look("alerts"),
         }, "alertsOn"),
 
+        Box(GetString(LIBFURY_W_CHARACTERS), GetString(LIBFURY_CHAR_BOX_TIP), { DT.chars.Controls() }),
+
         Box(GetString(FURYSDPSTOOLSET_FIGHTS), GetString(FURYSDPSTOOLSET_FIGHTS_TIP), {
             { heading = GetString(FURYSDPSTOOLSET_WHAT_IT_SHOWS),
               Switch("fightsOn", GetString(FURYSDPSTOOLSET_KEEP_FIGHTS), GetString(FURYSDPSTOOLSET_KEEP_FIGHTS_TIP)),
