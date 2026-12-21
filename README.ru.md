@@ -19,7 +19,7 @@
 Нужны эти бесплатные библиотеки. В Minion найдите каждую и установите.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (версия 43 или новее). Создаёт страницу настроек.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 или новее). В ней общий для всех аддонов Fury вид, всплывающие окна, окна настроек и чтение боя.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 или новее). В ней общий для всех аддонов Fury вид, всплывающие окна, окна настроек и чтение боя.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 или новее), авторы votan, Sharlikran и Dack. Нужна для LibFury.
 
 Аддон сделан для клавиатуры и мыши. Для режима геймпада он не создавался и не проверялся.
