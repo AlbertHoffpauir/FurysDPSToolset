@@ -19,7 +19,7 @@
 需要以下免费的库。在 Minion 里逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (版本 43 或更新)。用来生成设置页面。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 或更新)。包含所有 Fury 插件共用的外观、弹窗、设置窗口和战斗读取器。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.24 或更新)。包含所有 Fury 插件共用的外观、弹窗、设置窗口和战斗读取器。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 或更新)，作者 votan、Sharlikran 和 Dack。LibFury 需要它。
 
 本插件为键盘和鼠标设计，没有为手柄模式制作或测试。

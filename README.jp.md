@@ -19,7 +19,7 @@
 次の無料ライブラリが必要です。Minion でそれぞれ検索してインストールしてください。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (バージョン 43 以降)。設定ページを作ります。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 以降)。すべての Fury アドオンが共有する外観、ポップアップ、設定ウィンドウ、戦闘リーダーが入っています。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.24 以降)。すべての Fury アドオンが共有する外観、ポップアップ、設定ウィンドウ、戦闘リーダーが入っています。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 以降)、votan、Sharlikran、Dack 作。LibFury に必要です。
 
 このアドオンはキーボードとマウス用です。ゲームパッドモード向けには作られておらず、テストもしていません。
