@@ -19,7 +19,7 @@ Nunca te dice qué habilidad o conjunto usar. Muestra lo que hiciste con tus pro
 Necesitas estas bibliotecas gratuitas. En Minion, busca cada una e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o posterior). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 o posterior). Contiene el aspecto, las ventanas emergentes, las ventanas de ajustes y el lector de combate que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 o posterior). Contiene el aspecto, las ventanas emergentes, las ventanas de ajustes y el lector de combate que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o posterior), de votan, Sharlikran y Dack. LibFury la necesita.
 
 El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando.
@@ -60,8 +60,10 @@ Cinco pestañas.
 - **Ritmo.** Para el combate en curso: la parte de tus habilidades con un ataque ligero antes, habilidades por minuto y la parte del tiempo que estuviste lanzando. La marca de cada barra es la meta.
 - **Lo que mantienes.** Cada efecto de tus barras que dura 8 segundos o más, con los segundos que quedan desde tu último lanzamiento. Se pone rojo cuando el efecto se ha caído.
 - **Alertas.** Remate ahora, un efecto se cayó, habilidad máxima lista, te quedas sin recursos, poción lista. Cada una tiene su propio interruptor.
+- **Perjuicios del enemigo.** El jefe y tu objetivo, con los segundos que quedan de cada perjuicio mayor y menor y de los tuyos.
+- **Temporizadores de conjuntos.** Una línea por cada conjunto que llevas cuyo bono tiene reutilización: listo, o los segundos hasta que pueda activarse otra vez.
 
-Todos los cuadros tienen los mismos interruptores: solo en combate, solo cuando mi rol de grupo es Daño, dejarlo a la vista tras un combate, y tamaño. Los ajustes también tienen un cuadro **Personajes**: todos tus personajes comparten los ajustes, o este personaje tiene los suyos. Las tarjetas siguen compartidas.
+Todos los cuadros tienen los mismos interruptores: solo en combate, solo cuando mi rol de grupo es Daño, dejarlo a la vista tras un combate, y tamaño. Los ajustes también tienen un cuadro **Personajes**: todos tus personajes comparten los ajustes, o este personaje tiene los suyos. Las tarjetas siguen compartidas. **Comparar equipo** en la pestaña Revisión: guarda tus números, cambia de equipo y mira qué subió o bajó. **Contar solo el daño a jefes** (ajustes > Combates): en un combate con jefe, cada número cuenta solo tu daño a jefes. La prueba de DPS solo cuenta el maniquí de práctica de prueba (Target Iron Atronach, Trial, 21 millones de salud). Con tarjetas en más de un rol, la pestaña Prueba da un solo código de comprobación para todas.
 
 ## Con Tank Toolset o Healer Toolset
 

@@ -17,7 +17,7 @@ It never tells you which skill or set to use. It shows what you did with your ow
 You need these free libraries. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 or newer). It holds the look, pop-ups, settings windows and the fight reader that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 or newer). It holds the look, pop-ups, settings windows and the fight reader that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
@@ -58,8 +58,10 @@ Five tabs.
 - **Rhythm.** For the fight you are in: the share of your skills that had a light attack before them, skills a minute, and the share of the time you were casting. The tick on each bar is the aim.
 - **What you keep up.** Every effect on your bars that lasts 8 seconds or longer, with the seconds left since you last cast it. It turns red when the effect is off.
 - **Alerts.** Finisher now, an effect is off, ultimate ready, running dry, potion ready. Each has its own switch.
+- **Enemy debuffs.** The boss and your target, with the seconds left on each Major and Minor debuff and on yours.
+- **Set timers.** A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again.
 
-Every box has the same switches: only in combat, only when my group role is Damage, stay up after a fight, and size. The settings also have a **Characters** box: all your characters share the settings, or this character gets its own. Cards stay shared.
+Every box has the same switches: only in combat, only when my group role is Damage, stay up after a fight, and size. The settings also have a **Characters** box: all your characters share the settings, or this character gets its own. Cards stay shared. **Compare gear** on the Setup check tab: save your numbers, change gear, see what went up or down. **Count only damage on bosses** (settings > Fights): in a fight with a boss, every number counts only your damage on bosses. The DPS test counts only the trial practice dummy (Target Iron Atronach, Trial, 21 million health). With cards in more than one role, the Test tab gives one check code for all of them.
 
 ## With Tank Toolset or Healer Toolset
 

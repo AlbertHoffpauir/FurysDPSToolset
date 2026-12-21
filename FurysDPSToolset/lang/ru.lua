@@ -243,7 +243,7 @@ FURYSDPSTOOLSET_OLDER_CARD_TIP = "Показывает карточку пере
 FURYSDPSTOOLSET_NEWER_CARD_TIP = "Показывает карточку после этой.",
 FURYSDPSTOOLSET_TEST_INTRO = "Стандартный парс: убейте железного атронаха-мишень, испытание (21 миллион здоровья) от полного здоровья до смерти. Таймер запускается с вашим первым ударом.",
 FURYSDPSTOOLSET_IN_A_HOUSE = "Вы в доме.",
-FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "Отправляйтесь в дом с манекеном испытаний.",
+FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "Отправляйтесь в дом с манекеном испытаний (Target Iron Atronach, Trial).",
 FURYSDPSTOOLSET_ALONE = "Вы одни: без группы, без спутника.",
 FURYSDPSTOOLSET_NOT_ALONE = "Покиньте группу и отпустите спутника.",
 FURYSDPSTOOLSET_THE_LEVELS = "Уровни",
@@ -412,5 +412,6 @@ FURYSDPSTOOLSET_SETS_TIP = "Строка для каждого надетого 
 FURYSDPSTOOLSET_BOSS_DMG = "Считать только урон по боссам",
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "В бою с боссом каждое число (DPS, окна, бой, оба листа) считает только ваш урон по боссам. Бой без босса считает всё, как и тест DPS на манекене.",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "В этом бою учитывается только урон по боссам.",
+FURYSDPSTOOLSET_ONLY_DUMMY = "Засчитывается только тренировочный манекен испытаний: Target Iron Atronach, Trial (21 миллион здоровья). Манекены поменьше и другие враги не засчитываются.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

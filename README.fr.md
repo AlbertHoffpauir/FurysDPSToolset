@@ -19,7 +19,7 @@ Il ne vous dit jamais quelle compétence ou quel ensemble utiliser. Il montre ce
 Il vous faut ces bibliothèques gratuites. Dans Minion, cherchez chacune et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page des réglages.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 ou plus récente). Elle contient l'apparence, les fenêtres surgissantes, les fenêtres de réglages et le lecteur de combat que partagent tous les addons Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 ou plus récente). Elle contient l'apparence, les fenêtres surgissantes, les fenêtres de réglages et le lecteur de combat que partagent tous les addons Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 
 L'addon est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette.
@@ -60,8 +60,10 @@ Cinq onglets.
 - **Rythme.** Pour le combat en cours : la part de vos compétences précédées d'une attaque légère, les compétences par minute et la part du temps passée à lancer. Le repère sur chaque barre est l'objectif.
 - **Ce que vous maintenez.** Chaque effet de vos barres qui dure 8 secondes ou plus, avec les secondes restantes depuis votre dernier lancement. Il devient rouge quand l'effet est tombé.
 - **Alertes.** Coup de grâce maintenant, un effet est tombé, ultime prêt, ressources presque vides, potion prête. Chacune a sa propre option.
+- **Affaiblissements ennemis.** Le boss et votre cible, avec les secondes restantes de chaque affaiblissement majeur et mineur et des vôtres.
+- **Minuteurs d'ensembles.** Une ligne pour chaque ensemble porté dont le bonus a un temps de recharge : prêt, ou les secondes avant qu'il puisse se déclencher à nouveau.
 
-Chaque cadre a les mêmes options : seulement en combat, seulement quand mon rôle de groupe est Dégâts, rester affiché après un combat, et taille. Les réglages ont aussi un cadre **Personnages** : tous vos personnages partagent les réglages, ou ce personnage reçoit les siens. Les cartes restent partagées.
+Chaque cadre a les mêmes options : seulement en combat, seulement quand mon rôle de groupe est Dégâts, rester affiché après un combat, et taille. Les réglages ont aussi un cadre **Personnages** : tous vos personnages partagent les réglages, ou ce personnage reçoit les siens. Les cartes restent partagées. **Comparer l'équipement** dans l'onglet Vérification : enregistrez vos chiffres, changez d'équipement, voyez ce qui a monté ou baissé. **Ne compter que les dégâts sur les boss** (réglages > Combats) : dans un combat avec un boss, chaque chiffre ne compte que vos dégâts sur les boss. Le test DPS ne compte que le mannequin d'entraînement d'épreuve (Target Iron Atronach, Trial, 21 millions de santé). Avec des cartes dans plusieurs rôles, l'onglet Test donne un seul code de vérification pour toutes.
 
 ## Avec Tank Toolset ou Healer Toolset
 

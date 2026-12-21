@@ -20,7 +20,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.21.07"
+DT.version = "2026.12.21.08"
 
 local defaults = {
     welcomed = false,
@@ -58,7 +58,7 @@ local defaults = {
     alertsScale = 100,
     alertsX = 0, alertsY = -260,
 
-    -- Enemy debuffs and Set timers (2026.12.21.07: the boxes LibFury draws for every role toolset)
+    -- Enemy debuffs and Set timers (2026.12.21.08: the boxes LibFury draws for every role toolset)
     debOn = false,
     debCombatOnly = false,
     debDpsOnly = false,

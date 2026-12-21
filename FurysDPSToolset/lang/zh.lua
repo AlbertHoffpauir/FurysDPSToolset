@@ -243,7 +243,7 @@ FURYSDPSTOOLSET_OLDER_CARD_TIP = "显示这张之前的卡。",
 FURYSDPSTOOLSET_NEWER_CARD_TIP = "显示这张之后的卡。",
 FURYSDPSTOOLSET_TEST_INTRO = "标准测试：把钢铁元素标靶（试炼，2100 万生命）从满血打到死。计时从你的第一次命中开始。",
 FURYSDPSTOOLSET_IN_A_HOUSE = "你在住宅中。",
-FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "请去一座有试炼假人的住宅。",
+FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "请去一座有试炼假人的住宅（Target Iron Atronach, Trial）。",
 FURYSDPSTOOLSET_ALONE = "你独自一人：没有队伍，没有伙伴。",
 FURYSDPSTOOLSET_NOT_ALONE = "请离开队伍并遣散你的伙伴。",
 FURYSDPSTOOLSET_THE_LEVELS = "等级",
@@ -412,5 +412,6 @@ FURYSDPSTOOLSET_SETS_TIP = "每件带冷却加成的已穿戴套装一行：就�
 FURYSDPSTOOLSET_BOSS_DMG = "只统计对首领的伤害",
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "在有首领的战斗中，所有数字（DPS、各个框、战斗、两张表）只统计你对首领的伤害。没有首领的战斗和假人上的 DPS 测试会统计全部伤害。",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "这场战斗只统计对首领的伤害。",
+FURYSDPSTOOLSET_ONLY_DUMMY = "只有试炼练习假人才算数：Target Iron Atronach, Trial（2100 万生命）。较小的假人和其他敌人不算。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

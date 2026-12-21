@@ -243,7 +243,7 @@ FURYSDPSTOOLSET_OLDER_CARD_TIP = "Muestra la tarjeta anterior a esta.",
 FURYSDPSTOOLSET_NEWER_CARD_TIP = "Muestra la tarjeta posterior a esta.",
 FURYSDPSTOOLSET_TEST_INTRO = "El parse estándar: mata al atronach de hierro de práctica, Prueba (21 millones de salud) de lleno a muerto. El reloj arranca con tu primer golpe.",
 FURYSDPSTOOLSET_IN_A_HOUSE = "Estás en una casa.",
-FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "Ve a una casa con un maniquí de prueba.",
+FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "Ve a una casa con un maniquí de prueba (Target Iron Atronach, Trial).",
 FURYSDPSTOOLSET_ALONE = "Estás solo: sin grupo, sin compañero.",
 FURYSDPSTOOLSET_NOT_ALONE = "Sal de tu grupo y despide a tu compañero.",
 FURYSDPSTOOLSET_THE_LEVELS = "Los niveles",
@@ -412,5 +412,6 @@ FURYSDPSTOOLSET_SETS_TIP = "Una línea por cada conjunto que llevas cuyo bonus t
 FURYSDPSTOOLSET_BOSS_DMG = "Contar solo el daño a jefes",
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "En un combate con jefe, cada número (DPS, los cuadros, el combate, las dos hojas) cuenta solo tu daño a jefes. Un combate sin jefe lo cuenta todo, igual que la prueba de DPS en el muñeco.",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "En este combate solo se cuenta el daño a jefes.",
+FURYSDPSTOOLSET_ONLY_DUMMY = "Solo cuenta el maniquí de práctica de prueba: Target Iron Atronach, Trial (21 millones de salud). Los maniquíes más pequeños y otros enemigos no cuentan.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

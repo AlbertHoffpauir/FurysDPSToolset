@@ -243,7 +243,7 @@ FURYSDPSTOOLSET_OLDER_CARD_TIP = "Zeigt die Karte vor dieser.",
 FURYSDPSTOOLSET_NEWER_CARD_TIP = "Zeigt die Karte nach dieser.",
 FURYSDPSTOOLSET_TEST_INTRO = "Der Standard-Parse: Töte den eisernen Zielatronachen (Prüfung, 21 Millionen Leben) von voll bis tot. Die Uhr startet mit deinem ersten Treffer.",
 FURYSDPSTOOLSET_IN_A_HOUSE = "Du bist in einem Haus.",
-FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "Geh in ein Haus mit einer Prüfungspuppe.",
+FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "Geh in ein Haus mit einer Prüfungspuppe (Target Iron Atronach, Trial).",
 FURYSDPSTOOLSET_ALONE = "Du bist allein: keine Gruppe, kein Gefährte.",
 FURYSDPSTOOLSET_NOT_ALONE = "Verlasse deine Gruppe und schicke deinen Gefährten weg.",
 FURYSDPSTOOLSET_THE_LEVELS = "Die Stufen",
@@ -412,5 +412,6 @@ FURYSDPSTOOLSET_SETS_TIP = "Eine Zeile für jedes getragene Set, dessen Bonus ei
 FURYSDPSTOOLSET_BOSS_DMG = "Nur Schaden an Bossen zählen",
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "In einem Kampf mit einem Boss zählt jede Zahl (DPS, die Felder, der Kampf, beide Blätter) nur deinen Schaden an Bossen. Ein Kampf ohne Boss zählt alles, ebenso der DPS-Test an der Puppe.",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "In diesem Kampf zählt nur der Schaden an Bossen.",
+FURYSDPSTOOLSET_ONLY_DUMMY = "Nur die Übungspuppe für Prüfungen zählt: Target Iron Atronach, Trial (21 Millionen Leben). Kleinere Puppen und andere Gegner zählen nicht.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

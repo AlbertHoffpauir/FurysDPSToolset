@@ -243,7 +243,7 @@ FURYSDPSTOOLSET_OLDER_CARD_TIP = "この前のカードを表示します。",
 FURYSDPSTOOLSET_NEWER_CARD_TIP = "この後のカードを表示します。",
 FURYSDPSTOOLSET_TEST_INTRO = "標準パース: 標的の鉄の精霊、試練 (体力2100万) を満タンから倒します。時計は最初のヒットで動き出します。",
 FURYSDPSTOOLSET_IN_A_HOUSE = "家の中にいます。",
-FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "試練ダミーのある家へ行ってください。",
+FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "試練ダミーのある家へ行ってください（Target Iron Atronach, Trial）。",
 FURYSDPSTOOLSET_ALONE = "ひとりです: グループなし、コンパニオンなし。",
 FURYSDPSTOOLSET_NOT_ALONE = "グループを抜け、コンパニオンを帰してください。",
 FURYSDPSTOOLSET_THE_LEVELS = "レベル",
@@ -412,5 +412,6 @@ FURYSDPSTOOLSET_SETS_TIP = "クールダウンのあるボーナスを持つ装�
 FURYSDPSTOOLSET_BOSS_DMG = "ボスへのダメージだけを数える",
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "ボスのいる戦闘では、すべての数値（DPS、ボックス、戦闘、2枚のシート）がボスへのダメージだけを数えます。ボスのいない戦闘とダミーでのDPSテストはすべてを数えます。",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "この戦闘ではボスへのダメージだけを数えています。",
+FURYSDPSTOOLSET_ONLY_DUMMY = "有効なのは試練用の練習ダミーだけです: Target Iron Atronach, Trial (体力2100万)。小さいダミーやほかの敵は数えません。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

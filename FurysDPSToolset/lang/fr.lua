@@ -243,7 +243,7 @@ FURYSDPSTOOLSET_OLDER_CARD_TIP = "Affiche la carte d'avant.",
 FURYSDPSTOOLSET_NEWER_CARD_TIP = "Affiche la carte d'après.",
 FURYSDPSTOOLSET_TEST_INTRO = "Le parse standard : tuez l'atronach de fer d'entraînement, Épreuve (21 millions de santé) de plein à mort. Le chrono démarre à votre premier coup.",
 FURYSDPSTOOLSET_IN_A_HOUSE = "Vous êtes dans une maison.",
-FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "Allez dans une maison avec un mannequin d'épreuve.",
+FURYSDPSTOOLSET_NOT_IN_A_HOUSE = "Allez dans une maison avec un mannequin d'épreuve (Target Iron Atronach, Trial).",
 FURYSDPSTOOLSET_ALONE = "Vous êtes seul : pas de groupe, pas de compagnon.",
 FURYSDPSTOOLSET_NOT_ALONE = "Quittez votre groupe et renvoyez votre compagnon.",
 FURYSDPSTOOLSET_THE_LEVELS = "Les niveaux",
@@ -412,5 +412,6 @@ FURYSDPSTOOLSET_SETS_TIP = "Une ligne par ensemble porté dont le bonus a un tem
 FURYSDPSTOOLSET_BOSS_DMG = "Ne compter que les dégâts sur les boss",
 FURYSDPSTOOLSET_BOSS_DMG_TIP = "Dans un combat avec un boss, chaque chiffre (DPS, les cadres, le combat, les deux feuilles) ne compte que vos dégâts sur les boss. Un combat sans boss compte tout, comme le test DPS sur le mannequin.",
 FURYSDPSTOOLSET_BOSS_DMG_NOTE = "Seuls les dégâts sur les boss sont comptés dans ce combat.",
+FURYSDPSTOOLSET_ONLY_DUMMY = "Seul le mannequin d'entraînement d'épreuve compte : Target Iron Atronach, Trial (21 millions de santé). Les mannequins plus petits et les autres ennemis ne comptent pas.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

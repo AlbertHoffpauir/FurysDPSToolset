@@ -19,7 +19,7 @@ Es sagt dir nie, welche Fähigkeit oder welches Set du nutzen sollst. Es zeigt, 
 Du brauchst diese kostenlosen Bibliotheken. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 oder neuer). Sie enthält den Look, die Pop-ups, die Einstellungsfenster und den Kampfleser, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 oder neuer). Sie enthält den Look, die Pop-ups, die Einstellungsfenster und den Kampfleser, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 
 Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
@@ -60,8 +60,10 @@ Fünf Reiter.
 - **Rhythmus.** Für den laufenden Kampf: der Anteil deiner Fähigkeiten mit einem leichten Angriff davor, Fähigkeiten pro Minute und der Anteil der Zeit, in der du gewirkt hast. Der Strich auf jedem Balken ist das Ziel.
 - **Was du aufrechterhältst.** Jeder Effekt auf deinen Leisten, der 8 Sekunden oder länger hält, mit den verbleibenden Sekunden seit deinem letzten Wirken. Er wird rot, wenn der Effekt aus ist.
 - **Alarme.** Finisher jetzt, ein Effekt ist aus, ultimative Fähigkeit bereit, Ressourcen gehen aus, Trank bereit. Jeder hat seinen eigenen Schalter.
+- **Gegnerische Schwächungen.** Der Boss und dein Ziel, mit den übrigen Sekunden jedes größeren und kleineren Schwächungseffekts und deiner eigenen.
+- **Set-Timer.** Eine Zeile für jedes getragene Set, dessen Bonus eine Abklingzeit hat: bereit, oder die Sekunden, bis es wieder auslösen kann.
 
-Jede Box hat dieselben Schalter: nur im Kampf, nur wenn meine Gruppenrolle Schaden ist, nach einem Kampf stehen lassen und Größe. In den Einstellungen gibt es außerdem eine Box **Charaktere**: Alle deine Charaktere teilen die Einstellungen, oder dieser Charakter bekommt eigene. Karten bleiben geteilt.
+Jede Box hat dieselben Schalter: nur im Kampf, nur wenn meine Gruppenrolle Schaden ist, nach einem Kampf stehen lassen und Größe. In den Einstellungen gibt es außerdem eine Box **Charaktere**: Alle deine Charaktere teilen die Einstellungen, oder dieser Charakter bekommt eigene. Karten bleiben geteilt. **Ausrüstung vergleichen** im Tab Setup-Check: Werte speichern, Ausrüstung wechseln, sehen, was gestiegen oder gefallen ist. **Nur Schaden an Bossen zählen** (Einstellungen > Kämpfe): In einem Kampf mit Boss zählt jede Zahl nur deinen Schaden an Bossen. Der DPS-Test zählt nur die Übungspuppe für Prüfungen (Target Iron Atronach, Trial, 21 Millionen Leben). Mit Karten in mehr als einer Rolle gibt der Test-Tab einen Prüfcode für alle.
 
 ## Mit Tank Toolset oder Healer Toolset
 

@@ -28,7 +28,7 @@ Everything starts turned off. Nothing shows until you turn it on.
 You need three small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
 [LIST]
 [*][URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It makes the settings page.
-[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.21.17 or newer). The look, pop-ups, settings windows and fight reader that all Fury addons share.
+[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.21.22 or newer). The look, pop-ups, settings windows and fight reader that all Fury addons share.
 [*][URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 [/LIST]
 Made for keyboard and mouse. Not built or tested for gamepad mode.
@@ -58,6 +58,10 @@ A line that does not apply to your bars is left out and never counts against you
 [*][B]Rhythm box.[/B] Light attacks, skills a minute and time casting for the fight you are in, each with its aim.
 [*][B]What you keep up box.[/B] Every effect on your bars that lasts 8 seconds or longer, with the seconds left. Red when it is off.
 [*][B]Alerts box.[/B] Finisher now, an effect is off, ultimate ready, running dry, potion ready.
+[*][B]Enemy debuffs box.[/B] The boss and your target, with the seconds left on each Major and Minor debuff and on yours.
+[*][B]Set timers box.[/B] A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again.
+[*][B]Compare gear.[/B] Save your numbers, change gear, see what went up or down.
+[*][B]Count only damage on bosses.[/B] An option: in a fight with a boss, every number counts only your damage on bosses.
 [*][B]Fights.[/B] The newest 10 fights, each with its six lines, what to fix and its two sheets.
 [*][B]Sheet 1: Skill timings.[/B] Casts, Weave, Miss, Time and Lasts for every skill on each bar, weaving average, time lost, and how often each weapon enchant fired next to how often it could have.
 [*][B]Sheet 2: Damage and stats.[/B] DPS, where the damage went, resources each second, stats in the fight against their highest, penetration against the enemy's armor, buffs with uptime, damage by skill.

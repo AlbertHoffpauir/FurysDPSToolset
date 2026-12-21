@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.21.08
+- Test tab: says plainly that only the trial practice dummy counts (Target Iron Atronach, Trial, 21 million health).
+
 ## 2026.12.21.07
 - New switch "Count only damage on bosses" (DPS Toolset settings > Fights, and Start here): in a fight with a boss, every number counts only your damage on bosses.
 - Start here: the DPS Toolset window no longer shows through behind the options.

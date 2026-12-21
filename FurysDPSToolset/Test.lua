@@ -216,6 +216,7 @@ function Q.Fill(L)
     local Num = DT.Theme.Num
     local c = Q.Checks()
     L.Add(GetString(FURYSDPSTOOLSET_TEST_INTRO), "sub", 0)
+    L.Add(GetString(FURYSDPSTOOLSET_ONLY_DUMMY), "warn")
     L.Add(GetString(LIBFURY_W_BEFORE_YOU_START), "title")
     L.Add((c.house and YES or NO) .. " " .. GetString(c.house and FURYSDPSTOOLSET_IN_A_HOUSE or FURYSDPSTOOLSET_NOT_IN_A_HOUSE))
     L.Add((c.solo and YES or NO) .. " " .. GetString(c.solo and FURYSDPSTOOLSET_ALONE or FURYSDPSTOOLSET_NOT_ALONE))
