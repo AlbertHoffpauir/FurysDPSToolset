@@ -15,7 +15,11 @@ local function O(field, suggested)
     local source = DT.WalkOption(field)
     local option = {}
     for key, value in pairs(source) do option[key] = value end
-    option.suggested = suggested
+    if suggested then
+        option.suggested = true
+    elseif DT.InAStep(field) then
+        option.suggested = function() return DT.StepSuggests(field) end
+    end
     return option
 end
 

@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.21.03
+- **"Where are you?" no longer turns anything on.** Picking a step now only marks that step's switches with (suggested) in Start here, and every switch is your own click.
+- `/fdps options` and `/fdps config` open the settings, as in every Fury addon. Needs LibFury 2026.12.21.11.
+
 ## 2026.12.21.02
 - **Fights: a graph of your damage over the fight.** Bars are your damage per second in each stretch of the fight, the line is your DPS up to that moment. Fights from before this build have no graph.
 - **Fights: Keep, Name, Post, Delete.** Keep holds a fight until you delete it (up to 20), on top of the newest 10. Name gives it a name of your own. Post puts a one-line summary in your chat box (group chat in a group); nothing is sent until you press Enter. Delete asks first.

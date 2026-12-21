@@ -20,7 +20,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.21.02"
+DT.version = "2026.12.21.03"
 
 local defaults = {
     welcomed = false,
@@ -289,8 +289,8 @@ end
 
 ------------------------------------------------------------------------------
 -- Where are you as a damage dealer? Three steps, picked in Start here and the settings. A step
--- only turns things ON (it never turns off what you picked yourself); a later step has
--- everything earlier.
+-- turns nothing on (2026.12.21.03): its switches say (suggested) in Start here, and a later step
+-- has everything in the steps before it.
 ------------------------------------------------------------------------------
 DT.STEPS = {
     { key = "start",   name = GetString(FURYSDPSTOOLSET_STEP_STARTING_OUT),
@@ -307,17 +307,33 @@ DT.STEPS = {
 function DT.PickStep(index)
     local step = DT.STEPS[index]
     if not step then return end
-    DT.Theme.Confirm(step.name, string.format(GetString(FURYSDPSTOOLSET_STEP_CONFIRM), step.name),
-        GetString(FURYSDPSTOOLSET_TURN_THEM_ON),
-        function()
-            for i = 1, index do
-                for _, key in ipairs(DT.STEPS[i].on) do sv[key] = true end
-            end
-            sv.step = step.key
-            DT.RefreshAll()
-            CALLBACK_MANAGER:FireCallbacks("LAM-RefreshPanel", DT.settingsPanel)
-            DT.Msg(string.format(GetString(FURYSDPSTOOLSET_STEP_DONE), step.name))
-        end)
+    -- 2026.12.21 (Albert): picking a step turns nothing on. Start here marks that step's switches
+    -- with (suggested), and every switch is your own click.
+    sv.step = step.key
+    DT.RefreshPage()
+    DT.Msg(string.format(GetString(FURYSDPSTOOLSET_STEP_DONE), step.name))
+end
+
+-- True when the step you picked (or an earlier one) suggests this switch. Before you pick, the
+-- first step's switches are the suggested ones.
+function DT.StepSuggests(field)
+    for _, step in ipairs(DT.STEPS) do
+        for _, key in ipairs(step.on) do
+            if key == field then return true end
+        end
+        if step.key == sv.step or not sv.step then return false end
+    end
+    return false
+end
+
+-- True when any step suggests this switch.
+function DT.InAStep(field)
+    for _, step in ipairs(DT.STEPS) do
+        for _, key in ipairs(step.on) do
+            if key == field then return true end
+        end
+    end
+    return false
 end
 
 ------------------------------------------------------------------------------
@@ -400,6 +416,8 @@ local function Slash(args)
         if DT.Theme.IsMoving() then DT.Theme.StopMoving() else DT.Theme.StartMoving() end
     elseif cmd == "skills" then
         DT.PrintSkills()
+    elseif DT.Theme.SlashWord(cmd) then
+        return
     else
         Help()
     end
