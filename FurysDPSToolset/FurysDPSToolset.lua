@@ -20,7 +20,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.21.03"
+DT.version = "2026.12.21.04"
 
 local defaults = {
     welcomed = false,
@@ -275,9 +275,17 @@ function DT.IsDpsRole()
 end
 
 -- A box's "Only when my group role is Damage" switch lets it show (true when the switch is off).
+-- 2026.12.21.04: with "Follow my group role" on (two or more Fury role toolsets installed), every
+-- box follows your role, whatever its own switch says.
 function DT.RoleOk(field)
+    if LibFury.Roles.Follow() then return DT.IsDpsRole() end
     return not sv[field] or DT.IsDpsRole()
 end
+LibFury.Roles.Register("dps", {
+    show = function() DT.ShowPage() end,
+    hide = function() DT.HidePage() end,
+    refresh = function() DT.RefreshAll() end,
+})
 
 function DT.ResetPlaces()
     for _, key in ipairs({ "alertsX", "alertsY", "keepX", "keepY", "rhythmX", "rhythmY" }) do
