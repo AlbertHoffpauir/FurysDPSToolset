@@ -82,6 +82,7 @@ local function NewFight(startMs)
         weaponSince = false, by = {}, la = {},
         ticks = 0, barTicks = {}, barDmg = {},
         dmg = 0, normal = 0, crit = 0, blocked = 0, shielded = 0, hitsN = 0, hitsC = 0,
+        series = {}, seriesN = 0,   -- damage per 2 seconds from your first hit, for the graph on Fights
         abil = {}, targets = {}, enchN = {},
         keep = {}, early = 0,
         finCasts = 0, ultCasts = 0, ultLong = 0,
@@ -198,12 +199,20 @@ end
 -- Your damage (and your pets')
 ------------------------------------------------------------------------------
 local names = {}    -- raw ability name -> its formatted name
+local SERIES_MS, SERIES_MAX = 2000, 900   -- the graph: 2 second stretches, 30 minutes at most
 local function OnDamage(pet, result, isError, abilityName, _, _, _, _, targetName, targetType, hitValue)
     if isError or not F or hitValue <= 0 or targetType == COMBAT_UNIT_TYPE_PLAYER then return end
     local now = GetFrameTimeMilliseconds()
     F.firstHit = F.firstHit or now
     F.lastHit = now
     F.dmg = F.dmg + hitValue
+    local bucket = math.floor((now - F.firstHit) / SERIES_MS) + 1
+    if bucket <= SERIES_MAX then
+        -- stretches with no hit are 0, so the list has no holes
+        for i = F.seriesN + 1, bucket do F.series[i] = 0 end
+        if bucket > F.seriesN then F.seriesN = bucket end
+        F.series[bucket] = F.series[bucket] + hitValue
+    end
     local crit = CRIT[result] == true
     if crit then
         F.crit, F.hitsC = F.crit + hitValue, F.hitsC + 1
@@ -401,6 +410,7 @@ function FI.Record(endMs)
         weave = Avg(F.weaveMs, F.weaveN), longGap = F.longGap, breaks = F.breaks, lostMs = F.lostMs,
         boss = F.boss or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax, version = DT.version,
         setup = DT.Report.Snapshot(),
+        series = F.series, seriesMs = SERIES_MS,
     }
     local span = F.firstCast and math.max((F.readyAt or lastHit) - F.firstCast, 1000) or 0
     rec.casting = span > 0 and zo_clamp(1 - F.lostMs / span, 0, 1) or 0

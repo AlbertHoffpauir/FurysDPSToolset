@@ -20,7 +20,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.21.01"
+DT.version = "2026.12.21.02"
 
 local defaults = {
     welcomed = false,
@@ -64,7 +64,7 @@ local defaults = {
     fightsBossOnly = true,
     fightsDpsOnly = false,
     fightsMinSeconds = 20,
-    fights = {},                -- newest first, up to 10
+    fights = {},                -- newest first: up to 10, plus the ones you keep (up to 20)
 
     -- Test
     cards = {},                 -- DPS Qualification Cards, newest first
@@ -209,6 +209,8 @@ function DT.Lines(win)
     local prefix = win:GetName() .. "Line"
     local index, previous = 0, nil
     local lines = {}
+    win.extras = win.extras or {}
+    win.lineRun = (win.lineRun or 0) + 1
     function lines.Add(text, kind, gap)
         index = index + 1
         local label = WINDOW_MANAGER:GetControlByName(prefix .. index)
@@ -226,7 +228,23 @@ function DT.Lines(win)
         end
         previous = label
     end
+    -- A control of your own (a graph, a row of buttons) as the next line.
+    function lines.Control(control, gap)
+        control:SetHidden(false)
+        control:ClearAnchors()
+        if previous then
+            control:SetAnchor(TOPLEFT, previous, BOTTOMLEFT, 0, gap or 8)
+        else
+            control:SetAnchor(TOPLEFT, win.child, TOPLEFT, 0, 0)
+        end
+        previous = control
+        win.extras[control] = index
+        control.furyLineRun = win.lineRun
+    end
     function lines.Done()
+        for control in pairs(win.extras) do
+            if control.furyLineRun ~= win.lineRun then control:SetHidden(true) end
+        end
         for i = index + 1, win.lineCount do
             local label = WINDOW_MANAGER:GetControlByName(prefix .. i)
             if label then label:SetHidden(true) end

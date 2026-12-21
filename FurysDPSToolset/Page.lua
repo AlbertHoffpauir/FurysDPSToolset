@@ -221,3 +221,4 @@ function DT.TogglePage()
 end
 
 function DT.RefreshPage() Fill() end
+function DT.PageWindow() return win end

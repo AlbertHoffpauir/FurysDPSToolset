@@ -1,4 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.21.02
+- **Fights: a graph of your damage over the fight.** Bars are your damage per second in each stretch of the fight, the line is your DPS up to that moment. Fights from before this build have no graph.
+- **Fights: Keep, Name, Post, Delete.** Keep holds a fight until you delete it (up to 20), on top of the newest 10. Name gives it a name of your own. Post puts a one-line summary in your chat box (group chat in a group); nothing is sent until you press Enter. Delete asks first.
+
 ## 2026.12.21.01
 - First build. Boxes: Rhythm, What you keep up, Alerts. Saved fights with six play lines and What to fix. Two sheets (Skill timings, Damage and stats) with a note behind every heading and Explain this sheet. DPS test on the trial dummy with levels Basic, Advanced and Expert and a DPS Qualification Card with a check code. Setup check, Learn, Start here, keybinds. Seven languages. Needs LibFury 2026.12.21.08.
