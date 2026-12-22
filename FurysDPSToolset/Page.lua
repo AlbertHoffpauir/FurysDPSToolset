@@ -26,7 +26,7 @@ local function FillOverview(L, line)
     local T = DT.Theme
     local sv = DT.SV()
     L.Add(GetString(SI_FURYSDPSTOOLSET_PAGE_YOU), "title")
-    L.Add(string.format(line, GetString(LIBFURY_W_GROUP_ROLE), RoleName()))
+    L.Add(string.format(line, GetString(SI_LIBFURY_W_GROUP_ROLE), RoleName()))
     local stepName
     for _, step in ipairs(DT.STEPS) do
         if step.key == sv.step then stepName = step.name end
