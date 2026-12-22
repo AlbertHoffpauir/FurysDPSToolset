@@ -152,6 +152,13 @@ local function Build()
     body:ClearAnchors()
     body:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 98)
     body:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -64)
+    -- 2026.12.22 (Albert: "resizable like Tank is"): drag the top or bottom edge to make the window
+    -- taller, so more shows without scrolling. Never shorter than before; the height is remembered.
+    T.Resizable(win, {
+        minW = 820, minH = 760, sides = "height",
+        get = function() return DT.SV().pageSize end,
+        save = function(w, h) DT.SV().pageSize = { w = w, h = h } end,
+    }):Fit()
 
     -- Bottom buttons, a row per tab. { key, tab, text, tip, width, onClick }
     local ROWS = {
