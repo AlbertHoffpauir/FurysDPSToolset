@@ -11,7 +11,6 @@
 -- /fdps verify CODE @account shows what it says.
 
 local DT = FurysDPSToolset
-local S, LF = LibFury:Texts("FurysDPSToolset"), LibFury:Texts("LibFury")   -- this addon's texts (lang/strings.lua) and LibFury's
 local Q = {}
 DT.Test = Q
 
@@ -48,7 +47,7 @@ local lastResult, lastRec
 local function SV() return DT.SV() end
 local function Say(text) DT.Msg(text) end
 
-local TIERS = { LF.W_BASIC, LF.W_ADVANCED, LF.W_EXPERT }
+local TIERS = { GetString(LIBFURY_W_BASIC), GetString(LIBFURY_W_ADVANCED), GetString(LIBFURY_W_EXPERT) }
 Q.TIERS = TIERS
 
 function Q.Checks()
@@ -111,9 +110,9 @@ local function ReadCode(code, account)
     code = string.gsub(code, "[%s%-]", "")
     code = string.gsub(code, "O", "0")
     code = string.gsub(code, "[IL]", "1")
-    if #code ~= 18 then return nil, S.CODE_LENGTH end
+    if #code ~= 18 then return nil, GetString(SI_FURYSDPSTOOLSET_CODE_LENGTH) end
     local a, b = Decode(string.sub(code, 1, 8)), Decode(string.sub(code, 9, 18))
-    if not a or not b then return nil, S.CODE_LETTER end
+    if not a or not b then return nil, GetString(SI_FURYSDPSTOOLSET_CODE_LETTER) end
     local check = b % 1048576
     local b0 = (b - check) / 1048576
     if Check(a, b0, account) ~= check then return nil, "mismatch" end
@@ -143,10 +142,10 @@ function DT.ShowText(title, hint, text, selectable)
         box:SetNewLineEnabled(true)
         box:SetMaxInputChars(20000)
         T.SkinEdit(boxBg, box)
-        local select = T.Button(NAME .. "TextSelect", win, LF.W_SELECT_ALL, function()
+        local select = T.Button(NAME .. "TextSelect", win, GetString(LIBFURY_W_SELECT_ALL), function()
             box:TakeFocus()
             box:SelectAll()
-        end, LF.W_SELECTS_ALL_THE_TEXT_THEN_PRESS)
+        end, GetString(LIBFURY_W_SELECTS_ALL_THE_TEXT_THEN_PRESS))
         select:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -20, -18)
         textWin = { win = win, title = win:GetNamedChild("Title"), hint = hintLabel, box = box, select = select }
     end
@@ -185,8 +184,8 @@ local function ShowHud(text)
         hud.label = DT.Label(NAME .. "HudText", hud.inner, 18, T.VIOLET, TEXT_ALIGN_CENTER)
         hud.label:SetDimensions(254, 24)
         hud.label:SetAnchor(TOP, hud.inner, TOP, 0, 8)
-        hud.stop = T.Button(NAME .. "HudStop", hud.inner, LF.W_STOP_THE_TEST, function() Q.Cancel() end,
-            S.STOP_TEST_TIP, "danger")
+        hud.stop = T.Button(NAME .. "HudStop", hud.inner, GetString(LIBFURY_W_STOP_THE_TEST), function() Q.Cancel() end,
+            GetString(SI_FURYSDPSTOOLSET_STOP_TEST_TIP), "danger")
         hud.stop:SetDimensions(170, 30)
         hud.stop:SetAnchor(BOTTOM, hud.inner, BOTTOM, 0, -10)
         local fragment = ZO_HUDFadeSceneFragment:New(hud)
@@ -216,26 +215,26 @@ function Q.Fill(L)
     local AIM = DT.Report.AIM
     local Num = DT.Theme.Num
     local c = Q.Checks()
-    L.Add(S.TEST_INTRO, "sub", 0)
-    L.Add(S.ONLY_DUMMY, "warn")
-    L.Add(LF.W_BEFORE_YOU_START, "title")
-    L.Add((c.house and YES or NO) .. " " .. (c.house and S.IN_A_HOUSE or S.NOT_IN_A_HOUSE))
-    L.Add((c.solo and YES or NO) .. " " .. (c.solo and S.ALONE or S.NOT_ALONE))
-    L.Add(S.THE_LEVELS, "title")
-    L.Add(string.format(S.LEVEL_BASIC_TEXT, Num(AIM.dps[1]), DT.Pct(AIM.castingBasic)))
-    L.Add(string.format(S.LEVEL_ADVANCED_TEXT, Num(AIM.dps[2]), AIM.lines))
-    L.Add(string.format(S.LEVEL_EXPERT_TEXT, Num(AIM.dps[3])))
-    L.Add(S.THE_LINES, "title")
-    for _, id in ipairs({ S.AIM_LIGHT, S.AIM_CASTING, S.AIM_KEEP, S.AIM_FINISHER,
-        S.AIM_ULTIMATE, S.AIM_RESOURCES }) do
-        L.Add(id)
+    L.Add(GetString(SI_FURYSDPSTOOLSET_TEST_INTRO), "sub", 0)
+    L.Add(GetString(SI_FURYSDPSTOOLSET_ONLY_DUMMY), "warn")
+    L.Add(GetString(LIBFURY_W_BEFORE_YOU_START), "title")
+    L.Add((c.house and YES or NO) .. " " .. GetString(c.house and SI_FURYSDPSTOOLSET_IN_A_HOUSE or SI_FURYSDPSTOOLSET_NOT_IN_A_HOUSE))
+    L.Add((c.solo and YES or NO) .. " " .. GetString(c.solo and SI_FURYSDPSTOOLSET_ALONE or SI_FURYSDPSTOOLSET_NOT_ALONE))
+    L.Add(GetString(SI_FURYSDPSTOOLSET_THE_LEVELS), "title")
+    L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_LEVEL_BASIC_TEXT), Num(AIM.dps[1]), DT.Pct(AIM.castingBasic)))
+    L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_LEVEL_ADVANCED_TEXT), Num(AIM.dps[2]), AIM.lines))
+    L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_LEVEL_EXPERT_TEXT), Num(AIM.dps[3])))
+    L.Add(GetString(SI_FURYSDPSTOOLSET_THE_LINES), "title")
+    for _, id in ipairs({ SI_FURYSDPSTOOLSET_AIM_LIGHT, SI_FURYSDPSTOOLSET_AIM_CASTING, SI_FURYSDPSTOOLSET_AIM_KEEP, SI_FURYSDPSTOOLSET_AIM_FINISHER,
+        SI_FURYSDPSTOOLSET_AIM_ULTIMATE, SI_FURYSDPSTOOLSET_AIM_RESOURCES }) do
+        L.Add(GetString(id))
     end
-    L.Add(S.COUNTING_TEXT, "sub")
+    L.Add(GetString(SI_FURYSDPSTOOLSET_COUNTING_TEXT), "sub")
     if lastResult then
-        L.Add(S.LAST_RESULT, "title")
+        L.Add(GetString(SI_FURYSDPSTOOLSET_LAST_RESULT), "title")
         for _, line in ipairs(lastResult) do L.Add(line.text, line.kind) end
         if lastRec then
-            L.Add(S.WHAT_TO_FIX, "title")
+            L.Add(GetString(SI_FURYSDPSTOOLSET_WHAT_TO_FIX), "title")
             DT.Sheets.FixLines(L, lastRec)
         end
     end
@@ -260,16 +259,16 @@ function Q.Running() return run ~= nil end
 local function Tick()
     if not run then return end
     local c = Q.Checks()
-    if not c.house then return Fail(S.FAIL_LEFT_HOUSE) end
-    if not c.solo then return Fail(S.FAIL_GROUP) end
+    if not c.house then return Fail(GetString(SI_FURYSDPSTOOLSET_FAIL_LEFT_HOUSE)) end
+    if not c.solo then return Fail(GetString(SI_FURYSDPSTOOLSET_FAIL_GROUP)) end
     local F = DT.Fight.Current()
     if F and F.startMs >= run.armedAt and F.firstHit then   -- never a fight from before Start was pressed
         run.started = true
         run.idleAt = nil
         local ms = GetFrameTimeMilliseconds() - F.firstHit
-        ShowHud(string.format(S.TEST_CLOCK, DT.Clock(ms), T.Num(zo_round(F.dmg * 1000 / math.max(ms, 1000)))))
+        ShowHud(string.format(GetString(SI_FURYSDPSTOOLSET_TEST_CLOCK), DT.Clock(ms), T.Num(zo_round(F.dmg * 1000 / math.max(ms, 1000)))))
     elseif not run.started then
-        ShowHud(S.HIT_THE_DUMMY)
+        ShowHud(GetString(SI_FURYSDPSTOOLSET_HIT_THE_DUMMY))
     elseif not IsUnitInCombat("player") then
         -- 2026.12.21.10 (Albert: yes): the fight ended and nothing judged it (only light attacks,
         -- so no fight was recorded). The test stops itself in place of staying armed with an old clock.
@@ -280,7 +279,7 @@ local function Tick()
 end
 
 local function OnDeath(tag, isDead)
-    if run and tag == "player" and isDead then Fail(S.FAIL_DIED) end
+    if run and tag == "player" and isDead then Fail(GetString(SI_FURYSDPSTOOLSET_FAIL_DIED)) end
 end
 
 function Q.Start()
@@ -291,15 +290,15 @@ function Q.Start()
         return
     end
     if IsUnitInCombat("player") or LibFury.Fight.InFight() then
-        Say(S.LEAVE_COMBAT_FIRST)
+        Say(GetString(SI_FURYSDPSTOOLSET_LEAVE_COMBAT_FIRST))
         return
     end
     run = { armedAt = GetFrameTimeMilliseconds() }
     DT.Fight.Refresh()
     EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Tick)
     LibFury.Fight.On(NAME, "death", OnDeath)
-    Say(S.TEST_STARTED)
-    ShowHud(S.HIT_THE_DUMMY)
+    Say(GetString(SI_FURYSDPSTOOLSET_TEST_STARTED))
+    ShowHud(GetString(SI_FURYSDPSTOOLSET_HIT_THE_DUMMY))
     DT.HidePage()
 end
 
@@ -315,15 +314,15 @@ end
 function Q.Cancel()
     if not run then return end
     Stop()
-    Say(S.TEST_STOPPED)
-    lastResult, lastRec = { { text = S.TEST_STOPPED, kind = "sub" } }, nil
+    Say(GetString(SI_FURYSDPSTOOLSET_TEST_STOPPED))
+    lastResult, lastRec = { { text = GetString(SI_FURYSDPSTOOLSET_TEST_STOPPED), kind = "sub" } }, nil
     DT.ShowPage("test")
 end
 
 Fail = function(why)
     Stop()
-    Say(string.format(S.TEST_FAILED, why))
-    T.Alert(S.TEST_FAILED_SHORT, "bad", 5000, why, true)
+    Say(string.format(GetString(SI_FURYSDPSTOOLSET_TEST_FAILED), why))
+    T.Alert(GetString(SI_FURYSDPSTOOLSET_TEST_FAILED_SHORT), "bad", 5000, why, true)
     lastResult, lastRec = { { text = why, kind = "bad" } }, nil
     DT.ShowPage("test")
 end
@@ -332,18 +331,18 @@ end
 local function OnFightEnd(rec)
     if not run or not run.started then return end
     T = DT.Theme
-    if rec.tgtMax < DUMMY_LOW or rec.tgtMax > DUMMY_HIGH then return Fail(S.FAIL_NOT_DUMMY) end
+    if rec.tgtMax < DUMMY_LOW or rec.tgtMax > DUMMY_HIGH then return Fail(GetString(SI_FURYSDPSTOOLSET_FAIL_NOT_DUMMY)) end
     local killed = (rec.tgtDmg or 0) >= rec.tgtMax * KILL_SHARE
-    if not killed then return Fail(S.FAIL_NO_KILL) end
+    if not killed then return Fail(GetString(SI_FURYSDPSTOOLSET_FAIL_NO_KILL)) end
     Stop()
     local tier, ok, n, need, lines = DT.Report.Level(rec, killed)
     local AIM = DT.Report.AIM
     lastRec = rec
     if tier == 0 then
-        lastResult = { { text = S.NOT_PASSED, kind = "bad" },
-            { text = string.format(S.NEED_BASIC, T.Num(zo_round(rec.dps)), T.Num(AIM.dps[1]), DT.Pct(rec.casting), DT.Pct(AIM.castingBasic)) } }
-        Say(S.NOT_PASSED)
-        T.Alert(S.NOT_PASSED, "warn", 5000, nil, true)
+        lastResult = { { text = GetString(SI_FURYSDPSTOOLSET_NOT_PASSED), kind = "bad" },
+            { text = string.format(GetString(SI_FURYSDPSTOOLSET_NEED_BASIC), T.Num(zo_round(rec.dps)), T.Num(AIM.dps[1]), DT.Pct(rec.casting), DT.Pct(AIM.castingBasic)) } }
+        Say(GetString(SI_FURYSDPSTOOLSET_NOT_PASSED))
+        T.Alert(GetString(SI_FURYSDPSTOOLSET_NOT_PASSED), "warn", 5000, nil, true)
         DT.ShowPage("test")
         return
     end
@@ -357,7 +356,7 @@ local function OnFightEnd(rec)
     rec.code = card.code
     table.insert(sv.cards, 1, card)
     TrimCards(sv.cards)
-    local text = string.format(S.PASSED_TIER, TIERS[tier], T.Num(zo_round(rec.dps)))
+    local text = string.format(GetString(SI_FURYSDPSTOOLSET_PASSED_TIER), TIERS[tier], T.Num(zo_round(rec.dps)))
     lastResult = { { text = text, kind = "good" } }
     Say(text)
     T.Alert(text, "good", 6000, nil, true)
@@ -371,15 +370,15 @@ DT.Fight.OnEnd(OnFightEnd)
 local function DiscordText(card)
     local rec = card.rec
     local out = {
-        string.format("**%s** · %s", S.CARD_TITLE, TIERS[card.tier]),
+        string.format("**%s** · %s", GetString(SI_FURYSDPSTOOLSET_CARD_TITLE), TIERS[card.tier]),
         string.format("%s · %s · %s", card.account, card.character, DT.Theme.DateTime(card.time)),
-        string.format("**%s** · %s · %s", string.format(S.N_DPS, DT.Theme.Num(zo_round(card.dps))), DT.Clock(card.ms),
+        string.format("**%s** · %s · %s", string.format(GetString(SI_FURYSDPSTOOLSET_N_DPS), DT.Theme.Num(zo_round(card.dps))), DT.Clock(card.ms),
             rec.target or ""),
     }
     for _, line in ipairs(DT.Report.Lines(rec)) do
         out[#out + 1] = (line.ok and "+ " or "- ") .. line.text
     end
-    out[#out + 1] = string.format(S.DISCORD_VERIFY, card.code, card.account)
+    out[#out + 1] = string.format(GetString(SI_FURYSDPSTOOLSET_DISCORD_VERIFY), card.code, card.account)
     return table.concat(out, "\n")
 end
 
@@ -393,38 +392,38 @@ local function FillCard()
     cardWin.prev:SetEnabled(shownCard < #cards)
     cardWin.next:SetEnabled(shownCard > 1)
     for _, button in ipairs(cardWin.needCard) do button:SetEnabled(card ~= nil) end
-    cardWin.keep:SetText((card and card.kept and S.FIGHT_UNKEEP or S.FIGHT_KEEP))
+    cardWin.keep:SetText(GetString(card and card.kept and SI_FURYSDPSTOOLSET_FIGHT_UNKEEP or SI_FURYSDPSTOOLSET_FIGHT_KEEP))
     if not card then
-        L.Add(S.NO_CARDS, "sub")
+        L.Add(GetString(SI_FURYSDPSTOOLSET_NO_CARDS), "sub")
         L.Done()
         return
     end
     local rec = card.rec
-    L.Add(string.format(S.CARD_LEVEL, TIERS[card.tier], card.number), "good")
+    L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_CARD_LEVEL), TIERS[card.tier], card.number), "good")
     L.Add(string.format("%s · %s · %s", card.account, card.character, DT.Theme.DateTime(card.time)), "sub")
-    if card.kept then L.Add(S.CARD_KEPT, "sub") end
-    if card.build then L.Add(string.format(LF.ARMORY_BUILD, card.build), "sub") end
-    L.Add(string.format(S.CARD_DPS, Num(zo_round(card.dps)), DT.Clock(card.ms), rec.target or ""), "warn", 12)
+    if card.kept then L.Add(GetString(SI_FURYSDPSTOOLSET_CARD_KEPT), "sub") end
+    if card.build then L.Add(string.format(GetString(LIBFURY_ARMORY_BUILD), card.build), "sub") end
+    L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_CARD_DPS), Num(zo_round(card.dps)), DT.Clock(card.ms), rec.target or ""), "warn", 12)
     local function Mark(yes) return (yes and YES or NO) .. " " end
-    L.Add(string.format(S.CARD_BASIC, Num(AIM.dps[1])), "title")
-    L.Add(Mark(true) .. string.format(S.CARD_DPS_NEEDS, Num(zo_round(card.dps)), Num(AIM.dps[1])))
-    L.Add(Mark(true) .. string.format(S.CARD_CASTING, DT.Pct(rec.casting), DT.Pct(AIM.castingBasic)))
-    L.Add(string.format(S.CARD_ADVANCED, Num(AIM.dps[2]), card.need, card.lines), "title")
-    L.Add(Mark(card.dps >= AIM.dps[2]) .. string.format(S.CARD_DPS_NEEDS, Num(zo_round(card.dps)), Num(AIM.dps[2])))
-    L.Add(Mark(card.ok >= card.need) .. string.format(S.CARD_LINES, card.ok, card.lines))
-    L.Add(string.format(S.CARD_EXPERT, Num(AIM.dps[3])), "title")
-    L.Add(Mark(card.dps >= AIM.dps[3]) .. string.format(S.CARD_DPS_NEEDS, Num(zo_round(card.dps)), Num(AIM.dps[3])))
-    L.Add(Mark(card.ok == card.lines) .. string.format(S.CARD_LINES, card.ok, card.lines))
-    L.Add(S.THE_LINES, "title")
+    L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_CARD_BASIC), Num(AIM.dps[1])), "title")
+    L.Add(Mark(true) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_DPS_NEEDS), Num(zo_round(card.dps)), Num(AIM.dps[1])))
+    L.Add(Mark(true) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_CASTING), DT.Pct(rec.casting), DT.Pct(AIM.castingBasic)))
+    L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_CARD_ADVANCED), Num(AIM.dps[2]), card.need, card.lines), "title")
+    L.Add(Mark(card.dps >= AIM.dps[2]) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_DPS_NEEDS), Num(zo_round(card.dps)), Num(AIM.dps[2])))
+    L.Add(Mark(card.ok >= card.need) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_LINES), card.ok, card.lines))
+    L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_CARD_EXPERT), Num(AIM.dps[3])), "title")
+    L.Add(Mark(card.dps >= AIM.dps[3]) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_DPS_NEEDS), Num(zo_round(card.dps)), Num(AIM.dps[3])))
+    L.Add(Mark(card.ok == card.lines) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_LINES), card.ok, card.lines))
+    L.Add(GetString(SI_FURYSDPSTOOLSET_THE_LINES), "title")
     for _, line in ipairs(DT.Report.Lines(rec)) do L.Add(Mark(line.ok) .. line.text) end
-    L.Add(string.format(S.VERIFY_CODE, card.code), "sub", 16)
+    L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_VERIFY_CODE), card.code), "sub", 16)
     L.Done()
 end
 
 function Q.ShowCard(index)
     T = DT.Theme
     if not cardWin then
-        cardWin = DT.NewWindow(NAME .. "Card", 760, 760, S.CARD_TITLE, 64)
+        cardWin = DT.NewWindow(NAME .. "Card", 760, 760, GetString(SI_FURYSDPSTOOLSET_CARD_TITLE), 64)
         T.Paint(cardWin:GetNamedChild("Title"), T.GOLD)
         local function Card() return SV().cards[shownCard] end
         local function Button(suffix, text, tip, width, onClick, after)
@@ -437,19 +436,19 @@ function Q.ShowCard(index)
             end
             return button
         end
-        local one = Button("One", S.SHEET_1_SHORT, S.SHEET_1_TIP, 90,
+        local one = Button("One", GetString(SI_FURYSDPSTOOLSET_SHEET_1_SHORT), GetString(SI_FURYSDPSTOOLSET_SHEET_1_TIP), 90,
             function() if Card() then DT.Sheets.Show(Card().rec, 1) end end)
-        local two = Button("Two", S.SHEET_2_SHORT, S.SHEET_2_TIP, 90,
+        local two = Button("Two", GetString(SI_FURYSDPSTOOLSET_SHEET_2_SHORT), GetString(SI_FURYSDPSTOOLSET_SHEET_2_TIP), 90,
             function() if Card() then DT.Sheets.Show(Card().rec, 2) end end, one)
-        local copy = Button("Copy", LF.W_COPY_FOR_DISCORD, S.COPY_FOR_DISCORD_TIP, 170, function()
-            if Card() then DT.ShowText(LF.W_COPY_FOR_DISCORD, S.COPY_HINT, DiscordText(Card()), true) end
+        local copy = Button("Copy", GetString(LIBFURY_W_COPY_FOR_DISCORD), GetString(SI_FURYSDPSTOOLSET_COPY_FOR_DISCORD_TIP), 170, function()
+            if Card() then DT.ShowText(GetString(LIBFURY_W_COPY_FOR_DISCORD), GetString(SI_FURYSDPSTOOLSET_COPY_HINT), DiscordText(Card()), true) end
         end, two)
-        cardWin.prev = Button("Prev", S.OLDER, S.OLDER_CARD_TIP, 90,
+        cardWin.prev = Button("Prev", GetString(SI_FURYSDPSTOOLSET_OLDER), GetString(SI_FURYSDPSTOOLSET_OLDER_CARD_TIP), 90,
             function() shownCard = shownCard + 1; FillCard() end, copy)
-        cardWin.next = Button("Next", S.NEWER, S.NEWER_CARD_TIP, 90,
+        cardWin.next = Button("Next", GetString(SI_FURYSDPSTOOLSET_NEWER), GetString(SI_FURYSDPSTOOLSET_NEWER_CARD_TIP), 90,
             function() shownCard = shownCard - 1; FillCard() end, cardWin.prev)
         -- Keep: this card stays however many newer ones come (up to 5 kept).
-        cardWin.keep = Button("Keep", S.FIGHT_KEEP, S.CARD_KEEP_TIP, 130, function()
+        cardWin.keep = Button("Keep", GetString(SI_FURYSDPSTOOLSET_FIGHT_KEEP), GetString(SI_FURYSDPSTOOLSET_CARD_KEEP_TIP), 130, function()
             local card = Card()
             if not card then return end
             if card.kept then
@@ -461,7 +460,7 @@ function Q.ShowCard(index)
                     if other.kept then kept = kept + 1 end
                 end
                 if kept >= KEEP_MARKED then
-                    Say(string.format(S.CARD_KEPT_FULL, KEEP_MARKED))
+                    Say(string.format(GetString(SI_FURYSDPSTOOLSET_CARD_KEPT_FULL), KEEP_MARKED))
                     return
                 end
                 card.kept = true
@@ -481,10 +480,10 @@ function Q.Verify(args)
     T = DT.Theme
     local code, account = string.match(args or "", "^%s*(%S+)%s+(@%S+)%s*$")
     if not code then
-        Say(S.VERIFY_HOW)
+        Say(GetString(SI_FURYSDPSTOOLSET_VERIFY_HOW))
         return
     end
-    DT.ShowText(LF.W_VERIFY_A_CARD, S.WHAT_THE_CODE_SAYS, Q.CheckText(code, account), false)
+    DT.ShowText(GetString(LIBFURY_W_VERIFY_A_CARD), GetString(SI_FURYSDPSTOOLSET_WHAT_THE_CODE_SAYS), Q.CheckText(code, account), false)
 end
 
 -- What one code says, as text. A code for all roles ("T:.../H:.../D:...") goes to LibFury,
@@ -495,15 +494,15 @@ function Q.CheckText(code, account)
     local card, why = ReadCode(code, account)
     local text
     if not card then
-        text = why == "mismatch" and string.format(S.CODE_MISMATCH, account) or why
+        text = why == "mismatch" and string.format(GetString(SI_FURYSDPSTOOLSET_CODE_MISMATCH), account) or why
     else
         text = table.concat({
-            string.format(S.CODE_MATCHES, account),
+            string.format(GetString(SI_FURYSDPSTOOLSET_CODE_MATCHES), account),
             "",
-            string.format(S.CARD_LEVEL, TIERS[card.tier], card.number),
-            string.format(S.VERIFY_WHEN, T.DateTime(card.time)),
-            string.format(S.VERIFY_DPS, T.Num(card.dpsK * 1000)),
-            string.format(S.VERIFY_LINES, card.ok),
+            string.format(GetString(SI_FURYSDPSTOOLSET_CARD_LEVEL), TIERS[card.tier], card.number),
+            string.format(GetString(SI_FURYSDPSTOOLSET_VERIFY_WHEN), T.DateTime(card.time)),
+            string.format(GetString(SI_FURYSDPSTOOLSET_VERIFY_DPS), T.Num(card.dpsK * 1000)),
+            string.format(GetString(SI_FURYSDPSTOOLSET_VERIFY_LINES), card.ok),
         }, "\n")
     end
     return text

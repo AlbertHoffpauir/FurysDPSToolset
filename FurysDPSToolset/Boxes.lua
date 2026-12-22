@@ -12,7 +12,6 @@
 -- Nothing here updates unless one of the boxes is on.
 
 local DT = FurysDPSToolset
-local S, LF = LibFury:Texts("FurysDPSToolset"), LibFury:Texts("LibFury")   -- this addon's texts (lang/strings.lua) and LibFury's
 
 local NAME = "FurysDPSToolset_Box"
 local TICK = 250
@@ -106,12 +105,12 @@ local function UpdateRhythm(b)
     local n = 0
     if not DT.SV().heavyBuild then
         n = n + 1
-        b.Row(n, S.LIGHT_ATTACKS, DT.Pct(light), light, light >= AIM.light and T.GOOD or T.WARN, AIM.light)
+        b.Row(n, GetString(SI_FURYSDPSTOOLSET_LIGHT_ATTACKS), DT.Pct(light), light, light >= AIM.light and T.GOOD or T.WARN, AIM.light)
     end
     n = n + 1
-    b.Row(n, S.SKILLS_A_MINUTE, tostring(zo_round(perMin)), perMin / 60, T.VIOLET)
+    b.Row(n, GetString(SI_FURYSDPSTOOLSET_SKILLS_A_MINUTE), tostring(zo_round(perMin)), perMin / 60, T.VIOLET)
     n = n + 1
-    b.Row(n, S.TIME_CASTING, DT.Pct(casting), casting, casting >= AIM.casting and T.GOOD or T.WARN, AIM.casting)
+    b.Row(n, GetString(SI_FURYSDPSTOOLSET_TIME_CASTING), DT.Pct(casting), casting, casting >= AIM.casting and T.GOOD or T.WARN, AIM.casting)
     b.Count(n)
 end
 
@@ -130,14 +129,14 @@ local function UpdateKeep(b)
             b.Row(n, info.name, string.format("%.0f s", left / 1000), left / info.dur, left <= 3000 and T.WARN or T.GOOD)
         else
             local off = ""
-            if F then off = S.OFF end
+            if F then off = GetString(SI_FURYSDPSTOOLSET_OFF) end
             b.Row(n, info.name, off, 0, T.BAD)
             T.Paint(b.rows[n].name, F and T.BAD or T.SUB)
         end
     end
     if n == 0 then
         n = 1
-        b.Row(1, S.NOTHING_TO_KEEP, "", 0, T.SUB)
+        b.Row(1, GetString(SI_FURYSDPSTOOLSET_NOTHING_TO_KEEP), "", 0, T.SUB)
     end
     b.Count(n)
 end
@@ -163,24 +162,24 @@ local function UpdateAlerts(b)
     if F then
         local sk = F.sk
         if sv.alertFinisher and sk.line and F.tgtShare and F.tgtShare > 0 and F.tgtShare * 100 < sk.line then
-            Add(S.ALERT_FINISHER_NOW, DT.Pct(F.tgtShare), T.GOLD)
+            Add(GetString(SI_FURYSDPSTOOLSET_ALERT_FINISHER_NOW), DT.Pct(F.tgtShare), T.GOLD)
         end
         if sv.alertOff then
             for _, info in ipairs(sk.rows) do
                 local k = F.keep[info.name]
                 if k.n > 0 and now > k.untilMs then
-                    Add(string.format(S.ALERT_OFF_NOW, info.name), string.format("%.0f s", (now - k.untilMs) / 1000), T.BAD)
+                    Add(string.format(GetString(SI_FURYSDPSTOOLSET_ALERT_OFF_NOW), info.name), string.format("%.0f s", (now - k.untilMs) / 1000), T.BAD)
                 end
             end
         end
         if sv.alertUlt and sk.ults > 0 and F.readySince then
-            Add(LF.W_ULTIMATE_READY, string.format("%.0f s", (now - F.readySince) / 1000), T.VIOLET)
+            Add(GetString(LIBFURY_W_ULTIMATE_READY), string.format("%.0f s", (now - F.readySince) / 1000), T.VIOLET)
         end
         if sv.alertDry and F.mainShare and F.mainShare * 100 <= sv.dryPct then
-            Add(S.ALERT_DRY_NOW, DT.Pct(F.mainShare), T.WARN)
+            Add(GetString(SI_FURYSDPSTOOLSET_ALERT_DRY_NOW), DT.Pct(F.mainShare), T.WARN)
         end
         if sv.alertPotion and PotionReady() then
-            Add(S.ALERT_POTION_NOW, "", T.BLUE)
+            Add(GetString(SI_FURYSDPSTOOLSET_ALERT_POTION_NOW), "", T.BLUE)
         end
     end
     b.Count(n)
@@ -188,7 +187,7 @@ local function UpdateAlerts(b)
 end
 
 local UPDATE = { rhythm = UpdateRhythm, keep = UpdateKeep, alerts = UpdateAlerts }
-local TITLE = { rhythm = S.RHYTHM, keep = S.KEEP_TITLE, alerts = S.ALERTS }
+local TITLE = { rhythm = SI_FURYSDPSTOOLSET_RHYTHM, keep = SI_FURYSDPSTOOLSET_KEEP_TITLE, alerts = SI_FURYSDPSTOOLSET_ALERTS }
 local ROWS = { rhythm = 3, keep = MAX_KEEP, alerts = MAX_ALERTS }
 
 local function Update()
@@ -211,7 +210,7 @@ function DT.RefreshBoxes()
     local want = false
     for key in pairs(UPDATE) do
         local on = sv[key .. "On"] == true
-        if on and not boxes[key] then MakeBox(key, TITLE[key], ROWS[key], key ~= "alerts") end
+        if on and not boxes[key] then MakeBox(key, GetString(TITLE[key]), ROWS[key], key ~= "alerts") end
         if boxes[key] then boxes[key].Place() end
         if on and (DT.Fight.Current() or not sv[key .. "CombatOnly"] or sv.moving) then want = true end
     end

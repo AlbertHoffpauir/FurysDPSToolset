@@ -1,8 +1,10 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.21.13
+- Text ids now start with SI_, like the game's own (thanks to Baertram). Nothing you see changes.
+
 ## 2026.12.21.12
-- Texts are kept in one table inside LibFury instead of one global string id per text (thanks to Baertram). Nothing you see changes. Keybind names stay as they were.
-- Needs LibFury 2026.12.21.29.
+- Texts were tried in a LibFury table; replaced by 2026.12.21.13.
 
 ## 2026.12.21.11
 - Alpha test: a one-time note the first time the window opens. The addon is still under development and needs feedback from damage dealers; a button opens the comments.

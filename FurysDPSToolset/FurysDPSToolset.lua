@@ -17,11 +17,10 @@
 
 FurysDPSToolset = {}
 local DT = FurysDPSToolset
-local S, LF = LibFury:Texts("FurysDPSToolset"), LibFury:Texts("LibFury")   -- this addon's texts (lang/strings.lua) and LibFury's
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.21.12"
+DT.version = "2026.12.21.13"
 
 local defaults = {
     welcomed = false,
@@ -320,7 +319,7 @@ function DT.ResetPlaces()
         sv[key] = defaults[key]
     end
     DT.RefreshAll()
-    DT.Msg(S.BOXES_ARE_BACK)
+    DT.Msg(GetString(SI_FURYSDPSTOOLSET_BOXES_ARE_BACK))
 end
 
 ------------------------------------------------------------------------------
@@ -329,14 +328,14 @@ end
 -- has everything in the steps before it.
 ------------------------------------------------------------------------------
 DT.STEPS = {
-    { key = "start",   name = S.STEP_STARTING_OUT,
-      text = S.STEP_STARTING_OUT_TEXT,
+    { key = "start",   name = GetString(SI_FURYSDPSTOOLSET_STEP_STARTING_OUT),
+      text = GetString(SI_FURYSDPSTOOLSET_STEP_STARTING_OUT_TEXT),
       on = { "rhythmOn", "fightsOn", "fightsOpen" } },
-    { key = "dungeon", name = S.STEP_DUNGEONS,
-      text = S.STEP_DUNGEONS_TEXT,
+    { key = "dungeon", name = GetString(SI_FURYSDPSTOOLSET_STEP_DUNGEONS),
+      text = GetString(SI_FURYSDPSTOOLSET_STEP_DUNGEONS_TEXT),
       on = { "keepOn", "alertsOn" } },
-    { key = "trial",   name = LF.W_TRIALS,
-      text = S.STEP_TRIALS_TEXT,
+    { key = "trial",   name = GetString(LIBFURY_W_TRIALS),
+      text = GetString(SI_FURYSDPSTOOLSET_STEP_TRIALS_TEXT),
       on = { "alertPotion", "debOn", "setsOn" } },
 }
 
@@ -347,7 +346,7 @@ function DT.PickStep(index)
     -- with (suggested), and every switch is your own click.
     sv.step = step.key
     DT.RefreshPage()
-    DT.Msg(string.format(S.STEP_DONE, step.name))
+    DT.Msg(string.format(GetString(SI_FURYSDPSTOOLSET_STEP_DONE), step.name))
 end
 
 -- True when the step you picked (or an earlier one) suggests this switch. Before you pick, the
@@ -377,29 +376,29 @@ end
 -- Start here itself is the walkthrough in Walkthrough.lua.
 ------------------------------------------------------------------------------
 DT.START_SECTIONS = {
-    { title = S.GUIDE_1_TITLE, lines = {
-        S.GUIDE_1_A, S.GUIDE_1_B, S.GUIDE_1_C } },
-    { title = S.RHYTHM, lines = {
-        S.GUIDE_2_A, S.GUIDE_2_B } },
-    { title = S.KEEP_TITLE, lines = {
-        S.GUIDE_3_A, S.GUIDE_3_B } },
-    { title = S.ALERTS, lines = { S.GUIDE_4_A } },
-    { title = S.FIGHTS, lines = {
-        S.GUIDE_5_A, S.GUIDE_5_B } },
-    { title = S.DPS_TEST, lines = {
-        S.GUIDE_6_A, S.GUIDE_6_B, S.GUIDE_6_C } },
-    { title = S.GUIDE_7_TITLE, lines = { S.GUIDE_7_A } },
+    { title = GetString(SI_FURYSDPSTOOLSET_GUIDE_1_TITLE), lines = {
+        GetString(SI_FURYSDPSTOOLSET_GUIDE_1_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_1_B), GetString(SI_FURYSDPSTOOLSET_GUIDE_1_C) } },
+    { title = GetString(SI_FURYSDPSTOOLSET_RHYTHM), lines = {
+        GetString(SI_FURYSDPSTOOLSET_GUIDE_2_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_2_B) } },
+    { title = GetString(SI_FURYSDPSTOOLSET_KEEP_TITLE), lines = {
+        GetString(SI_FURYSDPSTOOLSET_GUIDE_3_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_3_B) } },
+    { title = GetString(SI_FURYSDPSTOOLSET_ALERTS), lines = { GetString(SI_FURYSDPSTOOLSET_GUIDE_4_A) } },
+    { title = GetString(SI_FURYSDPSTOOLSET_FIGHTS), lines = {
+        GetString(SI_FURYSDPSTOOLSET_GUIDE_5_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_5_B) } },
+    { title = GetString(SI_FURYSDPSTOOLSET_DPS_TEST), lines = {
+        GetString(SI_FURYSDPSTOOLSET_GUIDE_6_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_6_B), GetString(SI_FURYSDPSTOOLSET_GUIDE_6_C) } },
+    { title = GetString(SI_FURYSDPSTOOLSET_GUIDE_7_TITLE), lines = { GetString(SI_FURYSDPSTOOLSET_GUIDE_7_A) } },
 }
 
 local startReady = false
 function DT.ShowGuide()
     local win = FurysDPSToolset_StartHere
     local T = DT.Theme
-    T.StartPage(win, S.GUIDE_INTRO, DT.START_SECTIONS)
+    T.StartPage(win, GetString(SI_FURYSDPSTOOLSET_GUIDE_INTRO), DT.START_SECTIONS)
     if not startReady then
         startReady = true
         T.SetTitle(win, DT.title, DT.version)
-        local gear = T.Gear(win, win:GetNamedChild("Close"), DT.OpenSettings, S.SETTINGS_TIP)
+        local gear = T.Gear(win, win:GetNamedChild("Close"), DT.OpenSettings, GetString(SI_FURYSDPSTOOLSET_SETTINGS_TIP))
         T.TitleIcons(win, gear)
     end
 end
@@ -429,8 +428,8 @@ function DT.ShowAlpha()
     local function Next()
         if sv.walkthroughPending then DT.ShowWalkthrough() end
     end
-    DT.Theme.Confirm(S.ALPHA_TITLE, S.ALPHA_TEXT,
-        S.ALPHA_OPEN,
+    DT.Theme.Confirm(GetString(SI_FURYSDPSTOOLSET_ALPHA_TITLE), GetString(SI_FURYSDPSTOOLSET_ALPHA_TEXT),
+        GetString(SI_FURYSDPSTOOLSET_ALPHA_OPEN),
         function() RequestOpenUnsafeURL(DT.COMMENTS_URL) Next() end, Next)
 end
 
@@ -439,11 +438,11 @@ end
 -- Fury's other role toolsets.
 ------------------------------------------------------------------------------
 local function Help()
-    DT.Msg(string.format(LF.W_N_VN_COMMANDS_2, DT.title, DT.version))
-    for _, id in ipairs({ S.HELP_MAIN, S.HELP_START, S.HELP_GUIDE,
-        S.HELP_SETTINGS, S.HELP_FIGHT, S.HELP_TEST, S.HELP_CARD,
-        S.HELP_VERIFY, S.HELP_MOVE, S.HELP_SKILLS }) do
-        DT.Msg(id)
+    DT.Msg(string.format(GetString(LIBFURY_W_N_VN_COMMANDS_2), DT.title, DT.version))
+    for _, id in ipairs({ SI_FURYSDPSTOOLSET_HELP_MAIN, SI_FURYSDPSTOOLSET_HELP_START, SI_FURYSDPSTOOLSET_HELP_GUIDE,
+        SI_FURYSDPSTOOLSET_HELP_SETTINGS, SI_FURYSDPSTOOLSET_HELP_FIGHT, SI_FURYSDPSTOOLSET_HELP_TEST, SI_FURYSDPSTOOLSET_HELP_CARD,
+        SI_FURYSDPSTOOLSET_HELP_VERIFY, SI_FURYSDPSTOOLSET_HELP_MOVE, SI_FURYSDPSTOOLSET_HELP_SKILLS }) do
+        DT.Msg(GetString(id))
     end
 end
 
@@ -482,7 +481,7 @@ end
 ------------------------------------------------------------------------------
 local function OnPlayerActivated()
     EVENT_MANAGER:UnregisterForEvent(DT.name, EVENT_PLAYER_ACTIVATED)
-    DT.Theme.Welcome(sv, "welcomed", S.WELCOME)
+    DT.Theme.Welcome(sv, "welcomed", GetString(SI_FURYSDPSTOOLSET_WELCOME))
     -- The "Before the pull" tile in Fury's Command Center (an optional addon), shared with the
     -- other role toolsets through LibFury.
     if FurysCommandCenter then LibFury.Ready:Tile(FurysCommandCenter, DT.Theme.MENU_NAME) end

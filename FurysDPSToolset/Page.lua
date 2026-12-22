@@ -8,7 +8,6 @@
 --   Learn         (Learn.lua)
 
 local DT = FurysDPSToolset
-local S, LF = LibFury:Texts("FurysDPSToolset"), LibFury:Texts("LibFury")   -- this addon's texts (lang/strings.lua) and LibFury's
 
 local NAME = "FurysDPSToolset_Page"
 local TICK = 1000
@@ -26,57 +25,57 @@ end
 local function FillOverview(L, line)
     local T = DT.Theme
     local sv = DT.SV()
-    L.Add(S.PAGE_YOU, "title")
-    L.Add(string.format(line, LF.W_GROUP_ROLE, RoleName()))
+    L.Add(GetString(SI_FURYSDPSTOOLSET_PAGE_YOU), "title")
+    L.Add(string.format(line, GetString(LIBFURY_W_GROUP_ROLE), RoleName()))
     local stepName
     for _, step in ipairs(DT.STEPS) do
         if step.key == sv.step then stepName = step.name end
     end
     if stepName then
-        L.Add(string.format(line, S.WHERE_ARE_YOU, stepName))
+        L.Add(string.format(line, GetString(SI_FURYSDPSTOOLSET_WHERE_ARE_YOU), stepName))
     else
-        L.Add(S.PAGE_NO_STEP, "sub")
+        L.Add(GetString(SI_FURYSDPSTOOLSET_PAGE_NO_STEP), "sub")
     end
-    if sv.heavyBuild then L.Add(S.HEAVY_BUILD, "sub") end
+    if sv.heavyBuild then L.Add(GetString(SI_FURYSDPSTOOLSET_HEAVY_BUILD), "sub") end
 
-    L.Add(S.SETUP_BARS, "title")
+    L.Add(GetString(SI_FURYSDPSTOOLSET_SETUP_BARS), "title")
     local sk = DT.Skills.Cached()
-    L.Add(string.format(S.PAGE_BARS, #sk.rows, sk.line and 1 or 0, sk.ults))
-    if sk.ults > 0 then L.Add(string.format(S.SKILLS_ULT_COST, sk.ultCost), "sub") end
+    L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_PAGE_BARS), #sk.rows, sk.line and 1 or 0, sk.ults))
+    if sk.ults > 0 then L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_SKILLS_ULT_COST), sk.ultCost), "sub") end
 
-    L.Add(S.PAGE_PARTS, "title")
+    L.Add(GetString(SI_FURYSDPSTOOLSET_PAGE_PARTS), "title")
     local parts = {
-        { sv.alertsOn, S.ALERTS }, { sv.fightsOn, S.FIGHTS },
-        { sv.rhythmOn, S.RHYTHM }, { sv.keepOn, S.KEEP_TITLE },
+        { sv.alertsOn, SI_FURYSDPSTOOLSET_ALERTS }, { sv.fightsOn, SI_FURYSDPSTOOLSET_FIGHTS },
+        { sv.rhythmOn, SI_FURYSDPSTOOLSET_RHYTHM }, { sv.keepOn, SI_FURYSDPSTOOLSET_KEEP_TITLE },
     }
     for _, part in ipairs(parts) do
-        L.Add(string.format(line, part[2], GetString(part[1] and SI_CHECK_BUTTON_ON or SI_CHECK_BUTTON_OFF)),
+        L.Add(string.format(line, GetString(part[2]), GetString(part[1] and SI_CHECK_BUTTON_ON or SI_CHECK_BUTTON_OFF)),
             part[1] and "good" or "sub")
     end
 
-    L.Add(S.PAGE_LAST_FIGHT, "title")
+    L.Add(GetString(SI_FURYSDPSTOOLSET_PAGE_LAST_FIGHT), "title")
     local rec = DT.Fight.Last() or sv.fights[1]
     if rec then
         L.Add(DT.Report.Head(rec), "sub")
         for _, l in ipairs(DT.Report.Lines(rec)) do L.Add(l.text, l.ok and "good" or "warn") end
     else
-        L.Add((sv.fightsOn and S.NO_FIGHTS_YET or S.FIGHTS_OFF), "sub")
+        L.Add(GetString(sv.fightsOn and SI_FURYSDPSTOOLSET_NO_FIGHTS_YET or SI_FURYSDPSTOOLSET_FIGHTS_OFF), "sub")
     end
 
-    L.Add(S.DPS_TEST, "title")
+    L.Add(GetString(SI_FURYSDPSTOOLSET_DPS_TEST), "title")
     local card = sv.cards[1]
     if card then
-        L.Add(string.format(S.CARD_LEVEL, DT.Test.TIERS[card.tier] or "", card.number or 0), "good")
-        L.Add(string.format(S.N_DPS, T.Num(zo_round(card.dps))) .. " · " .. T.DateTime(card.time), "sub")
+        L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_CARD_LEVEL), DT.Test.TIERS[card.tier] or "", card.number or 0), "good")
+        L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_N_DPS), T.Num(zo_round(card.dps))) .. " · " .. T.DateTime(card.time), "sub")
     else
-        L.Add(S.PAGE_NO_CARD, "sub")
+        L.Add(GetString(SI_FURYSDPSTOOLSET_PAGE_NO_CARD), "sub")
     end
 end
 
 local function Fill()
     if not win or win:IsHidden() then return end
     local L = DT.Lines(win)
-    local line = S.PAGE_LINE
+    local line = GetString(SI_FURYSDPSTOOLSET_PAGE_LINE)
     if tab == "setup" then
         DT.Setup.Fill(L, line)
     elseif tab == "fights" then
@@ -126,18 +125,18 @@ local function Build()
     local title = win:GetNamedChild("Title")
     T.SetTitle(win, DT.title, DT.version)
     local close = win:GetNamedChild("Close")
-    local start = T.StartButton(win, function() DT.ShowWalkthrough() end, S.START_HERE_TIP, title)
-    local gear = T.Gear(win, close, DT.OpenSettings, S.SETTINGS_TIP)
+    local start = T.StartButton(win, function() DT.ShowWalkthrough() end, GetString(SI_FURYSDPSTOOLSET_START_HERE_TIP), title)
+    local gear = T.Gear(win, close, DT.OpenSettings, GetString(SI_FURYSDPSTOOLSET_SETTINGS_TIP))
     T.TitleIcons(win, gear, start)
 
     -- Tabs under the title bar; the page scrolls below them.
-    local TABS = { { "overview", S.TAB_OVERVIEW }, { "setup", S.TAB_SETUP }, { "fights", S.FIGHTS },
-        { "test", S.TAB_TEST }, { "learn", S.TAB_LEARN } }
+    local TABS = { { "overview", SI_FURYSDPSTOOLSET_TAB_OVERVIEW }, { "setup", SI_FURYSDPSTOOLSET_TAB_SETUP }, { "fights", SI_FURYSDPSTOOLSET_FIGHTS },
+        { "test", SI_FURYSDPSTOOLSET_TAB_TEST }, { "learn", SI_FURYSDPSTOOLSET_TAB_LEARN } }
     local previous
     for _, t in ipairs(TABS) do
         local key = t[1]
         local button = T.Tab(NAME .. "Tab" .. key, win)
-        button:SetText(t[2])
+        button:SetText(GetString(t[2]))
         button:SetDimensions(button:GetLabelControl():GetTextWidth() + 24, 30)
         if previous then
             button:SetAnchor(LEFT, previous, RIGHT, 6, 0)
@@ -156,25 +155,25 @@ local function Build()
 
     -- Bottom buttons, a row per tab. { key, tab, text, tip, width, onClick }
     local ROWS = {
-        { "fights", "overview", S.FIGHTS, S.FIGHTS_TIP, 130, function() DT.PageTab("fights") end },
-        { "cards", "overview", S.MY_CARDS, S.MY_CARDS_TIP, 130, function() DT.Test.ShowLastCard() end },
-        { "move", "overview", S.MOVE_BOXES, S.MOVE_BOXES_TIP, 170, function() DT.Theme.StartMoving() end },
-        { "again", "setup", S.SETUP_AGAIN, S.SETUP_AGAIN_TIP, 150, function() Fill() end },
-        { "copy", "setup", S.COPY_AS_TEXT, S.COPY_AS_TEXT_TIP, 150, function()
-            DT.ShowText(S.TAB_SETUP, S.COPY_HINT, DT.Setup.Text(), true)
+        { "fights", "overview", SI_FURYSDPSTOOLSET_FIGHTS, SI_FURYSDPSTOOLSET_FIGHTS_TIP, 130, function() DT.PageTab("fights") end },
+        { "cards", "overview", SI_FURYSDPSTOOLSET_MY_CARDS, SI_FURYSDPSTOOLSET_MY_CARDS_TIP, 130, function() DT.Test.ShowLastCard() end },
+        { "move", "overview", SI_FURYSDPSTOOLSET_MOVE_BOXES, SI_FURYSDPSTOOLSET_MOVE_BOXES_TIP, 170, function() DT.Theme.StartMoving() end },
+        { "again", "setup", SI_FURYSDPSTOOLSET_SETUP_AGAIN, SI_FURYSDPSTOOLSET_SETUP_AGAIN_TIP, 150, function() Fill() end },
+        { "copy", "setup", SI_FURYSDPSTOOLSET_COPY_AS_TEXT, SI_FURYSDPSTOOLSET_COPY_AS_TEXT_TIP, 150, function()
+            DT.ShowText(GetString(SI_FURYSDPSTOOLSET_TAB_SETUP), GetString(SI_FURYSDPSTOOLSET_COPY_HINT), DT.Setup.Text(), true)
         end },
-        { "older", "fights", S.OLDER, S.OLDER_FIGHT_TIP, 100, function() DT.Fights.Step(1) end },
-        { "newer", "fights", S.NEWER, S.NEWER_FIGHT_TIP, 100, function() DT.Fights.Step(-1) end },
-        { "fightOne", "fights", S.SHEET_1_SHORT, S.SHEET_1_TIP, 100, function() DT.Sheets.Show(DT.Fights.Shown(), 1) end },
-        { "fightTwo", "fights", S.SHEET_2_SHORT, S.SHEET_2_TIP, 100, function() DT.Sheets.Show(DT.Fights.Shown(), 2) end },
-        { "start", "test", S.START_TEST, S.START_TEST_TIP, 170, function() DT.Test.Start() end },
-        { "testCards", "test", S.MY_CARDS, S.MY_CARDS_TIP, 130, function() DT.Test.ShowLastCard() end },
-        { "testOne", "test", S.SHEET_1_SHORT, S.SHEET_1_TIP, 100, function() DT.Sheets.Show(DT.Test.LastRecord(), 1) end },
-        { "testTwo", "test", S.SHEET_2_SHORT, S.SHEET_2_TIP, 100, function() DT.Sheets.Show(DT.Test.LastRecord(), 2) end },
+        { "older", "fights", SI_FURYSDPSTOOLSET_OLDER, SI_FURYSDPSTOOLSET_OLDER_FIGHT_TIP, 100, function() DT.Fights.Step(1) end },
+        { "newer", "fights", SI_FURYSDPSTOOLSET_NEWER, SI_FURYSDPSTOOLSET_NEWER_FIGHT_TIP, 100, function() DT.Fights.Step(-1) end },
+        { "fightOne", "fights", SI_FURYSDPSTOOLSET_SHEET_1_SHORT, SI_FURYSDPSTOOLSET_SHEET_1_TIP, 100, function() DT.Sheets.Show(DT.Fights.Shown(), 1) end },
+        { "fightTwo", "fights", SI_FURYSDPSTOOLSET_SHEET_2_SHORT, SI_FURYSDPSTOOLSET_SHEET_2_TIP, 100, function() DT.Sheets.Show(DT.Fights.Shown(), 2) end },
+        { "start", "test", SI_FURYSDPSTOOLSET_START_TEST, SI_FURYSDPSTOOLSET_START_TEST_TIP, 170, function() DT.Test.Start() end },
+        { "testCards", "test", SI_FURYSDPSTOOLSET_MY_CARDS, SI_FURYSDPSTOOLSET_MY_CARDS_TIP, 130, function() DT.Test.ShowLastCard() end },
+        { "testOne", "test", SI_FURYSDPSTOOLSET_SHEET_1_SHORT, SI_FURYSDPSTOOLSET_SHEET_1_TIP, 100, function() DT.Sheets.Show(DT.Test.LastRecord(), 1) end },
+        { "testTwo", "test", SI_FURYSDPSTOOLSET_SHEET_2_SHORT, SI_FURYSDPSTOOLSET_SHEET_2_TIP, 100, function() DT.Sheets.Show(DT.Test.LastRecord(), 2) end },
     }
     local lastOf = {}
     for _, r in ipairs(ROWS) do
-        local button = T.Button(NAME .. "B" .. r[1], win, r[3], r[6], r[4])
+        local button = T.Button(NAME .. "B" .. r[1], win, GetString(r[3]), r[6], GetString(r[4]))
         button:SetDimensions(r[5], 30)
         if lastOf[r[2]] then
             button:SetAnchor(LEFT, lastOf[r[2]], RIGHT, 10, 0)
