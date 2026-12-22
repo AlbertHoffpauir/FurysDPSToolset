@@ -1,6 +1,6 @@
 [SIZE="1"][COLOR="#A9A9A9"][B]AI disclosure:[/B] This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments.[/COLOR][/SIZE]
 
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [COLOR="#A08CFF"][B]DPS Toolset[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5265.html"]Healer Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134.html"]Tank Toolset[/URL][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [COLOR="#A08CFF"][B]DPS Toolset[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5265.html"]Healer Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134.html"]Tank Toolset[/URL][/SIZE][/CENTER]
 
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's DPS Toolset[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]Your light attacks, your pauses, what dropped, and what to fix. In plain words.[/I][/COLOR][/SIZE][/CENTER]
@@ -100,11 +100,11 @@ Keys for the window, moving the boxes and the test are under Controls, Keybindin
 [SPOILER][LIST]
 [*][URL="https://www.esoui.com/downloads/info5106.html"]Fury's Account Sync[/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
 [*][URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Fury's Armory Toolset[/URL]: more builds than the armory has slots, loaded with a step-by-step checklist.
-[*][URL="https://www.esoui.com/downloads/info5078.html"]Fury's Character Tracker[/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
+[*][URL="https://www.esoui.com/downloads/info5078.html"]Fury's Character Toolset[/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 [*][URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL]: a small strip of live counts from all your Fury addons, and one window with a card for each.
 [*][URL="https://www.esoui.com/downloads/info5063.html"]Fury's Guild Toolset[/URL]: an officer's toolkit: bank alerts, member reports, trader week totals, raffles, events and recruiting.
 [*][URL="https://www.esoui.com/downloads/info5265.html"]Fury's Healer Toolset[/URL]: what a healer watches in a few small boxes, a death review, and a Healer Qualification Card.
-[*][URL="https://www.esoui.com/downloads/info5099.html"]Fury's Inventory Ledger[/URL]: every item you own in one list, across all your characters, the bank and your houses.
+[*][URL="https://www.esoui.com/downloads/info5099.html"]Fury's Inventory Toolset[/URL]: every item you own in one list, across all your characters, the bank and your houses.
 [*][URL="https://www.esoui.com/downloads/info5115.html"]Fury's Quality of Life[/URL]: small comforts for everyday play.
 [*][URL="https://www.esoui.com/downloads/info5134.html"]Fury's Tank Toolset[/URL]: hold your taunts, watch your resists, see every fight, and prove it with a Qualification Card.
 [/LIST]
