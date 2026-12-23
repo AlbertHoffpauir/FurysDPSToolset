@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.23.04
+- The qualification test's verify-code maths, card trimming and clock text now come from LibFury, shared with the other role toolsets. Codes of old cards read as before (checked on 20,000 made-up cards). Needs LibFury 2026.12.23.07.
+
 ## 2026.12.23.03
 - A death during a fight no longer reads as running dry: the lowest resource value is not taken while you are dead and the running dry alert stays away.
 

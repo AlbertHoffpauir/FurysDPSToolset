@@ -20,7 +20,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.23.03"
+DT.version = "2026.12.23.04"
 
 local defaults = {
     welcomed = false,
@@ -93,10 +93,7 @@ function DT.SV() return sv end
 
 function DT.Msg(text) DT.Theme.Chat(text) end
 
-function DT.Clock(ms)
-    local s = math.floor(math.max(ms or 0, 0) / 1000)
-    return string.format("%d:%02d", math.floor(s / 60), s % 60)
-end
+DT.Clock = LibFury.Clock   -- 2026.12.23.04: one clock text for all role toolsets
 
 function DT.Pct(share) return zo_round((share or 0) * 100) .. "%" end
 
