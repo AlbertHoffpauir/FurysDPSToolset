@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.23.02
+- The pull: your bars and enchants are no longer read again in the frame combat starts; the kept copy is used until bars or gear change.
+- Setup check and saved fights: an experience scroll or drink no longer shows as your food (needs LibFury 2026.12.23.04).
+
 ## 2026.12.23.01
 - Faster first minute after a login or /reloadui: the window and the report sheets are made ahead of time only when this character opened them in the last 7 days (needs LibFury 2026.12.23.03).
 
