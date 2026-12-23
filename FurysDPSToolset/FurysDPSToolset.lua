@@ -20,7 +20,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.22.02"
+DT.version = "2026.12.23.01"
 
 local defaults = {
     welcomed = false,
