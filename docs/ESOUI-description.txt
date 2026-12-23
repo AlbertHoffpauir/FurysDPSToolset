@@ -2,8 +2,8 @@
 
 [CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [COLOR="#A08CFF"][B]DPS Toolset[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5265.html"]Healer Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134.html"]Tank Toolset[/URL][/SIZE][/CENTER]
 
-[CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's DPS Toolset[/B][/COLOR][/FONT][/SIZE]
-[SIZE="3"][COLOR="#5CC2FF"][I]Your light attacks, your pauses, what dropped, and what to fix. In plain words.[/I][/COLOR][/SIZE][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/banner2.png[/IMG][/CENTER]
+
 
 [CENTER][COLOR="#FFB347"][B]Alpha test:[/B][/COLOR] this addon is still under development. If something is wrong, missing or gets in your way, please tell me in the comments.[/CENTER]
 
@@ -26,6 +26,10 @@ New damage dealers get handed two sheets of numbers and are told to work on them
 [COLOR="#A08CFF"][B]Nothing to set up.[/B][/COLOR] Read from your own bars, passives and gear, in every game language.
 
 [COLOR="#A08CFF"][B]DPS Qualification Card.[/B][/COLOR] The standard trial dummy parse, three levels, and a code others can verify.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]See it in game[/B][/COLOR][/FONT][/SIZE]
+[CENTER][URL="https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/see-1.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/see-1-small.jpg[/IMG][/URL] [URL="https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/see-2.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/see-2-small.jpg[/IMG][/URL]
+[SIZE="1"][I]Click a picture to see it full size. More pictures are at the top of this page.[/I][/SIZE][/CENTER]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Start in one minute[/B][/COLOR][/FONT][/SIZE]
 [LIST=1]
