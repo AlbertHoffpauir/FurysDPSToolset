@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.22.02
+- Shorter freeze when the world shows after a login: the boxes you have turned on are made one at a time right after the load instead of during it.
+
 ## 2026.12.22.01
 - The DPS Toolset window can be made taller: drag its top or bottom edge, like the Tank Toolset window. It remembers the height.
 

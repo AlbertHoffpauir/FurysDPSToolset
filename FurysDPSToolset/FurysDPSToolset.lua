@@ -20,7 +20,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.22.01"
+DT.version = "2026.12.22.02"
 
 local defaults = {
     welcomed = false,
@@ -279,6 +279,22 @@ function DT.RefreshAll()
     for _, fn in ipairs(REFRESH) do fn() end
 end
 
+-- 2026.12.22.02 (Albert Q247, the freeze at login, same as the Healer Toolset): at load the boxes
+-- are made one per step right after the load instead of all in the load itself. (Made the first
+-- time a box shows would move it to the start of a fight for boxes that show only in combat.)
+local refreshTask
+function DT.RefreshInSteps()
+    refreshTask = refreshTask or LibAsync:Create(DT.name .. "FirstRefresh")
+    local i = 0
+    refreshTask:Call(function()
+        i = i + 1
+        local fn = REFRESH[i]
+        if not fn then return false end
+        fn()
+        return true
+    end)
+end
+
 function DT.SetMoving(on)
     sv.moving = on
     DT.RefreshAll()
@@ -502,7 +518,7 @@ local function OnAddOnLoaded(_, name)
     DT.Theme.AddMover(DT.SetMoving)
 
     DT.InitSettings()
-    DT.RefreshAll()
+    DT.RefreshInSteps()
 
     DT.Theme.Slash(Slash, "/furydps", "/fdps")
     EVENT_MANAGER:RegisterForEvent(DT.name, EVENT_PLAYER_ACTIVATED, OnPlayerActivated)
