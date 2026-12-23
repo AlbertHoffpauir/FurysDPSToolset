@@ -369,9 +369,15 @@ local function Tick()
             F.readySince = nil
         end
     end
-    local low = Share("player", F.main)
-    F.mainShare = low
-    if low < F.low then F.low = low end
+    -- 2026.12.23.03: while you are dead the game reports an empty pool. That is not running dry:
+    -- the lowest value is not taken and the "running dry" alert stays away (mainShare = nil).
+    if IsUnitDead("player") then
+        F.mainShare = nil
+    else
+        local low = Share("player", F.main)
+        F.mainShare = low
+        if low < F.low then F.low = low end
+    end
     if F.ticks % SLOW_EVERY == 0 then Slow(target) end
 end
 

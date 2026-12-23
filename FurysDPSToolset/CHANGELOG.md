@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.23.03
+- A death during a fight no longer reads as running dry: the lowest resource value is not taken while you are dead and the running dry alert stays away.
+
 ## 2026.12.23.02
 - The pull: your bars and enchants are no longer read again in the frame combat starts; the kept copy is used until bars or gear change.
 - Setup check and saved fights: an experience scroll or drink no longer shows as your food (needs LibFury 2026.12.23.04).
