@@ -89,6 +89,20 @@ Un nivel necesita tanto su daño como sus líneas de juego:
 
 Aprobar te da una **Tarjeta de Cualificación de DPS** con un código de comprobación. **Copiar para Discord** da un mensaje para pegar. Cualquiera con el addon puede comprobar una tarjeta con `/fdps verify CODE @account`. **Conservar** en una tarjeta la guarda: tus 10 tarjetas más recientes se quedan de todos modos, más hasta 5 que marques con Conservar. Con Tank Toolset o Healer Toolset instalado, la pestaña Examen también lista tu tarjeta más reciente en cada rol.
 
+## Igual en todos los roles
+
+Fury's Tank, Healer y DPS Toolset tienen la misma ventana, las mismas pestañas, los mismos nombres y los mismos ajustes, así que sabes dónde mirar juegues lo que juegues.
+
+- **Caja de combate**: tus números del combate en curso. Tanque: tiempo de provocación y de bloqueo, daño recibido, curación recibida. Sanador: curación por segundo y sobrecuración. DPS: daño por segundo y daño al jefe.
+- **Tus rastreadores**: elige efectos de tu último combate en la pestaña **Rastreadores**: en ti, en el grupo o en el enemigo. Cada uno tiene su línea en un cuadro propio con los segundos que quedan, y su tiempo activo sale en la pestaña **Combates**. Hasta 12 por rol. Puedes copiar la lista de otro rol.
+
+Con dos o más de los tres instalados:
+
+- Cada toolset muestra sus cuadros solo mientras juegas su rol. **Seguir mi rol de grupo** lo desactiva.
+- `/frole` abre el toolset del rol que tienes elegido. Las demás palabras también valen: `/frole fights`, `/frole setup`, etc.
+- **Todos los toolsets de rol** es la primera sección de los ajustes. Cada cuadro e interruptor compartido tiene ahí una lista: marca Tanque, Sanador o DPS.
+- **Mismas posiciones en estos roles**: los cuadros que tienen todos los roles están en el mismo sitio en los roles marcados. Mueve uno y se mueve también en los demás.
+
 ## Comandos
 
 `/fdps` abre la ventana. `/furydps` hace lo mismo.

@@ -43,9 +43,10 @@ function FG.Shown()
     shown = zo_clamp(shown, 1, math.max(#fights, 1))
     return fights[shown], shown
 end
-function FG.Step(by)
-    shown = shown + by
-    DT.RefreshPage()
+function FG.Step(by) shown = shown + by end
+function FG.Index()
+    local _, index = FG.Shown()
+    return index
 end
 
 -- One fight, every side (LibFury.Roles): the lines of the saved fight in a time window, for
@@ -97,8 +98,8 @@ local function NameFight()
     if not rec then return end
     if not ESO_Dialogs[NAME_DIALOG] then
         ZO_Dialogs_RegisterCustomDialog(NAME_DIALOG, {
-            title = { text = GetString(SI_FURYSDPSTOOLSET_NAME_THIS_FIGHT) },
-            mainText = { text = GetString(SI_FURYSDPSTOOLSET_NAME_THIS_FIGHT_TEXT) },
+            title = { text = GetString(SI_LIBFURY_NAME_THIS_FIGHT) },
+            mainText = { text = GetString(SI_LIBFURY_NAME_THIS_FIGHT_TEXT) },
             editBox = { maxInputCharacters = 40 },
             buttons = {
                 { text = SI_DIALOG_ACCEPT, callback = function(dialog)
@@ -140,7 +141,7 @@ end
 local function DeleteFight()
     local rec = FG.Shown()
     if not rec then return end
-    DT.Theme.Confirm(GetString(SI_FURYSDPSTOOLSET_DELETE_FIGHT), GetString(SI_FURYSDPSTOOLSET_DELETE_FIGHT_TEXT),
+    DT.Theme.Confirm(GetString(SI_LIBFURY_DELETE_FIGHT), GetString(SI_LIBFURY_DELETE_FIGHT_TEXT),
         GetString(SI_MAIL_READ_DELETE), function()
         local fights = DT.SV().fights
         for index, other in ipairs(fights) do
@@ -172,9 +173,9 @@ local function ButtonRow(win)
         return button
     end
     keepButton = Button("Keep", GetString(SI_LIBFURY_CARD_KEEP), ToggleKeep, GetString(SI_FURYSDPSTOOLSET_FIGHT_KEEP_TIP))
-    Button("Name", GetString(SI_FURYSDPSTOOLSET_NAME), NameFight, GetString(SI_FURYSDPSTOOLSET_NAME_TIP))
-    Button("Post", GetString(SI_LIBFURY_W_POST), PostFight, GetString(SI_FURYSDPSTOOLSET_POST_TIP))
-    Button("Delete", GetString(SI_MAIL_READ_DELETE), DeleteFight, GetString(SI_FURYSDPSTOOLSET_DELETE_FIGHT_TIP))
+    Button("Name", GetString(SI_LIBFURY_NAME), NameFight, GetString(SI_FURYSDPSTOOLSET_NAME_TIP))
+    Button("Post", GetString(SI_LIBFURY_W_POST), PostFight, GetString(SI_LIBFURY_POST_TIP))
+    Button("Delete", GetString(SI_MAIL_READ_DELETE), DeleteFight, GetString(SI_LIBFURY_DELETE_FIGHT_TIP))
     return row
 end
 
@@ -239,13 +240,11 @@ local function Graph(win, rec)
 end
 
 function FG.Fill(L)
-    local sv = DT.SV()
-    local rec, index = FG.Shown()
+    local rec = FG.Shown()
     if not rec then
-        L.Add(GetString(sv.fightsOn and SI_FURYSDPSTOOLSET_NO_FIGHTS_YET or SI_FURYSDPSTOOLSET_FIGHTS_OFF), "sub", 0)
+        DT.NoFights(L)
         return
     end
-    L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_FIGHT_N_OF), index, #sv.fights), "sub", 0)
     if rec.title then L.Add(rec.title, "title", 6) end
     L.Add(DT.Report.Head(rec), "good")
     if rec.bossDmg then L.Add(GetString(SI_FURYSDPSTOOLSET_BOSS_DMG_NOTE), "sub") end
@@ -255,7 +254,7 @@ function FG.Fill(L)
     L.Control(ButtonRow(win), 10)
     keepButton:SetText(GetString(rec.kept and SI_LIBFURY_CARD_UNKEEP or SI_LIBFURY_CARD_KEEP))
     if rec.series and #rec.series > 1 then
-        L.Add(GetString(SI_FURYSDPSTOOLSET_GRAPH_TITLE), "title")
+        L.Add(GetString(SI_LIBFURY_FIGHT_GRAPH), "title")
         L.Add(GetString(SI_FURYSDPSTOOLSET_GRAPH_NOTE), "sub")
         L.Control(Graph(win, rec), 8)
     end
@@ -265,6 +264,7 @@ function FG.Fill(L)
     end
     L.Add(GetString(SI_FURYSDPSTOOLSET_WHAT_TO_FIX), "title")
     DT.Sheets.FixLines(L, rec)
+    DT.Trk.AddReport(rec.trk, L.Add)
     -- What the other role toolsets you have saved about the same fight.
     for _, side in ipairs(LibFury.Roles.Sides("dps", rec.time)) do
         L.Add(side.title, "title")

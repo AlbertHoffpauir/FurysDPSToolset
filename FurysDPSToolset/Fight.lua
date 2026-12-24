@@ -56,7 +56,7 @@ local function NewFight(startMs)
         lostMs = 0, weaveMs = 0, weaveN = 0, longGap = 0, breaks = 0,
         weaponSince = false, by = {}, la = {},
         ticks = 0, barTicks = {}, barDmg = {},
-        dmg = 0, normal = 0, crit = 0, blocked = 0, shielded = 0, hitsN = 0, hitsC = 0,
+        dmg = 0, bossSum = 0, normal = 0, crit = 0, blocked = 0, shielded = 0, hitsN = 0, hitsC = 0,
         series = {}, seriesN = 0,   -- damage per 2 seconds from your first hit, for the graph on Fights
         abil = {}, targets = {}, enchN = {},
         keep = {}, early = 0,
@@ -175,15 +175,16 @@ local targetNames = {}   -- raw target name -> its formatted name
 local SERIES_MS, SERIES_MAX = 2000, 900   -- the graph: 2 second stretches, 30 minutes at most
 local function OnDamage(pet, result, isError, abilityName, _, _, _, _, targetName, targetType, hitValue)
     if isError or not F or hitValue <= 0 or targetType == COMBAT_UNIT_TYPE_PLAYER then return end
-    -- "Count only damage on bosses": in a fight with a boss, a hit on anything else is left out of
-    -- every number. A fight with no boss counts everything.
-    if F.bossNames then
+    if F.bosses then
         local target = targetNames[targetName]
         if not target then
             target = zo_strformat("<<1>>", targetName)
             targetNames[targetName] = target
         end
-        if not F.bossNames[target] then return end
+        -- "Count only damage on bosses": a hit on anything else is left out of every number.
+        local onBoss = F.bosses[target]
+        if not onBoss and DT.SV().bossDmgOnly then return end
+        if onBoss then F.bossSum = F.bossSum + hitValue end
     end
     local now = GetFrameTimeMilliseconds()
     F.firstHit = F.firstHit or now
@@ -312,11 +313,11 @@ local function Tick()
     F.bar = bar
     F.barTicks[bar] = (F.barTicks[bar] or 0) + 1
     F.boss = F.boss or LibFury.Fight.BossName()
-    if F.boss and DT.SV().bossDmgOnly then
+    if F.boss then
         -- the bosses seen in this fight, by name (a boss that died stays on the list)
-        F.bossNames = F.bossNames or {}
+        F.bosses = F.bosses or {}
         for _, tag in ipairs(LibFury.Fight.BOSSES) do
-            if DoesUnitExist(tag) then F.bossNames[zo_strformat("<<1>>", GetUnitName(tag))] = true end
+            if DoesUnitExist(tag) then F.bosses[zo_strformat("<<1>>", GetUnitName(tag))] = true end
         end
     end
     local target = LibFury.Fight.Target()
@@ -398,14 +399,15 @@ function FI.Record(endMs)
     local rec = LibFury.Fight.Record({
         time = os.time(), combatMs = math.max(endMs - F.startMs, 1),
         account = GetDisplayName(), character = zo_strformat("<<1>>", GetUnitName("player")),
-        dmg = F.dmg, dps = F.dmg * 1000 / active,
+        dmg = F.dmg, dps = F.dmg * 1000 / active, bossDps = F.bossSum * 1000 / active,
         normal = F.normal, crit = F.crit, blocked = F.blocked, shielded = F.shielded, hitsN = F.hitsN, hitsC = F.hitsC,
         casts = F.casts, lights = F.lights, heavies = F.heavies, misses = F.misses, swapMisses = F.swapMisses,
         weave = Avg(F.weaveMs, F.weaveN), longGap = F.longGap, breaks = F.breaks, lostMs = F.lostMs,
-        bossDmg = F.bossNames and true or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax,
+        bossDmg = F.bosses and DT.SV().bossDmgOnly or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax,
         version = DT.version,
         setup = DT.Report.Snapshot(),
         series = F.series, seriesMs = SERIES_MS,
+        trk = DT.Trk.Report(),
     }, active, LibFury.Text.Clean(GetUnitZone("player")), F.boss)
     local span = F.firstCast and math.max((F.readyAt or lastHit) - F.firstCast, 1000) or 0
     rec.casting = span > 0 and zo_clamp(1 - F.lostMs / span, 0, 1) or 0
@@ -531,7 +533,7 @@ local FEEDS = {
 
 function FI.Needed()
     local sv = DT.SV()
-    return sv.rhythmOn or sv.keepOn or sv.alertsOn or sv.fightsOn or DT.Test.Running()
+    return sv.rhythmOn or sv.keepOn or sv.alertsOn or sv.liveOn or sv.fightsOn or DT.Test.Running()
 end
 
 function FI.Refresh()

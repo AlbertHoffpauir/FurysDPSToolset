@@ -56,6 +56,7 @@ A line that does not apply to your bars is left out and never counts against you
 [*][B]Setup check[/B]: penetration against the enemy's armor, critical damage against the cap, what the addon read from your bars and weapons, generic gear lines (pieces that can still be upgraded to gold, missing enchants or traits) and a ready check. [B]Compare gear[/B] saves your numbers, then shows what went up or down after you change gear.
 [*][B]Fights[/B]: the newest 10 fights, each with a damage graph, its six lines, what to fix and its two sheets. [B]Keep[/B] holds a fight past the newest 10 (up to 20), [B]Name[/B], [B]Post[/B] one line in chat, [B]Delete[/B].
 [*][B]Test[/B]: the DPS test and your cards.
+[*][B]Trackers[/B]: your own trackers, picked from the effects of your last fight.
 [*][B]Learn[/B]: what damage guides agree on, a growth path, and short Why cards behind the numbers.
 [/LIST][/SPOILER]
 [B]The boxes[/B]
@@ -63,6 +64,8 @@ A line that does not apply to your bars is left out and never counts against you
 [*][B]Rhythm[/B]: light attacks, skills a minute and time casting for the fight you are in, each with its aim.
 [*][B]What you keep up[/B]: every effect on your bars that lasts 8 seconds or longer, with the seconds left. Red when it is off.
 [*][B]Alerts[/B]: finisher now, an effect is off, ultimate ready, running dry, potion ready. Each has its own switch.
+[*][B]Battle Box[/B]: fight time, DPS and boss DPS as the fight goes.
+[*][B]Your trackers[/B]: the effects you picked on the Trackers tab, with the seconds left.
 [*][B]Enemy debuffs[/B]: the boss and your target, with the seconds left on each Major and Minor debuff and on yours.
 [*][B]Set timers[/B]: a line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again.
 [/LIST]
@@ -83,6 +86,19 @@ Every heading has a [B]?[/B] that explains it. [B]Explain this sheet[/B] says wh
 Passing gives you a [B]DPS Qualification Card[/B] with a check code and a [B]Copy for Discord[/B] button. Anyone with the addon can check a card with [FONT="Courier New"][B]/fdps verify CODE @account[/B][/FONT]. Your 10 newest cards stay, plus up to 5 you mark with [B]Keep[/B].[/SPOILER]
 [B]With Tank Toolset or Healer Toolset[/B]
 [SPOILER]Each toolset works alone. With two or more installed, a row of role tabs sits above each toolset window, and [B]Follow my group role[/B] shows each toolset's boxes only while your group role is its role. Enemy debuffs and Set timers show once, not once per toolset. The Fights tab also shows what the other toolsets saved about the same fight, so a damage dealer who dies sees the healer's death review. The Test tab lists your newest card in every role, with one check code for all of them. A fight and a card remember which [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL] build was loaded.[/SPOILER]
+[B]The same in every role[/B]
+[SPOILER]Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same names and the same settings, so you know where to look whatever you play.
+[LIST]
+[*][B]Battle Box[/B]: your numbers for the fight you are in, made for your role.
+[*][B]Your trackers[/B]: pick effects from your last fight on the [B]Trackers[/B] tab, on you, on the group or on the enemy. Each gets a row in its own box with the seconds left. Up to 12 per role.
+[/LIST]
+With two or more of the three installed:
+[LIST]
+[*]Each toolset shows its boxes only while you play its role. [B]Follow my group role[/B] turns that off.
+[*][FONT="Courier New"][B]/frole[/B][/FONT] opens the toolset of the role you have selected.
+[*][B]All role toolsets[/B] is the first box on the settings page. Each shared box and switch has a list there: tick Tank, Healer or DPS.
+[*][B]Same places in these roles[/B]: the boxes that every role has sit in the same place in the roles you tick.
+[/LIST][/SPOILER]
 [B]Commands and keys[/B]
 [SPOILER][FONT="Courier New"][B]/fdps[/B][/FONT] opens the window.
 [LIST]

@@ -79,7 +79,7 @@ local function UpdateRhythm(b)
     local n = 0
     if not DT.SV().heavyBuild then
         n = n + 1
-        b.Row(n, GetString(SI_FURYSDPSTOOLSET_LIGHT_ATTACKS), DT.Pct(light), light, light >= AIM.light and T.GOOD or T.WARN, AIM.light)
+        b.Row(n, GetString(SI_LIBFURY_LIGHT_ATTACKS), DT.Pct(light), light, light >= AIM.light and T.GOOD or T.WARN, AIM.light)
     end
     n = n + 1
     b.Row(n, GetString(SI_FURYSDPSTOOLSET_SKILLS_A_MINUTE), tostring(zo_round(perMin)), perMin / 60, T.VIOLET)
@@ -103,7 +103,7 @@ local function UpdateKeep(b)
             b.Row(n, info.name, string.format("%.0f s", left / 1000), left / info.dur, left <= 3000 and T.WARN or T.GOOD)
         else
             local off = ""
-            if F then off = GetString(SI_FURYSDPSTOOLSET_OFF) end
+            if F then off = GetString(SI_LIBFURY_OFF) end
             b.Row(n, info.name, off, 0, T.BAD)
             T.Paint(b.rows[n].name, F and T.BAD or T.SUB)
         end
@@ -149,10 +149,10 @@ local function UpdateAlerts(b)
             Add(GetString(SI_LIBFURY_W_ULTIMATE_READY), string.format("%.0f s", (now - F.readySince) / 1000), T.VIOLET)
         end
         if sv.alertDry and F.mainShare and F.mainShare * 100 <= sv.dryPct then
-            Add(GetString(SI_FURYSDPSTOOLSET_ALERT_DRY_NOW), DT.Pct(F.mainShare), T.WARN)
+            Add(GetString(SI_LIBFURY_RUNNING_DRY), DT.Pct(F.mainShare), T.WARN)
         end
         if sv.alertPotion and PotionReady() then
-            Add(GetString(SI_FURYSDPSTOOLSET_ALERT_POTION_NOW), "", T.BLUE)
+            Add(GetString(SI_LIBFURY_POTION_READY), "", T.BLUE)
         end
     end
     b.Count(n)
@@ -160,7 +160,7 @@ local function UpdateAlerts(b)
 end
 
 local UPDATE = { rhythm = UpdateRhythm, keep = UpdateKeep, alerts = UpdateAlerts }
-local TITLE = { rhythm = SI_FURYSDPSTOOLSET_RHYTHM, keep = SI_FURYSDPSTOOLSET_KEEP_TITLE, alerts = SI_FURYSDPSTOOLSET_ALERTS }
+local TITLE = { rhythm = SI_FURYSDPSTOOLSET_RHYTHM, keep = SI_LIBFURY_KEEP_TITLE, alerts = SI_LIBFURY_ALERTS }
 local ROWS = { rhythm = 3, keep = MAX_KEEP, alerts = MAX_ALERTS }
 
 local function Update()
