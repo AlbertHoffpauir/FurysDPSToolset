@@ -7,7 +7,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.23.05"
+DT.version = "2026.12.23.06"
 
 local defaults = {
     welcomed = false,
@@ -341,13 +341,20 @@ function DT.PickStep(index)
     DT.Msg(string.format(GetString(SI_FURYSDPSTOOLSET_STEP_DONE), step.name))
 end
 
+-- A step's switches as a set, made the first time it is asked for.
+local function Suggests(step, field)
+    if not step.onSet then
+        step.onSet = {}
+        for _, key in ipairs(step.on) do step.onSet[key] = true end
+    end
+    return step.onSet[field] == true
+end
+
 -- True when the step you picked (or an earlier one) suggests this switch. Before you pick, the
 -- first step's switches are the suggested ones.
 function DT.StepSuggests(field)
     for _, step in ipairs(DT.STEPS) do
-        for _, key in ipairs(step.on) do
-            if key == field then return true end
-        end
+        if Suggests(step, field) then return true end
         if step.key == sv.step or not sv.step then return false end
     end
     return false
@@ -356,9 +363,7 @@ end
 -- True when any step suggests this switch.
 function DT.InAStep(field)
     for _, step in ipairs(DT.STEPS) do
-        for _, key in ipairs(step.on) do
-            if key == field then return true end
-        end
+        if Suggests(step, field) then return true end
     end
     return false
 end

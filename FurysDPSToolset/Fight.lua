@@ -165,7 +165,7 @@ local function OnSlotUsed(slot)
                 F.early = F.early + 1
             elseif now > k.untilMs then
                 k.drops = k.drops + 1
-                if now - k.untilMs > k.longDrop then k.longDrop = now - k.untilMs end
+                k.longDrop = math.max(k.longDrop, now - k.untilMs)
             end
         else
             k.first = now
@@ -268,6 +268,13 @@ local function AddStat(key, value, weight)
     if value > s.max then s.max = value end
 end
 
+-- One sight of an effect: a tick per slow pass, and one more use when it started anew.
+local function Tick(b, e)
+    if b.at == F.slow then return end
+    b.at, b.ticks = F.slow, b.ticks + 1
+    if e.started ~= b.started then b.n, b.started = b.n + 1, e.started end
+end
+
 local function Effects(list, into, mineOnly)
     for _, e in ipairs(list) do
         if (not mineOnly or e.byMe) and e.ending > e.started and e.ending - e.started <= LONG_BUFF_S then
@@ -276,10 +283,7 @@ local function Effects(list, into, mineOnly)
                 b = { n = 0, ticks = 0, at = 0 }
                 into[e.name] = b
             end
-            if b.at ~= F.slow then
-                b.at, b.ticks = F.slow, b.ticks + 1
-                if e.started ~= b.started then b.n, b.started = b.n + 1, e.started end
-            end
+            Tick(b, e)
         end
     end
 end
@@ -498,10 +502,10 @@ function FI.Record(endMs)
     for _, e in ipairs(sk.enchants) do
         local barIndex = e.bar == HOTBAR_CATEGORY_BACKUP and 2 or 1
         local n = F.enchN[e] or 0
-        for _, b in ipairs(rec.buffs) do
+        for _, b in ipairs(rec.buffs) do   -- lean-ok: takes the highest count of several effects, searches for nothing
             if DT.Skills.EnchantFor(sk, b.name) == e then n = math.max(n, b.n) end
         end
-        for _, b in ipairs(rec.debuffs) do
+        for _, b in ipairs(rec.debuffs) do   -- lean-ok: as above
             if DT.Skills.EnchantFor(sk, b.name) == e then n = math.max(n, b.n) end
         end
         local could = math.floor(rec.ms * rec.bars[barIndex].time / e.cd)

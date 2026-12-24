@@ -58,12 +58,9 @@ local function FinisherLine(low)
         local s, e, num = string.find(low, "(%d+)%s*%%", init)
         if not s then break end
         local n = tonumber(num)
-        if n and n >= 10 and n <= 60 then
-            local around = string.sub(low, math.max(1, s - 40), math.min(#low, e + 40))
-            if HasWord(around, SI_FURYSDPSTOOLSET_MATCH_BELOW) and HasWord(around, SI_FURYSDPSTOOLSET_MATCH_HEALTH) then
-                if not best or n > best then best = n end
-            end
-        end
+        local around = n and n >= 10 and n <= 60 and string.sub(low, math.max(1, s - 40), math.min(#low, e + 40))
+        local finisher = around and HasWord(around, SI_FURYSDPSTOOLSET_MATCH_BELOW) and HasWord(around, SI_FURYSDPSTOOLSET_MATCH_HEALTH)
+        if finisher and (not best or n > best) then best = n end
         init = e + 1
     end
     return best
@@ -87,55 +84,64 @@ local function ReadSkill(id, slot, bar)
     return info
 end
 
+-- The enchant's cooldown; the Infused trait shortens it by the last number in its text.
+local function EnchantCooldown(link)
+    local cd = ENCHANT_CD
+    local traitType, traitText = GetItemLinkTraitInfo(link)
+    if traitType ~= ITEM_TRAIT_TYPE_WEAPON_INFUSED then return cd end
+    local last
+    for n in string.gmatch(Plain(traitText), "(%d+)") do last = tonumber(n) end
+    if last and last > 0 and last < 100 then cd = cd * (1 - last / 100) end
+    return cd
+end
+
+local function ReadEnchant(sk, bar, link, poison)
+    local _, header = GetItemLinkEnchantInfo(link)
+    header = zo_strformat("<<1>>", header or "")
+    if header == "" then return end
+    local cd = EnchantCooldown(link)
+    sk.enchants[#sk.enchants + 1] = { bar = bar, name = header, low = zo_strlower(header), cd = cd, poison = poison }
+end
+
 local function ReadEnchants(sk)
     for _, bar in ipairs(BARS) do
         local slots = WEAPONS[bar]
         local poison = GetItemLink(BAG_WORN, slots.poison) ~= ""
         for _, slot in ipairs(slots) do
             local link = GetItemLink(BAG_WORN, slot)
-            if link ~= "" then
-                local _, header = GetItemLinkEnchantInfo(link)
-                header = zo_strformat("<<1>>", header or "")
-                if header ~= "" then
-                    local cd = ENCHANT_CD
-                    local traitType, traitText = GetItemLinkTraitInfo(link)
-                    if traitType == ITEM_TRAIT_TYPE_WEAPON_INFUSED then
-                        local last
-                        for n in string.gmatch(Plain(traitText), "(%d+)") do last = tonumber(n) end
-                        if last and last > 0 and last < 100 then cd = cd * (1 - last / 100) end
-                    end
-                    sk.enchants[#sk.enchants + 1] = { bar = bar, name = header, low = zo_strlower(header), cd = cd, poison = poison }
-                end
-            end
+            if link ~= "" then ReadEnchant(sk, bar, link, poison) end
         end
     end
+end
+
+-- A skill seen for the first time in this scan.
+local function NoteSkill(sk, id, slot, bar)
+    if sk.byAbility[id] then return end
+    local info = ReadSkill(id, slot, bar)
+    sk.byAbility[id] = info
+    sk.skills[#sk.skills + 1] = info
+    if not sk.byName[info.name] then
+        sk.byName[info.name] = info
+        if info.keep then sk.rows[#sk.rows + 1] = info end
+    end
+    if info.line and (not sk.line or info.line > sk.line) then sk.line = info.line end
+end
+
+local function NoteSlot(sk, slot, bar)
+    local id = S.SlotAbility(slot, bar)
+    if id == 0 then return end
+    sk.slotted = sk.slotted + 1
+    NoteSkill(sk, id, slot, bar)
+    if slot ~= LibFury.ULT_SLOT then return end
+    sk.ults = sk.ults + 1
+    local cost = GetSlotAbilityCost(slot, COMBAT_MECHANIC_FLAGS_ULTIMATE, bar)
+    if cost > sk.ultCost then sk.ultCost = cost end
 end
 
 function S.Scan()
     local sk = { skills = {}, byAbility = {}, byName = {}, rows = {}, enchants = {}, ultCost = 0, ults = 0, slotted = 0 }
     for _, bar in ipairs(BARS) do
-        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
-            local id = S.SlotAbility(slot, bar)
-            if id ~= 0 then
-                sk.slotted = sk.slotted + 1
-                local info = sk.byAbility[id]
-                if not info then
-                    info = ReadSkill(id, slot, bar)
-                    sk.byAbility[id] = info
-                    sk.skills[#sk.skills + 1] = info
-                    if not sk.byName[info.name] then
-                        sk.byName[info.name] = info
-                        if info.keep then sk.rows[#sk.rows + 1] = info end
-                    end
-                    if info.line and (not sk.line or info.line > sk.line) then sk.line = info.line end
-                end
-                if slot == LibFury.ULT_SLOT then
-                    sk.ults = sk.ults + 1
-                    local cost = GetSlotAbilityCost(slot, COMBAT_MECHANIC_FLAGS_ULTIMATE, bar)
-                    if cost > sk.ultCost then sk.ultCost = cost end
-                end
-            end
-        end
+        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do NoteSlot(sk, slot, bar) end
     end
     ReadEnchants(sk)
     return sk

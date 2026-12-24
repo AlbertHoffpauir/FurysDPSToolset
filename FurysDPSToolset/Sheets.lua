@@ -126,6 +126,26 @@ local function GearLine(link)
     return table.concat(parts, " · ")
 end
 
+local function Level(value, bad, warn)
+    if value >= bad then return "bad" end
+    if value >= warn then return "warn" end
+    return nil
+end
+
+-- Which cells of a skill row are marked: weave (3), misses (4, not on a heavy attack build), time between casts (5).
+local function RowLooks(row, heavyBuild)
+    local looks = {}
+    looks[3] = Level(row.weave, WEAVE_BAD, WEAVE_WARN)
+    if not heavyBuild then looks[4] = Level(row.miss, MISS_BAD, MISS_WARN) end
+    local timed = row.dur > 0 and row.time > 0
+    if timed and row.time > row.dur * 1.08 then
+        looks[5] = "bad"
+    elseif timed and row.time < row.dur * 0.8 then
+        looks[5] = "warn"
+    end
+    return looks
+end
+
 local function FillOne()
     local T = DT.Theme
     local left, right = panels.left, panels.right
@@ -143,16 +163,8 @@ local function FillOne()
                 left.Row({ GetString(SI_FURYSDPSTOOLSET_LIGHT_ATTACK), bar.la, Sec(bar.wait) }, { [3] = "sub" })
             end
             for _, row in ipairs(bar.rows) do
-                local looks = {}
-                if row.weave >= WEAVE_BAD then looks[3] = "bad" elseif row.weave >= WEAVE_WARN then looks[3] = "warn" end
-                if not rec.heavyBuild then
-                    if row.miss >= MISS_BAD then looks[4] = "bad" elseif row.miss >= MISS_WARN then looks[4] = "warn" end
-                end
-                if row.dur > 0 and row.time > 0 then
-                    if row.time > row.dur * 1.08 then looks[5] = "bad" elseif row.time < row.dur * 0.8 then looks[5] = "warn" end
-                end
                 left.Row({ row.name, row.n, Sec(row.weave), row.miss, row.time > 0 and S1(row.time) or "·",
-                    row.dur > 0 and zo_round(row.dur / 1000) or "·" }, looks)
+                    row.dur > 0 and zo_round(row.dur / 1000) or "·" }, RowLooks(row, rec.heavyBuild))
             end
         end
     end
