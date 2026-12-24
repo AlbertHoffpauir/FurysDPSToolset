@@ -175,9 +175,7 @@ function SU.Text()
     local out = {}
     local L = {}
     function L.Add(text)
-        text = string.gsub(text, "|t[^|]*|t%s?", "")
-        text = string.gsub(text, "|c%x%x%x%x%x%x", "")
-        out[#out + 1] = (string.gsub(text, "|r", ""))
+        out[#out + 1] = LibFury.Text.Plain((string.gsub(text, "|t[^|]*|t%s?", "")))
     end
     SU.Fill(L, "%s\t%s")
     return table.concat(out, "\n")

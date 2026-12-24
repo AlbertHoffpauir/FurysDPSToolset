@@ -10,6 +10,7 @@ DT.Skills = S
 
 local BARS = { HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }
 S.BARS = BARS
+local Plain, HasWord = LibFury.Text.Plain, LibFury.Text.HasWord
 local KEEP_MIN_MS = 8000
 local ENCHANT_CD = 4000
 local GCD_MS = 1000
@@ -17,29 +18,6 @@ local WEAPONS = {
     [HOTBAR_CATEGORY_PRIMARY] = { EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, poison = EQUIP_SLOT_POISON },
     [HOTBAR_CATEGORY_BACKUP] = { EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF, poison = EQUIP_SLOT_BACKUP_POISON },
 }
-
--- The match words for this client (MATCH_* ids in the language files): comma-separated, lower case.
-local words = {}
-local function Words(id)
-    local list = words[id]
-    if list then return list end
-    list = {}
-    for word in string.gmatch(GetString(id), "[^,]+") do list[#list + 1] = word end
-    words[id] = list
-    return list
-end
-
-local function HasWord(low, id)
-    for _, word in ipairs(Words(id)) do
-        if string.find(low, word, 1, true) then return true end
-    end
-    return false
-end
-
-local function Plain(text)
-    text = string.gsub(text or "", "|c%x%x%x%x%x%x", "")
-    return (string.gsub(text, "|r", ""))
-end
 
 -- The ability on a slot, or 0 (scribed skills give their real ability).
 function S.SlotAbility(slot, bar)

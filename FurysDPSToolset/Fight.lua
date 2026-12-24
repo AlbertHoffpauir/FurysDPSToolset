@@ -33,19 +33,6 @@ function FI.Current() return F end
 function FI.Last() return last end
 function FI.OnEnd(fn) endListeners[#endListeners + 1] = fn end
 
--- The enemy to read: the first living boss, or a hostile enemy under the crosshair.
-local BOSS_TAGS = {}
-for i = 1, BOSS_RANK_ITERATION_END do BOSS_TAGS[i] = "boss" .. i end
-function DT.TargetUnit()
-    for _, tag in ipairs(BOSS_TAGS) do
-        if DoesUnitExist(tag) and not IsUnitDead(tag) then return tag end
-    end
-    if DoesUnitExist("reticleover") and not IsUnitPlayer("reticleover") and IsUnitAttackable("reticleover") then
-        return "reticleover"
-    end
-    return nil
-end
-
 local function Share(tag, power)
     local current, max = GetUnitPower(tag, power)
     if not max or max <= 0 then return 1, 0 end
@@ -328,11 +315,12 @@ local function Tick()
     if F.boss and DT.SV().bossDmgOnly then
         -- the bosses seen in this fight, by name (a boss that died stays on the list)
         F.bossNames = F.bossNames or {}
-        for _, tag in ipairs(BOSS_TAGS) do
+        for _, tag in ipairs(LibFury.Fight.BOSSES) do
             if DoesUnitExist(tag) then F.bossNames[zo_strformat("<<1>>", GetUnitName(tag))] = true end
         end
     end
-    local target = DT.TargetUnit()
+    local target = LibFury.Fight.Target()
+    if not target then F.tgtShare = nil end
     if target then
         local share, max = Share(target, COMBAT_MECHANIC_FLAGS_HEALTH)
         F.tgtShare = share
