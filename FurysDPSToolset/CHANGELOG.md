@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.23.12
+- Settings: Reset places now also sits next to Move my boxes at the top of the page.
+
 ## 2026.12.23.11
 - Reset places now also sits next to Move my boxes (Overview tab), and asks before it puts the boxes back.
 
