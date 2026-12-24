@@ -93,7 +93,7 @@ local function UpdateKeep(b)
     local F = DT.Fight.Current()
     local now = GetFrameTimeMilliseconds()
     local n = 0
-    local rows = F and F.sk.rows or DT.Skills.Cached().rows
+    local rows = F and F.sk.timed or DT.Skills.Cached().timed
     for _, info in ipairs(rows) do
         if n >= MAX_KEEP then break end
         n = n + 1
@@ -138,7 +138,7 @@ local function UpdateAlerts(b)
         if sv.alertFinisher and sk.line and F.tgtShare and F.tgtShare > 0 and F.tgtShare * 100 < sk.line then
             Add(GetString(SI_FURYSDPSTOOLSET_ALERT_FINISHER_NOW), DT.Pct(F.tgtShare), T.GOLD)
         end
-        for _, info in ipairs(sv.alertOff and sk.rows or {}) do
+        for _, info in ipairs(sv.alertOff and sk.timed or {}) do
             local k = F.keep[info.name]
             if k.n > 0 and now > k.untilMs then
                 Add(string.format(GetString(SI_FURYSDPSTOOLSET_ALERT_OFF_NOW), info.name), string.format("%.0f s", (now - k.untilMs) / 1000),

@@ -128,7 +128,7 @@ LibFury.Roles.Toolset(DT, {
         test = function() DT.ShowPage("test") end,
         card = function() DT.Test.ShowLastCard() end,
         verify = function(rest) DT.Test.Verify(rest) end,
-        skills = function() DT.PrintSkills() end,
+        skills = function() DT.Skills.Print(DT.Msg) end,
     },
     -- The "Before the pull" tile in Fury's Command Center (an optional addon), shared with the other role
     -- toolsets through LibFury.

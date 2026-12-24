@@ -13,9 +13,9 @@ local function Own(lines)
     if DT.SV().heavyBuild then lines.Add(GetString(SI_FURYSDPSTOOLSET_HEAVY_BUILD), "sub") end
     lines.Add(GetString(SI_FURYSDPSTOOLSET_SETUP_BARS), "title")
     local bars = DT.Skills.Cached()
-    lines.Add(string.format(GetString(SI_FURYSDPSTOOLSET_PAGE_BARS), #bars.rows, bars.line and 1 or 0, bars.ults))
+    lines.Add(string.format(GetString(SI_FURYSDPSTOOLSET_PAGE_BARS), #bars.timed, bars.line and 1 or 0, bars.ults))
     if bars.ults > 0 then
-        lines.Add(string.format(GetString(SI_FURYSDPSTOOLSET_SKILLS_ULT_COST), bars.ultCost), "sub")
+        lines.Add(string.format(GetString(SI_LIBFURY_SKILLS_ULT_COST), bars.ultCost), "sub")
     end
 end
 

@@ -34,10 +34,10 @@ end
 local function Bars(L)
     local sk = DT.Skills.Scan()
     L.Add(GetString(SI_FURYSDPSTOOLSET_SETUP_BARS), "title")
-    if #sk.rows > 0 then
+    if #sk.timed > 0 then
         local names = {}
-        for _, info in ipairs(sk.rows) do names[#names + 1] = string.format("%s (%d s)", info.name, zo_round(info.dur / 1000)) end
-        L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_SETUP_KEEP), #sk.rows, table.concat(names, ", ")))
+        for _, info in ipairs(sk.timed) do names[#names + 1] = string.format("%s (%d s)", info.name, zo_round(info.dur / 1000)) end
+        L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_SETUP_KEEP), #sk.timed, table.concat(names, ", ")))
     else
         L.Add(GetString(SI_FURYSDPSTOOLSET_NOTHING_TO_KEEP), "sub")
     end
