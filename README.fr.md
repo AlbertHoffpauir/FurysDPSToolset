@@ -113,3 +113,7 @@ English, Deutsch, Français, Español, Русский, 日本語 et 简体中文
 ## Licence
 
 PolyForm Noncommercial 1.0.0. Libre d'utilisation et de partage ; le vendre demande une licence séparée de l'auteur. Voir [LICENSE](LICENSE).
+
+## Disclaimer
+
+This Add-on is not created by, affiliated with or sponsored by ZeniMax Media Inc. or its affiliates. The Elder Scrolls® and related logos are registered trademarks or trademarks of ZeniMax Media Inc. in the United States and/or other countries. All rights reserved.
