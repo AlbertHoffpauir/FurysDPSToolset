@@ -13,3 +13,5 @@ Game words used (the game client's own words win over a translator):
 - Weave: de Weave / Weaving, fr Enchaînement, es Entrelazado, ru Плетение, jp 間 / ウィービング, zh 衔接
 Unverified against the game client: all of the above for ru, jp and zh; Major/Minor Breach names in every language.
 SI_FURYSDPSTOOLSET_SHEETS	title | short | Heading over the two buttons Sheet 1 and Sheet 2 on the Fights tab.
+SI_BINDING_NAME_FURYSDPSTOOLSET_GUIDE	key binding | ~40 chars | opens What each part does
+SI_BINDING_NAME_FURYSDPSTOOLSET_CLOSE	key binding | ~50 chars | same as the close command

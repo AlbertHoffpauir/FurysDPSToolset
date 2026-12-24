@@ -3,7 +3,7 @@
 
 local strings = {
 SI_BINDING_NAME_FURYSDPSTOOLSET_PAGE = "Fenster des DPS Toolset öffnen/schließen",
-SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "Meine Fenster verschieben (Rhythmus, Was du aufrechterhältst, Alarme)",
+SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "Meine Boxen verschieben",
 SI_BINDING_NAME_FURYSDPSTOOLSET_TEST = "DPS-Test öffnen",
 SI_FURYSDPSTOOLSET_SETTINGS_INTRO = "Werkzeuge für Schadensausteiler. Wähle unten, wo du als Schadensausteiler stehst, oder schalte jede Box von Hand ein. /fdps start öffnet Hier starten.",
 SI_FURYSDPSTOOLSET_WHERE_ARE_YOU = "Wo stehst du als DPS?",
@@ -19,7 +19,7 @@ SI_FURYSDPSTOOLSET_GUIDE_1_B = "Jeder Teil dieses Addons zeigt eine oder mehrere
 SI_FURYSDPSTOOLSET_GUIDE_1_C = "/fdps öffnet das Fenster. Hier starten führt dich durch jeden Teil.",
 SI_FURYSDPSTOOLSET_RHYTHM = "Rhythmus",
 SI_FURYSDPSTOOLSET_GUIDE_2_A = "Eine kleine Box für den laufenden Kampf: der Anteil deiner Fähigkeiten mit einem leichten Angriff davor, Fähigkeiten pro Minute und der Anteil der Zeit, in der du gewirkt hast.",
-SI_FURYSDPSTOOLSET_GUIDE_2_B = "Der Strich auf jedem Balken ist das Ziel.",
+SI_FURYSDPSTOOLSET_GUIDE_2_B = "Eine Zahl, die ihr Ziel erreicht, ist grün, darunter orange.",
 SI_FURYSDPSTOOLSET_GUIDE_3_A = "Eine Box mit jedem Effekt auf deinen Leisten, der 8 Sekunden oder länger hält, und den Sekunden, die seit deinem letzten Wirken übrig sind. Sie wird rot, wenn der Effekt aus ist.",
 SI_FURYSDPSTOOLSET_GUIDE_3_B = "Die Liste wird von deinen eigenen Leisten gelesen. Es steht nichts darauf, was du nicht ausgerüstet hast.",
 SI_FURYSDPSTOOLSET_GUIDE_4_A = "Eine Box mit kurzen Alarmen: Der Gegner ist unter der Schwelle deines Finishers, einer deiner Effekte ist aus, deine ultimative Fähigkeit ist bereit, deine Ressourcen gehen aus, dein Trank ist wieder bereit.",
@@ -254,5 +254,7 @@ SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Dein Schaden pro Sekunde seit deinem ersten T
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "Boss-DPS",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "Der Teil deines DPS, der an Bosse ging. 0 in einem Kampf ohne Boss.",
 SI_FURYSDPSTOOLSET_SHEETS = "Die zwei Blätter",
+SI_BINDING_NAME_FURYSDPSTOOLSET_GUIDE = "Was jeder Teil macht",
+SI_BINDING_NAME_FURYSDPSTOOLSET_CLOSE = "Boxen wegräumen, die nach einem Kampf offen bleiben",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

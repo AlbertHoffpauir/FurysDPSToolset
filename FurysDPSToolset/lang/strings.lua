@@ -4,7 +4,7 @@
 
 local strings = {
 SI_BINDING_NAME_FURYSDPSTOOLSET_PAGE = "Open/close the DPS Toolset window",
-SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "Move my windows (Rhythm, What you keep up, Alerts)",
+SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "Move my boxes",
 SI_BINDING_NAME_FURYSDPSTOOLSET_TEST = "Open the DPS test",
 SI_FURYSDPSTOOLSET_SETTINGS_INTRO = "Tools for damage dealers. Pick where you are as a damage dealer below, or turn on each box by hand. /fdps start opens Start here.",
 SI_FURYSDPSTOOLSET_WHERE_ARE_YOU = "Where are you as a DPS?",
@@ -20,7 +20,7 @@ SI_FURYSDPSTOOLSET_GUIDE_1_B = "Each part of this addon shows one or more of tho
 SI_FURYSDPSTOOLSET_GUIDE_1_C = "/fdps opens the window. Start here walks you through every part.",
 SI_FURYSDPSTOOLSET_RHYTHM = "Rhythm",
 SI_FURYSDPSTOOLSET_GUIDE_2_A = "A small box for the fight you are in: the share of your skills that had a light attack before them, skills a minute, and the share of the time you were casting.",
-SI_FURYSDPSTOOLSET_GUIDE_2_B = "The tick on each bar is the aim.",
+SI_FURYSDPSTOOLSET_GUIDE_2_B = "A number at its aim is green, under it orange.",
 SI_FURYSDPSTOOLSET_GUIDE_3_A = "A box with every effect on your bars that lasts 8 seconds or longer, and the seconds left since you last cast it. It turns red when the effect is off.",
 SI_FURYSDPSTOOLSET_GUIDE_3_B = "The list is read from your own bars. Nothing is on it that you did not slot.",
 SI_FURYSDPSTOOLSET_GUIDE_4_A = "One box of short alerts: the enemy is under your finisher's line, one of your effects is off, your ultimate is ready, you are running dry, your potion is ready again.",
@@ -255,5 +255,7 @@ SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Your damage per second since your first hit."
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "Boss DPS",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "The part of your DPS that went into bosses. 0 in a fight with no boss.",
 SI_FURYSDPSTOOLSET_SHEETS = "The two sheets",
+SI_BINDING_NAME_FURYSDPSTOOLSET_GUIDE = "What each part does",
+SI_BINDING_NAME_FURYSDPSTOOLSET_CLOSE = "Put away the boxes that stay up after a fight",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

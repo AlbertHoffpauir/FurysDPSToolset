@@ -3,7 +3,7 @@
 
 local strings = {
 SI_BINDING_NAME_FURYSDPSTOOLSET_PAGE = "Abrir/cerrar la ventana del DPS Toolset",
-SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "Mover mis ventanas (Ritmo, Lo que mantienes, Alertas)",
+SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "Mover mis cuadros",
 SI_BINDING_NAME_FURYSDPSTOOLSET_TEST = "Abrir el examen de DPS",
 SI_FURYSDPSTOOLSET_SETTINGS_INTRO = "Herramientas para quienes hacen daño. Elige abajo en qué punto estás, o activa cada cuadro a mano. /fdps start abre Empieza aquí.",
 SI_FURYSDPSTOOLSET_WHERE_ARE_YOU = "¿En qué punto estás como DPS?",
@@ -19,7 +19,7 @@ SI_FURYSDPSTOOLSET_GUIDE_1_B = "Cada parte de este addon muestra uno o varios de
 SI_FURYSDPSTOOLSET_GUIDE_1_C = "/fdps abre la ventana. Empieza aquí te guía por cada parte.",
 SI_FURYSDPSTOOLSET_RHYTHM = "Ritmo",
 SI_FURYSDPSTOOLSET_GUIDE_2_A = "Un cuadro pequeño para el combate en curso: la parte de tus habilidades con un ataque ligero antes, las habilidades por minuto y la parte del tiempo que pasaste lanzando.",
-SI_FURYSDPSTOOLSET_GUIDE_2_B = "La marca de cada barra es la meta.",
+SI_FURYSDPSTOOLSET_GUIDE_2_B = "Un número que alcanza su meta es verde, por debajo naranja.",
 SI_FURYSDPSTOOLSET_GUIDE_3_A = "Un cuadro con cada efecto de tus barras que dura 8 segundos o más, y los segundos que quedan desde que lo lanzaste. Se pone rojo cuando el efecto se ha caído.",
 SI_FURYSDPSTOOLSET_GUIDE_3_B = "La lista se lee de tus propias barras. No hay nada en ella que no hayas equipado.",
 SI_FURYSDPSTOOLSET_GUIDE_4_A = "Un cuadro de alertas cortas: el enemigo está bajo el umbral de tu remate, uno de tus efectos se ha caído, tu habilidad máxima está lista, te quedas sin recursos, tu poción vuelve a estar lista.",
@@ -254,5 +254,7 @@ SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Tu daño por segundo desde tu primer golpe.",
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "DPS a jefes",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "La parte de tu DPS que fue a los jefes. 0 en un combate sin jefe.",
 SI_FURYSDPSTOOLSET_SHEETS = "Las dos hojas",
+SI_BINDING_NAME_FURYSDPSTOOLSET_GUIDE = "Qué hace cada parte",
+SI_BINDING_NAME_FURYSDPSTOOLSET_CLOSE = "Guardar los cuadros que se quedan tras un combate",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

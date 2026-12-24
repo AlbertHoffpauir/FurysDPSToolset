@@ -3,7 +3,7 @@
 
 local strings = {
 SI_BINDING_NAME_FURYSDPSTOOLSET_PAGE = "Открыть/закрыть окно DPS Toolset",
-SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "Переместить мои окна (Ритм, Что вы поддерживаете, Оповещения)",
+SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "Переместить мои окна",
 SI_BINDING_NAME_FURYSDPSTOOLSET_TEST = "Открыть тест DPS",
 SI_FURYSDPSTOOLSET_SETTINGS_INTRO = "Инструменты для тех, кто наносит урон. Выберите ниже, на каком вы этапе, или включите каждое окно вручную. /fdps start открывает «Начать здесь».",
 SI_FURYSDPSTOOLSET_WHERE_ARE_YOU = "На каком вы этапе как DPS?",
@@ -19,7 +19,7 @@ SI_FURYSDPSTOOLSET_GUIDE_1_B = "Каждая часть этого аддона 
 SI_FURYSDPSTOOLSET_GUIDE_1_C = "/fdps открывает окно. «Начать здесь» проведёт вас по каждой части.",
 SI_FURYSDPSTOOLSET_RHYTHM = "Ритм",
 SI_FURYSDPSTOOLSET_GUIDE_2_A = "Небольшое окно для текущего боя: доля ваших способностей с лёгкой атакой перед ними, способностей в минуту и доля времени, когда вы применяли способности.",
-SI_FURYSDPSTOOLSET_GUIDE_2_B = "Метка на каждой полосе — это цель.",
+SI_FURYSDPSTOOLSET_GUIDE_2_B = "Число, достигшее цели, зелёное, ниже цели — оранжевое.",
 SI_FURYSDPSTOOLSET_GUIDE_3_A = "Окно со всеми эффектами ваших панелей, которые длятся 8 секунд или дольше, и оставшимися секундами с последнего применения. Оно краснеет, когда эффект спал.",
 SI_FURYSDPSTOOLSET_GUIDE_3_B = "Список читается с ваших собственных панелей. В нём нет ничего, чего вы не поставили.",
 SI_FURYSDPSTOOLSET_GUIDE_4_A = "Одно окно коротких оповещений: враг ниже порога вашего добивания, один из ваших эффектов спал, ваша абсолютная способность готова, ресурсы заканчиваются, ваше зелье снова готово.",
@@ -254,5 +254,7 @@ SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Ваш урон в секунду с перв
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "DPS по боссу",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "Часть вашего урона в секунду, которая пришлась на боссов. 0 в бою без босса.",
 SI_FURYSDPSTOOLSET_SHEETS = "Два листа",
+SI_BINDING_NAME_FURYSDPSTOOLSET_GUIDE = "Что делает каждая часть",
+SI_BINDING_NAME_FURYSDPSTOOLSET_CLOSE = "Убрать окна, которые остаются после боя",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

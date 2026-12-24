@@ -3,7 +3,7 @@
 
 local strings = {
 SI_BINDING_NAME_FURYSDPSTOOLSET_PAGE = "打开/关闭 DPS Toolset 窗口",
-SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "移动我的框（节奏、你维持的效果、警报）",
+SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "移动我的框",
 SI_BINDING_NAME_FURYSDPSTOOLSET_TEST = "打开 DPS 测试",
 SI_FURYSDPSTOOLSET_SETTINGS_INTRO = "给输出职责用的工具。在下面选择你作为输出处在哪个阶段，或者手动开启每个框。/fdps start 打开“从这里开始”。",
 SI_FURYSDPSTOOLSET_WHERE_ARE_YOU = "你作为 DPS 处在哪个阶段？",
@@ -19,7 +19,7 @@ SI_FURYSDPSTOOLSET_GUIDE_1_B = "这个插件的每个部分把其中一个或几
 SI_FURYSDPSTOOLSET_GUIDE_1_C = "/fdps 打开窗口。“从这里开始”会带你看每个部分。",
 SI_FURYSDPSTOOLSET_RHYTHM = "节奏",
 SI_FURYSDPSTOOLSET_GUIDE_2_A = "当前战斗用的小框：前面有轻攻击的技能占比、每分钟技能数，以及你在施放的时间占比。",
-SI_FURYSDPSTOOLSET_GUIDE_2_B = "每条上的刻度就是目标。",
+SI_FURYSDPSTOOLSET_GUIDE_2_B = "达到目标的数字为绿色，低于目标为橙色。",
 SI_FURYSDPSTOOLSET_GUIDE_3_A = "一个框，列出你技能栏上持续 8 秒或更久的每个效果，以及自上次施放后剩余的秒数。效果断了会变红。",
 SI_FURYSDPSTOOLSET_GUIDE_3_B = "列表读取自你自己的技能栏。你没装的东西不会出现在上面。",
 SI_FURYSDPSTOOLSET_GUIDE_4_A = "一个短警报框：敌人低于你终结技的血线、你的某个效果断了、终极技能已就绪、资源快见底、药水再次可用。",
@@ -254,5 +254,7 @@ SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "从你第一次命中起的每秒伤害。",
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "首领 DPS",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "你的 DPS 中打在首领身上的部分。没有首领的战斗为 0。",
 SI_FURYSDPSTOOLSET_SHEETS = "两张表",
+SI_BINDING_NAME_FURYSDPSTOOLSET_GUIDE = "各部分的作用",
+SI_BINDING_NAME_FURYSDPSTOOLSET_CLOSE = "收起战斗后仍显示的框",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

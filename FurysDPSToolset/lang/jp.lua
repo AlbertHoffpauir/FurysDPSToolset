@@ -3,7 +3,7 @@
 
 local strings = {
 SI_BINDING_NAME_FURYSDPSTOOLSET_PAGE = "DPS Toolset のウィンドウを開く/閉じる",
-SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "ボックスを移動 (リズム、維持するもの、アラート)",
+SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "ボックスを移動",
 SI_BINDING_NAME_FURYSDPSTOOLSET_TEST = "DPSテストを開く",
 SI_FURYSDPSTOOLSET_SETTINGS_INTRO = "ダメージ役のためのツールです。下でダメージ役としての段階を選ぶか、各ボックスを手動でオンにしてください。/fdps start で「ここから開始」を開きます。",
 SI_FURYSDPSTOOLSET_WHERE_ARE_YOU = "DPSとしての段階は?",
@@ -19,7 +19,7 @@ SI_FURYSDPSTOOLSET_GUIDE_1_B = "このアドオンの各部分は、それらの
 SI_FURYSDPSTOOLSET_GUIDE_1_C = "/fdps でウィンドウを開きます。「ここから開始」がすべての部分を案内します。",
 SI_FURYSDPSTOOLSET_RHYTHM = "リズム",
 SI_FURYSDPSTOOLSET_GUIDE_2_A = "現在の戦闘用の小さなボックス: 前に通常攻撃があったスキルの割合、1分あたりのスキル数、スキルを使っていた時間の割合。",
-SI_FURYSDPSTOOLSET_GUIDE_2_B = "各バーの目盛りが目標です。",
+SI_FURYSDPSTOOLSET_GUIDE_2_B = "目標に達した数値は緑、下回るとオレンジです。",
 SI_FURYSDPSTOOLSET_GUIDE_3_A = "バーにある8秒以上続くすべての効果と、最後に使ってからの残り秒数を示すボックス。効果が切れると赤くなります。",
 SI_FURYSDPSTOOLSET_GUIDE_3_B = "リストは自分のバーから読み取ります。セットしていないものは載りません。",
 SI_FURYSDPSTOOLSET_GUIDE_4_A = "短いアラートのボックス: 敵がフィニッシャーのラインを下回った、効果が切れた、アルティメットが使える、リソースが切れそう、ポーションが再び使える。",
@@ -254,5 +254,7 @@ SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "最初の命中からの毎秒ダメージで
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "ボスDPS",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "DPSのうちボスに入った分です。ボスのいない戦闘では0です。",
 SI_FURYSDPSTOOLSET_SHEETS = "2枚のシート",
+SI_BINDING_NAME_FURYSDPSTOOLSET_GUIDE = "各部分の説明",
+SI_BINDING_NAME_FURYSDPSTOOLSET_CLOSE = "戦闘後に残っているボックスをしまう",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

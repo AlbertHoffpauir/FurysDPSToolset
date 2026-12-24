@@ -3,7 +3,7 @@
 
 local strings = {
 SI_BINDING_NAME_FURYSDPSTOOLSET_PAGE = "Ouvrir/fermer la fenêtre du DPS Toolset",
-SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "Déplacer mes fenêtres (Rythme, Ce que vous maintenez, Alertes)",
+SI_BINDING_NAME_FURYSDPSTOOLSET_MOVE = "Déplacer mes cadres",
 SI_BINDING_NAME_FURYSDPSTOOLSET_TEST = "Ouvrir le test de DPS",
 SI_FURYSDPSTOOLSET_SETTINGS_INTRO = "Des outils pour ceux qui infligent les dégâts. Choisissez ci-dessous où vous en êtes, ou activez chaque cadre à la main. /fdps start ouvre Commencer ici.",
 SI_FURYSDPSTOOLSET_WHERE_ARE_YOU = "Où en êtes-vous comme DPS ?",
@@ -19,7 +19,7 @@ SI_FURYSDPSTOOLSET_GUIDE_1_B = "Chaque partie de cet addon montre une ou plusieu
 SI_FURYSDPSTOOLSET_GUIDE_1_C = "/fdps ouvre la fenêtre. Commencer ici vous guide dans chaque partie.",
 SI_FURYSDPSTOOLSET_RHYTHM = "Rythme",
 SI_FURYSDPSTOOLSET_GUIDE_2_A = "Un petit cadre pour le combat en cours : la part de vos compétences précédées d'une attaque légère, les compétences par minute et la part du temps passée à lancer.",
-SI_FURYSDPSTOOLSET_GUIDE_2_B = "Le repère sur chaque barre est l'objectif.",
+SI_FURYSDPSTOOLSET_GUIDE_2_B = "Un chiffre qui atteint son objectif est vert, en dessous orange.",
 SI_FURYSDPSTOOLSET_GUIDE_3_A = "Un cadre avec chaque effet de vos barres qui dure 8 secondes ou plus, et les secondes restantes depuis votre dernier lancement. Il passe au rouge quand l'effet est tombé.",
 SI_FURYSDPSTOOLSET_GUIDE_3_B = "La liste est lue sur vos propres barres. Rien n'y figure que vous n'ayez équipé.",
 SI_FURYSDPSTOOLSET_GUIDE_4_A = "Un cadre d'alertes courtes : l'ennemi est sous le seuil de votre coup de grâce, un de vos effets est tombé, votre ultime est prêt, vous êtes bientôt à sec, votre potion est de nouveau prête.",
@@ -254,5 +254,7 @@ SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Vos dégâts par seconde depuis votre premier
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "DPS sur boss",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "La part de votre DPS qui est allée aux boss. 0 dans un combat sans boss.",
 SI_FURYSDPSTOOLSET_SHEETS = "Les deux feuilles",
+SI_BINDING_NAME_FURYSDPSTOOLSET_GUIDE = "À quoi sert chaque partie",
+SI_BINDING_NAME_FURYSDPSTOOLSET_CLOSE = "Ranger les cadres qui restent affichés après un combat",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
