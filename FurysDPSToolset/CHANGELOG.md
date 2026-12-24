@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.24.05
+- Tidier code, nothing you see changes: long lines are wrapped.
+
 ## 2026.12.24.04
 - **Every box works in every role.** DPS Toolset now has all 13 boxes of the role toolsets: the ones you know, plus Group buffs, Resources and horn, Meter, Taunt list, Target warning and Combat warning. Each box has its own list of lines (**Lines for DPS**), and it can show lines of the other roles, such as your healing or your block. New boxes are off until you turn them on. The boxes you use stay on with the lines you had, in the same place and size.
 - The bars in What you keep up and Rhythm are gone: the number itself is green at its aim and orange under it, as in the other roles.

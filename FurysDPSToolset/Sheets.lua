@@ -154,7 +154,8 @@ local function FillOne()
     left.Reset(88)
     right.Reset(88)
     left.Cols({ { 250 }, { 40, true }, { 62, true }, { 50, true }, { 56, true }, { 56, true } })
-    left.Row({ GetString(SI_FURYSDPSTOOLSET_COL_SKILL), "#", GetString(SI_FURYSDPSTOOLSET_COL_WEAVE), GetString(SI_FURYSDPSTOOLSET_COL_MISS),
+    left.Row({ GetString(SI_FURYSDPSTOOLSET_COL_SKILL), "#", GetString(SI_FURYSDPSTOOLSET_COL_WEAVE),
+        GetString(SI_FURYSDPSTOOLSET_COL_MISS),
         GetString(SI_LIBFURY_TIME), GetString(SI_FURYSDPSTOOLSET_COL_LASTS) }, nil,
         { nil, GetString(SI_FURYSDPSTOOLSET_NOTE_COUNT), GetString(SI_FURYSDPSTOOLSET_NOTE_WEAVE), GetString(SI_FURYSDPSTOOLSET_NOTE_MISS),
           GetString(SI_FURYSDPSTOOLSET_NOTE_TIME), GetString(SI_FURYSDPSTOOLSET_NOTE_LASTS) }, true)
@@ -188,7 +189,8 @@ local function FillOne()
                 { GetString(SI_FURYSDPSTOOLSET_NOTE_MISS) })
     end
     for _, e in ipairs(rec.ench or {}) do
-        right.Row({ string.format(GetString(SI_FURYSDPSTOOLSET_ENCHANT_ROW), e.bar, e.name), e.poison and "·" or (e.n .. " / " .. e.could) },
+        right.Row({ string.format(GetString(SI_FURYSDPSTOOLSET_ENCHANT_ROW), e.bar, e.name), e.poison and "·"
+            or (e.n .. " / " .. e.could) },
             { [2] = (e.poison or e.n < e.could * 0.6) and "warn" or nil }, { GetString(SI_FURYSDPSTOOLSET_NOTE_ENCHANT) })
     end
     local setup = rec.setup
@@ -230,7 +232,8 @@ local function FillTwo()
     a.Title(GetString(SI_FURYSDPSTOOLSET_RESOURCES_EACH_SECOND), GetString(SI_FURYSDPSTOOLSET_NOTE_RESOURCES))
     a.Cols({ { 130 }, { 86, true }, { 86, true } })
     a.Row({ "", GetString(SI_FURYSDPSTOOLSET_GAINED), GetString(SI_LIBFURY_SPENT) }, nil, nil, true)
-    local RES = { { "magicka", GetString("SI_ATTRIBUTES", ATTRIBUTE_MAGICKA) }, { "stamina", GetString("SI_ATTRIBUTES", ATTRIBUTE_STAMINA) },
+    local RES = { { "magicka", GetString("SI_ATTRIBUTES", ATTRIBUTE_MAGICKA) },
+        { "stamina", GetString("SI_ATTRIBUTES", ATTRIBUTE_STAMINA) },
         { "ultimate", GetString(SI_LIBFURY_ULTIMATE) } }
     for _, r in ipairs(RES) do
         local v = rec.res[r[1]]
@@ -313,7 +316,8 @@ local NOTES = {
       { SI_LIBFURY_TIME, SI_FURYSDPSTOOLSET_NOTE_TIME }, { SI_FURYSDPSTOOLSET_COL_LASTS, SI_FURYSDPSTOOLSET_NOTE_LASTS },
       { SI_FURYSDPSTOOLSET_NOTE_BAR_TITLE, SI_FURYSDPSTOOLSET_NOTE_BAR },
           { SI_FURYSDPSTOOLSET_WEAVING_AVERAGE, SI_FURYSDPSTOOLSET_NOTE_AVERAGE },
-      { SI_FURYSDPSTOOLSET_TIME_LOST, SI_FURYSDPSTOOLSET_NOTE_LOST }, { SI_FURYSDPSTOOLSET_WEAPON_ATTACKS, SI_FURYSDPSTOOLSET_NOTE_ATTACKS },
+      { SI_FURYSDPSTOOLSET_TIME_LOST, SI_FURYSDPSTOOLSET_NOTE_LOST },
+          { SI_FURYSDPSTOOLSET_WEAPON_ATTACKS, SI_FURYSDPSTOOLSET_NOTE_ATTACKS },
       { SI_FURYSDPSTOOLSET_FIRED, SI_FURYSDPSTOOLSET_NOTE_ENCHANT } },
     { { "DPS", SI_FURYSDPSTOOLSET_NOTE_DPS }, { SI_FURYSDPSTOOLSET_ACTIVE_TIME, SI_FURYSDPSTOOLSET_NOTE_ACTIVE },
         { SI_FURYSDPSTOOLSET_NORMAL, SI_FURYSDPSTOOLSET_NOTE_SPLIT },
