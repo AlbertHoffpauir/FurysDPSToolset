@@ -89,6 +89,20 @@ Eine Stufe braucht sowohl ihren Schaden als auch ihre Spielzeilen:
 
 Wer besteht, bekommt eine **DPS-Qualifikationskarte** mit einem Prüfcode. **Für Discord kopieren** gibt einen Beitrag zum Einfügen. Jeder mit dem Addon kann eine Karte mit `/fdps verify CODE @account` prüfen. **Behalten** auf einer Karte hält sie fest: Deine 10 neuesten Karten bleiben ohnehin, dazu bis zu 5, die du mit Behalten markierst. Ist Tank Toolset oder Healer Toolset installiert, listet der Reiter Test außerdem deine neueste Karte in jeder Rolle.
 
+## In jeder Rolle gleich
+
+Fury's Tank, Healer und DPS Toolset haben dasselbe Fenster, dieselben Reiter, dieselben Namen und dieselben Einstellungen. So weißt du immer, wo du nachsehen musst, egal was du spielst.
+
+- **Battle Box**: deine Zahlen für den laufenden Kampf. Tank: Spott- und Block-Zeit, erlittener Schaden, erhaltene Heilung. Heiler: Heilung pro Sekunde und Überheilung. DPS: Schaden pro Sekunde und Boss-Schaden.
+- **Deine Tracker**: Wähle im Reiter **Tracker** Effekte aus deinem letzten Kampf: auf dir, auf der Gruppe oder auf dem Gegner. Jeder bekommt eine Zeile in einer eigenen Box mit den Restsekunden, und wie lange er aktiv war, steht im Reiter **Kämpfe**. Bis zu 12 pro Rolle. Du kannst die Liste einer anderen Rolle kopieren.
+
+Wenn zwei oder mehr der drei installiert sind:
+
+- Jedes Toolset zeigt seine Boxen nur, solange du seine Rolle spielst. **Meiner Gruppenrolle folgen** schaltet das ab.
+- `/frole` öffnet das Toolset der Rolle, die du gewählt hast. Die anderen Wörter gehen auch: `/frole fights`, `/frole setup` und so weiter.
+- **Alle Rollen-Toolsets** ist die erste Box auf der Einstellungsseite. Jede gemeinsame Box und jeder gemeinsame Schalter hat dort eine Liste: Hake Tank, Heiler oder DPS an.
+- **Gleiche Positionen in diesen Rollen**: Die Boxen, die jede Rolle hat, stehen in den angehakten Rollen am selben Platz. Verschiebst du eine, verschiebt sie sich auch in den anderen.
+
 ## Befehle
 
 `/fdps` öffnet das Fenster. `/furydps` macht dasselbe.

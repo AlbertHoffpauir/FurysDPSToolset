@@ -45,12 +45,13 @@ A line that does not apply to your bars is left out and never counts against you
 
 ## The DPS Toolset window
 
-Five tabs.
+Six tabs.
 
 - **Overview**: your role, what your bars hold, which parts are on, your last fight and your last card.
 - **Setup check**: your penetration against the enemy's armor, your critical damage against the cap, what the addon read from your bars and weapons, generic gear lines (pieces that can still be upgraded to gold, pieces under your level, missing enchants or traits) and whether you are ready (food, mundus stone, weapon charge, empty slots, unspent points).
 - **Fights**: the newest 10 fights, each with a graph of its damage, its six lines, what to fix and its two sheets. **Keep** holds a fight past the newest 10 (up to 20), **Name** gives it a name, **Post** puts one line in chat, **Delete** removes it.
 - **Test**: the DPS test and your cards.
+- **Trackers**: your own trackers, picked from the effects the game showed in your last fight. Tick an effect to track it (up to 12).
 - **Learn**: what damage guides agree on, the growth path, and short Why cards behind the numbers.
 
 ## The boxes
@@ -58,6 +59,8 @@ Five tabs.
 - **Rhythm.** For the fight you are in: the share of your skills that had a light attack before them, skills a minute, and the share of the time you were casting. The tick on each bar is the aim.
 - **What you keep up.** Every effect on your bars that lasts 8 seconds or longer, with the seconds left since you last cast it. It turns red when the effect is off.
 - **Alerts.** Finisher now, an effect is off, ultimate ready, running dry, potion ready. Each has its own switch.
+- **Battle Box.** Fight time, DPS and boss DPS as the fight goes. Each line has its own switch, as a column or a strip.
+- **Your trackers.** The effects you picked on the Trackers tab, with the seconds left.
 - **Enemy debuffs.** The boss and your target, with the seconds left on each Major and Minor debuff and on yours.
 - **Set timers.** A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again.
 
@@ -87,6 +90,20 @@ A level needs both its damage and its play lines:
 
 Passing gives you a **DPS Qualification Card** with a check code. **Copy for Discord** gives one post to paste. Anyone with the addon can check a card with `/fdps verify CODE @account`. **Keep** on a card holds it: your 10 newest cards stay anyway, plus up to 5 you mark with Keep. With Tank Toolset or Healer Toolset installed, the Test tab also lists your newest card in every role.
 
+## The same in every role
+
+Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same names and the same settings, so you know where to look whatever you play.
+
+- **Battle Box**: your numbers for the fight you are in. Tank: taunt and block uptime, damage taken, healing in. Healer: healing per second and overheal. DPS: damage per second and boss damage.
+- **Your trackers**: pick effects from your last fight on the **Trackers** tab: on you, on the group or on the enemy. Each gets a row in its own box with the seconds left, and its uptime shows on the **Fights** tab. Up to 12 per role. You can copy the list of another role.
+
+With two or more of the three installed:
+
+- Each toolset shows its boxes only while you play its role. **Follow my group role** turns that off.
+- `/frole` opens the toolset of the role you have selected. The other words work too: `/frole fights`, `/frole setup` and so on.
+- **All role toolsets** is the first box on the settings page. Each shared box and switch has a list there: tick Tank, Healer or DPS.
+- **Same places in these roles**: the boxes that every role has sit in the same place in the roles you tick. Move one and it moves in the others.
+
 ## Commands
 
 `/fdps` opens the window. `/furydps` does the same.
@@ -96,6 +113,8 @@ Passing gives you a **DPS Qualification Card** with a check code. **Copy for Dis
 - `/fdps close`: puts away the boxes that stay up after a fight
 - `/fdps settings`: the settings page
 - `/fdps fights`: saved fights
+- `/fdps overview`, `/fdps setup`, `/fdps trackers`, `/fdps learn`: the other tabs
+- `/frole`: the toolset of the role you have selected
 - `/fdps test`: the DPS test
 - `/fdps card`: your newest card
 - `/fdps verify CODE @account`: check a card
