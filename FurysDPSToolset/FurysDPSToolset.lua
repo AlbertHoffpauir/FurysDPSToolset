@@ -7,7 +7,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.24.01"
+DT.version = "2026.12.24.02"
 
 local defaults = {
     welcomed = false,
@@ -94,32 +94,8 @@ function DT.Label(name, parent, size, color, align)
     return LibFury.RoleBox.Label(DT.Theme, name, parent, size, color, align)
 end
 
--- A bar: a dim back, a fill and an aim tick. bar.Set(share, color, aim)
-function DT.Bar(name, parent, w, h)
-    local T = DT.Theme
-    local bar = {}
-    bar.back = T.Rect(name .. "Back", parent, T.STRIPE, DL_CONTROLS, 1)
-    bar.back:SetDimensions(w, h)
-    bar.fill = T.Rect(name .. "Fill", parent, T.GOOD, DL_CONTROLS, 2)
-    bar.fill:SetHeight(h)
-    bar.fill:SetAnchor(TOPLEFT, bar.back, TOPLEFT, 0, 0)
-    bar.tick = T.Rect(name .. "Tick", parent, T.TEXT, DL_CONTROLS, 3)
-    bar.tick:SetDimensions(2, h + 6)
-    bar.tick:SetHidden(true)
-    bar.w = w
-    function bar.Set(share, color, aim)
-        share = zo_clamp(share or 0, 0, 1)
-        bar.fill:SetWidth(math.max(1, zo_round(bar.w * share)))
-        bar.fill:SetHidden(share <= 0)
-        if color then T.Paint(bar.fill, color) end
-        bar.tick:SetHidden(aim == nil)
-        if aim then
-            bar.tick:ClearAnchors()
-            bar.tick:SetAnchor(LEFT, bar.back, LEFT, zo_round(bar.w * aim), 0)
-        end
-    end
-    return bar
-end
+-- A bar: a dim back and a fill. bar.Set(share, color, aim); aim = a thin mark at that share.
+function DT.Bar(name, parent, w, h) return LibFury.RoleBox.Bar(DT.Theme, name, parent, w, h) end
 
 function DT.MakeBox(name, xKey, yKey, scaleKey)
     return LibFury.RoleBox.Frame(DT.Theme, name, DT.SV, xKey, yKey, scaleKey)
@@ -131,63 +107,9 @@ function DT.NewWindow(name, w, h, title, scroll)
     return LibFury.RoleBox.Window(DT.Theme, name, w, h, title, scroll)
 end
 
-function DT.ShowWindow(win)
-    if win:IsHidden() then SCENE_MANAGER:ShowTopLevel(win) end
-    DT.Theme.OnTop(win)
-end
+function DT.ShowWindow(win) LibFury.RoleBox.Show(DT.Theme, win) end
 
--- Lines in a window's scrolling body. kind: "title" (blue heading), "sub" (grey), "good", "bad",
--- "warn" or nil (plain).
-local LINE_LOOK = { title = "BLUE", sub = "SUB", good = "GOOD", bad = "BAD", warn = "WARN" }
-function DT.Lines(win)
-    local T = DT.Theme
-    local prefix = win:GetName() .. "Line"
-    local index, previous = 0, nil
-    local lines = {}
-    win.extras = win.extras or {}
-    win.lineRun = (win.lineRun or 0) + 1
-    function lines.Add(text, kind, gap)
-        index = index + 1
-        local label = WINDOW_MANAGER:GetControlByName(prefix .. index)
-            or WINDOW_MANAGER:CreateControl(prefix .. index, win.child, CT_LABEL)
-        label:SetWidth(win.lineWidth)
-        label:SetFont(kind == "title" and T.Font(T.FONT_SECTION) or T.Font(LibFury.FONT_18))
-        T.Paint(label, T[LINE_LOOK[kind] or "TEXT"])
-        label:SetText(text)
-        label:SetHidden(false)
-        label:ClearAnchors()
-        if previous then
-            label:SetAnchor(TOPLEFT, previous, BOTTOMLEFT, 0, gap or (kind == "title" and 16 or 4))
-        else
-            label:SetAnchor(TOPLEFT, win.child, TOPLEFT, 0, 0)
-        end
-        previous = label
-    end
-    -- A control of your own (a graph, a row of buttons) as the next line.
-    function lines.Control(control, gap)
-        control:SetHidden(false)
-        control:ClearAnchors()
-        if previous then
-            control:SetAnchor(TOPLEFT, previous, BOTTOMLEFT, 0, gap or 8)
-        else
-            control:SetAnchor(TOPLEFT, win.child, TOPLEFT, 0, 0)
-        end
-        previous = control
-        win.extras[control] = index
-        control.furyLineRun = win.lineRun
-    end
-    function lines.Done()
-        for control in pairs(win.extras) do
-            if control.furyLineRun ~= win.lineRun then control:SetHidden(true) end
-        end
-        for i = index + 1, win.lineCount do
-            local label = WINDOW_MANAGER:GetControlByName(prefix .. i)
-            if label then label:SetHidden(true) end
-        end
-        win.lineCount = math.max(win.lineCount, index)
-    end
-    return lines
-end
+function DT.Lines(win) return LibFury.RoleBox.Lines(DT.Theme, win) end
 
 -- Moving the boxes: the shared "Move my windows" screen of every Fury addon (LibFury).
 local REFRESH = {}   -- every part's refresh, filled by the part's file

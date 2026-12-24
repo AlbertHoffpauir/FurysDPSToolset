@@ -52,11 +52,7 @@ local function MakeBox(key, title, rows, withBar)
             local row = b.rows[i]
             row.name:SetHidden(true)
             row.value:SetHidden(true)
-            if row.bar then
-                row.bar.back:SetHidden(true)
-                row.bar.fill:SetHidden(true)
-                row.bar.tick:SetHidden(true)
-            end
+            if row.bar then row.bar.SetHidden(true) end
         end
         b.win:SetHeight(24 + math.max(n, 1) * ROW_H + PAD)
     end

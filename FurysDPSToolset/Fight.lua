@@ -22,9 +22,6 @@ local CRIT = { [ACTION_RESULT_CRITICAL_DAMAGE] = true, [ACTION_RESULT_DOT_TICK_C
 local DIRECT = { [ACTION_RESULT_DAMAGE] = true, [ACTION_RESULT_CRITICAL_DAMAGE] = true }
 local STATS = { STAT_POWER, STAT_SPELL_POWER, STAT_CRITICAL_STRIKE, STAT_SPELL_CRITICAL }
 local IS_CRIT_STAT = { [STAT_CRITICAL_STRIKE] = true, [STAT_SPELL_CRITICAL] = true }
-local POWERS = {
-    magicka = COMBAT_MECHANIC_FLAGS_MAGICKA, stamina = COMBAT_MECHANIC_FLAGS_STAMINA, ultimate = COMBAT_MECHANIC_FLAGS_ULTIMATE,
-}
 
 local listening = false
 local F             -- the fight now (nil out of a fight)

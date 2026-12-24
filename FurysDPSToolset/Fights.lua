@@ -185,7 +185,7 @@ local function ButtonRow(win)
         previous = button
         return button
     end
-    keepButton = Button("Keep", GetString(SI_FURYSDPSTOOLSET_FIGHT_KEEP), ToggleKeep, GetString(SI_FURYSDPSTOOLSET_FIGHT_KEEP_TIP))
+    keepButton = Button("Keep", GetString(SI_LIBFURY_CARD_KEEP), ToggleKeep, GetString(SI_FURYSDPSTOOLSET_FIGHT_KEEP_TIP))
     Button("Name", GetString(SI_FURYSDPSTOOLSET_NAME), NameFight, GetString(SI_FURYSDPSTOOLSET_NAME_TIP))
     Button("Post", GetString(SI_LIBFURY_W_POST), PostFight, GetString(SI_FURYSDPSTOOLSET_POST_TIP))
     Button("Delete", GetString(SI_MAIL_READ_DELETE), DeleteFight, GetString(SI_FURYSDPSTOOLSET_DELETE_FIGHT_TIP))
@@ -267,7 +267,7 @@ function FG.Fill(L)
     if rec.build then L.Add(string.format(GetString(SI_LIBFURY_ARMORY_BUILD), rec.build), "sub") end
     local win = DT.PageWindow()
     L.Control(ButtonRow(win), 10)
-    keepButton:SetText(GetString(rec.kept and SI_FURYSDPSTOOLSET_FIGHT_UNKEEP or SI_FURYSDPSTOOLSET_FIGHT_KEEP))
+    keepButton:SetText(GetString(rec.kept and SI_LIBFURY_CARD_UNKEEP or SI_LIBFURY_CARD_KEEP))
     if rec.series and #rec.series > 1 then
         L.Add(GetString(SI_FURYSDPSTOOLSET_GRAPH_TITLE), "title")
         L.Add(GetString(SI_FURYSDPSTOOLSET_GRAPH_NOTE), "sub")

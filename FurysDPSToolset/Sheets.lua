@@ -353,7 +353,6 @@ end
 
 -- The window
 local function Fill()
-    local T = DT.Theme
     win.title:SetText(GetString(page == 1 and SI_FURYSDPSTOOLSET_SHEET_1 or SI_FURYSDPSTOOLSET_SHEET_2))
     win.head:SetText(DT.Report.Head(rec) .. (rec.code and (" · " .. rec.code) or ""))
     win.other:SetText(GetString(page == 1 and SI_FURYSDPSTOOLSET_SHEET_2_SHORT or SI_FURYSDPSTOOLSET_SHEET_1_SHORT))

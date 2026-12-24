@@ -61,7 +61,7 @@ local function FillOverview(L, line)
     L.Add(GetString(SI_FURYSDPSTOOLSET_DPS_TEST), "title")
     local card = sv.cards[1]
     if card then
-        L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_CARD_LEVEL), DT.Test.TIERS[card.tier] or "", card.number or 0), "good")
+        DT.Test.AddLevel(L, card)
         L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_N_DPS), T.Num(zo_round(card.dps))) .. " · " .. T.DateTime(card.time), "sub")
     else
         L.Add(GetString(SI_FURYSDPSTOOLSET_PAGE_NO_CARD), "sub")
