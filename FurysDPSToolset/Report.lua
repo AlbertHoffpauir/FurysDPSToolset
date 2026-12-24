@@ -10,6 +10,7 @@ R.AIM = {
     weaveMs = 200, dps = { 80000, 110000, 150000 }, lines = 4,
 }
 local AIM = R.AIM
+DT.about.aims = AIM         -- the Rhythm box colors its lines by them
 local CRIT_CAP = 125
 
 local function Pct(share) return DT.Pct(share) end
@@ -81,13 +82,11 @@ function R.Level(rec, killed)
     return tier, ok, #lines, need, lines
 end
 
--- What to fix: worst first. Each: { level = "bad", "warn" or "good", title, detail }
-local ORDER = { bad = 1, warn = 2, good = 3 }
-
+-- What to fix, worst first.
 function R.Fixes(rec)
     local T = DT.Theme
     local fixes = {}
-    local function Add(level, title, detail) fixes[#fixes + 1] = { level = level, title = title, detail = detail, at = #fixes } end
+    local function Add(level, title, detail) fixes[#fixes + 1] = { level = level, title = title, detail = detail } end
     -- light attacks
     if not rec.heavyBuild and rec.casts > 0 then
         local detail = string.format(GetString(SI_FURYSDPSTOOLSET_FIX_LIGHT_DETAIL), rec.swapMisses, rec.misses, Sec(rec.weave))
@@ -96,7 +95,7 @@ function R.Fixes(rec)
         elseif rec.misses > 0 then
             Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_LIGHT), rec.misses, rec.casts), detail)
         else
-            Add("good", GetString(SI_FURYSDPSTOOLSET_FIX_LIGHT_GOOD), GetString(SI_FURYSDPSTOOLSET_NOTHING_TO_FIX))
+            Add("good", GetString(SI_FURYSDPSTOOLSET_FIX_LIGHT_GOOD), GetString(SI_LIBFURY_NOTHING_TO_FIX))
         end
     end
     -- time casting
@@ -107,7 +106,7 @@ function R.Fixes(rec)
         Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING), Pct(rec.casting), Pct(AIM.casting)), castDetail)
     else
         Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING_GOOD), Pct(rec.casting)),
-            GetString(SI_FURYSDPSTOOLSET_NOTHING_TO_FIX))
+            GetString(SI_LIBFURY_NOTHING_TO_FIX))
     end
     -- the back bar is where the time goes
     local b1, b2 = rec.bars[1], rec.bars[2]
@@ -130,7 +129,7 @@ function R.Fixes(rec)
             Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_NEVER_CAST), k.name),
                 string.format(GetString(SI_FURYSDPSTOOLSET_FIX_NEVER_CAST_DETAIL), zo_round(k.dur / 1000)))
         elseif k.pct < AIM.keep then
-            Add(k.pct < 0.75 and "bad" or "warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_DOWN), k.name, Pct(1 - k.pct)),
+            Add(k.pct < 0.75 and "bad" or "warn", string.format(GetString(SI_LIBFURY_FIX_DOWN), k.name, Pct(1 - k.pct)),
                 string.format(GetString(SI_FURYSDPSTOOLSET_FIX_DOWN_DETAIL), k.drops, S1(k.longDrop), zo_round(k.dur / 1000)))
         else
             kept = kept + 1
@@ -142,7 +141,7 @@ function R.Fixes(rec)
     end
     if kept > 0 and kept == #rec.keep then
         Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_KEEP_GOOD), kept, Pct(AIM.keep)),
-            GetString(SI_FURYSDPSTOOLSET_NOTHING_TO_FIX))
+            GetString(SI_LIBFURY_NOTHING_TO_FIX))
     end
     -- finisher
     local fin = rec.fin
@@ -164,14 +163,14 @@ function R.Fixes(rec)
         if rec.ult.long > AIM.ultMs then
             Add("warn", text, string.format(GetString(SI_FURYSDPSTOOLSET_FIX_ULTIMATE_DETAIL), rec.ult.cost))
         else
-            Add("good", text, GetString(SI_FURYSDPSTOOLSET_NOTHING_TO_FIX))
+            Add("good", text, GetString(SI_LIBFURY_NOTHING_TO_FIX))
         end
     end
     -- resources
     if rec.low <= AIM.dry then
-        Add("bad", GetString(SI_FURYSDPSTOOLSET_FIX_DRY), GetString(SI_FURYSDPSTOOLSET_FIX_DRY_DETAIL))
+        Add("bad", GetString(SI_LIBFURY_FIX_DRY), GetString(SI_LIBFURY_FIX_DRY_DETAIL))
     else
-        Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_LINE_RESOURCES), Pct(rec.low)), GetString(SI_FURYSDPSTOOLSET_NOTHING_TO_FIX))
+        Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_LINE_RESOURCES), Pct(rec.low)), GetString(SI_LIBFURY_NOTHING_TO_FIX))
     end
     -- weapon enchants
     for _, e in ipairs(rec.ench or {}) do
@@ -192,11 +191,7 @@ function R.Fixes(rec)
         Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CRIT), zo_round(rec.critDamage.avg), CRIT_CAP),
             GetString(SI_FURYSDPSTOOLSET_FIX_CRIT_DETAIL))
     end
-    table.sort(fixes, function(a, b)
-        if ORDER[a.level] ~= ORDER[b.level] then return ORDER[a.level] < ORDER[b.level] end
-        return a.at < b.at
-    end)
-    return fixes
+    return LibFury.Roles.SortFixes(fixes)
 end
 
 -- The fight's head line: who, where, how long, how much.
@@ -248,7 +243,7 @@ function R.Text(rec)
             T.Num(zo_round(a.dmg * 1000 / rec.ms)), T.Num(a.dmg), a.hits, Pct(a.hits > 0 and a.crits / a.hits or 0))
     end
     out[#out + 1] = ""
-    out[#out + 1] = GetString(SI_FURYSDPSTOOLSET_WHAT_TO_FIX)
+    out[#out + 1] = GetString(SI_LIBFURY_WHAT_TO_FIX)
     for _, fix in ipairs(R.Fixes(rec)) do
         if fix.level ~= "good" then out[#out + 1] = "- " .. fix.title .. " " .. fix.detail end
     end

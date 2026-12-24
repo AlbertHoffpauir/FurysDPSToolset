@@ -1,22 +1,19 @@
-## Title: |cA08CFFFury's DPS Toolset|r |c8A86B0v2026.12.24.03|r
+## Title: |cA08CFFFury's DPS Toolset|r |c8A86B0v2026.12.24.04|r
 ## Description: Tools for damage dealers: your attack rhythm, what you keep up, alerts for a finisher, a dropped effect, a ready ultimate and running dry; saved fights with a plain list of what to fix; and the DPS Qualification test on the trial dummy with two sheets you can post.
 ## Author: Furyous
-## Version: 2026.12.24.03
-## AddOnVersion: 2026122403
+## Version: 2026.12.24.04
+## AddOnVersion: 2026122404
 ## APIVersion: 101051 101052
 ## SavedVariables: FurysDPSToolset_SV
-## DependsOn: LibAddonMenu-2.0>=43 LibFury>=2026122405
+## DependsOn: LibAddonMenu-2.0>=43 LibFury>=2026122406
 
 lang/strings.lua
 lang/$(language).lua
 FurysDPSToolset.lua
 Fury.lua
 StartHere.xml
-Skills.lua
 Fight.lua
 Report.lua
-Boxes.lua
-Live.lua
 Sheets.lua
 Fights.lua
 Test.lua

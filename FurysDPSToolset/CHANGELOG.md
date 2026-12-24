@@ -1,5 +1,15 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.24.04
+- **Every box works in every role.** DPS Toolset now has all 13 boxes of the role toolsets: the ones you know, plus Group buffs, Resources and horn, Meter, Taunt list, Target warning and Combat warning. Each box has its own list of lines (**Lines for DPS**), and it can show lines of the other roles, such as your healing or your block. New boxes are off until you turn them on. The boxes you use stay on with the lines you had, in the same place and size.
+- The bars in What you keep up and Rhythm are gone: the number itself is green at its aim and orange under it, as in the other roles.
+- **Fights tab**: turn parts of the report off, or add the parts of the other roles. Up to 50 fights stay for good with **Keep** (was 20). The last fight shows even when your settings don't keep it.
+- Running dry looks only at the bigger of your two pools.
+- The list of your cards works as in the other roles (`/fdps cards`).
+- An outline in your role's color around the boxes (All role toolsets or Places in the settings). Off until you turn it on.
+- Keys for the guide and for putting boxes away, as in Tank Toolset.
+- Needs one full game restart.
+
 ## 2026.12.24.03
 - **Battle Box**, as in Tank and Healer Toolset: the fight you are in, with fight time, DPS and boss DPS. Each line has its own switch, as a column or a strip. Off until you turn it on.
 - **Your trackers**, as in Healer Toolset: pick effects from your last fight on the new **Trackers** tab (on you, on the group, on the enemy), and each gets a row in its own box with the seconds left. Up to 12. Their uptime shows on the Fights tab. Off until you turn it on.

@@ -41,13 +41,13 @@ end
 
 -- A new fight
 local function NewFight(startMs)
-    -- The kept copy is read again only when bars or gear changed. A fight adds to byAbility (a morph
+    -- The kept copy is read again only when bars or gear changed. A fight adds to info (a morph
     -- that swaps while it runs), so it gets its own copy of that list.
     local base = DT.Skills.Cached()
     local sk = {}
     for key, value in pairs(base) do sk[key] = value end
-    sk.byAbility = {}
-    for id, info in pairs(base.byAbility) do sk.byAbility[id] = info end
+    sk.info = {}
+    for id, info in pairs(base.info) do sk.info[id] = info end
     local _, magMax = GetUnitPower("player", COMBAT_MECHANIC_FLAGS_MAGICKA)
     local _, stamMax = GetUnitPower("player", COMBAT_MECHANIC_FLAGS_STAMINA)
     F = {
@@ -66,7 +66,7 @@ local function NewFight(startMs)
         stat = {}, statDmg = 0, pen = { sum = 0, w = 0, max = 0, overW = 0, base = 0 },
         buffs = {}, debuffs = {}, slow = 0, tgtMax = 0,
     }
-    for _, info in ipairs(sk.rows) do
+    for _, info in ipairs(sk.timed) do
         F.keep[info.name] = { name = info.name, dur = info.dur, icon = info.icon, up = 0, untilMs = 0, drops = 0, longDrop = 0, early = 0,
             n = 0 }
     end
@@ -98,15 +98,7 @@ local function OnSlotUsed(slot)
     local id = LibFury.Loadout.Slot(slot, bar)
     if not id or id == 0 then return end
     local sk = F.sk
-    local info = sk.byAbility[id]
-    if not info then
-        -- a skill that changed on the bar since the fight began (a morph that swaps while it runs)
-        info = { id = id, bar = bar, name = zo_strformat(SI_ABILITY_NAME, GetAbilityName(id)), dur = 0, busyMs = 1000,
-                 ult = slot == LibFury.ULT_SLOT }
-        local known = sk.byName[info.name]
-        if known then info = known end
-        sk.byAbility[id] = info
-    end
+    local info = DT.Skills.Info(sk, id, slot)
     -- the dead time since the skill before this one
     if F.readyAt then
         local gap = math.max(0, now - F.readyAt)
@@ -429,7 +421,7 @@ function FI.Record(endMs)
     end
     -- what you kept up
     rec.keep = {}
-    for _, info in ipairs(sk.rows) do
+    for _, info in ipairs(sk.timed) do
         local k = F.keep[info.name]
         local row = { name = k.name, dur = k.dur, n = k.n, drops = k.drops, longDrop = k.longDrop, early = k.early, pct = 0 }
         if k.n > 0 then
@@ -508,7 +500,6 @@ local function OnFight(what, startMs, endMs)
     if what == "start" then
         NewFight(startMs)
         Loop(true)
-        DT.RefreshBoxes()
     elseif F then
         Loop(false)
         local rec = F.casts > 0 and F.dmg > 0 and FI.Record(endMs) or nil
@@ -517,7 +508,6 @@ local function OnFight(what, startMs, endMs)
             last = rec
             for _, fn in ipairs(endListeners) do fn(rec) end
         end
-        DT.RefreshBoxes()
     end
 end
 
@@ -532,8 +522,7 @@ local FEEDS = {
 }
 
 function FI.Needed()
-    local sv = DT.SV()
-    return sv.rhythmOn or sv.keepOn or sv.alertsOn or sv.liveOn or sv.fightsOn or DT.Test.Running()
+    return DT.Fights.Needed() or DT.Test.Running()
 end
 
 function FI.Refresh()

@@ -19,7 +19,7 @@ local AIM_TEXTS = { SI_FURYSDPSTOOLSET_AIM_LIGHT, SI_FURYSDPSTOOLSET_AIM_CASTING
     SI_FURYSDPSTOOLSET_AIM_FINISHER, SI_FURYSDPSTOOLSET_AIM_ULTIMATE, SI_FURYSDPSTOOLSET_AIM_RESOURCES }
 
 local function AddFixes(L, rec)
-    L.Add(GetString(SI_FURYSDPSTOOLSET_WHAT_TO_FIX), "title")
+    L.Add(GetString(SI_LIBFURY_WHAT_TO_FIX), "title")
     DT.Sheets.FixLines(L, rec)
 end
 
@@ -146,6 +146,7 @@ Q = RoleTest.New(DT, {
         { key = "Two", text = SI_FURYSDPSTOOLSET_SHEET_2_SHORT, width = 90, tip = SI_FURYSDPSTOOLSET_SHEET_2_TIP,
             click = function(card) DT.Sheets.Show(card.rec, 2) end },
     },
+    result = function(card) return string.format(GetString(SI_FURYSDPSTOOLSET_N_DPS), DT.Theme.Num(zo_round(card.dps))) end,
     fill = FillCard,
     discord = AddDiscord,
 })
