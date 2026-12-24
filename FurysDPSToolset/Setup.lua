@@ -81,52 +81,39 @@ end
 -- Generic gear lines: counts only, never a named set or piece.
 local function Gear(L)
     L.Add(GetString(SI_FURYSDPSTOOLSET_SETUP_GEAR), "title")
-    local cap = GetChampionPointsPlayerProgressionCap()
-    local capped = GetPlayerChampionPointsEarned() >= cap
-    local total, notGold, under, noEnchant, noTrait = 0, 0, 0, 0, 0
-    for _, slot in ipairs(DT.Report.WORN) do
-        local link = GetItemLink(BAG_WORN, slot)
-        if link ~= "" then
-            total = total + 1
-            if GetItemLinkFunctionalQuality(link) < ITEM_FUNCTIONAL_QUALITY_LEGENDARY then
-                notGold = notGold + 1
-            end
-            if capped and GetItemLinkRequiredChampionPoints(link) < cap then under = under + 1 end
-            local _, header = GetItemLinkEnchantInfo(link)
-            if not header or header == "" then noEnchant = noEnchant + 1 end
-            if GetItemLinkTraitInfo(link) == ITEM_TRAIT_TYPE_NONE then noTrait = noTrait + 1 end
-        end
-    end
+    local n = LibFury.Loadout.GearCounts()
     local lines = {
-        { notGold, SI_FURYSDPSTOOLSET_GEAR_NOT_GOLD }, { under, SI_FURYSDPSTOOLSET_GEAR_UNDER_LEVEL },
-        { noEnchant, SI_FURYSDPSTOOLSET_GEAR_NO_ENCHANT }, { noTrait, SI_FURYSDPSTOOLSET_GEAR_NO_TRAIT },
+        { n.notGold, SI_FURYSDPSTOOLSET_GEAR_NOT_GOLD }, { n.under, SI_FURYSDPSTOOLSET_GEAR_UNDER_LEVEL },
+        { n.noEnchant, SI_FURYSDPSTOOLSET_GEAR_NO_ENCHANT }, { n.noTrait, SI_FURYSDPSTOOLSET_GEAR_NO_TRAIT },
     }
     local any = false
     for _, l in ipairs(lines) do
         if l[1] > 0 then
             any = true
-            L.Add(string.format(GetString(l[2]), l[1], total), "warn")
+            L.Add(string.format(GetString(l[2]), l[1], n.total), "warn")
         end
     end
-    if not any then L.Add(CHECK .. string.format(GetString(SI_FURYSDPSTOOLSET_GEAR_GOOD), total), "good") end
+    if not any then
+        L.Add(CHECK .. string.format(GetString(SI_FURYSDPSTOOLSET_GEAR_GOOD), n.total), "good")
+    end
 end
 
 local function Ready(L, empty)
     L.Add(GetString(SI_FURYSDPSTOOLSET_SETUP_READY), "title")
-    local food, left = DT.Report.Food()
+    local left, food = LibFury.Ready.Food()
     if food then
         L.Add(CHECK .. string.format(GetString(SI_FURYSDPSTOOLSET_SETUP_FOOD), food, Left(left)), "good")
     else
         L.Add(GetString(SI_FURYSDPSTOOLSET_SETUP_NO_FOOD), "warn")
     end
-    local mundus = DT.Report.Mundus()
+    local mundus = LibFury.Loadout.Mundus()
     if #mundus > 0 then
         L.Add(CHECK .. string.format(GetString(SI_FURYSDPSTOOLSET_SETUP_MUNDUS), table.concat(mundus, ", ")), "good")
     else
         L.Add(GetString(SI_FURYSDPSTOOLSET_SETUP_NO_MUNDUS), "warn")
     end
     local charge = 100
-    for _, slot in ipairs(DT.Report.WORN) do
+    for _, slot in ipairs(LibFury.Loadout.WORN) do
         if IsItemChargeable(BAG_WORN, slot) then
             local charges, maxCharges = GetChargeInfoForItem(BAG_WORN, slot)
             if maxCharges > 0 then charge = math.min(charge, zo_round(charges / maxCharges * 100)) end

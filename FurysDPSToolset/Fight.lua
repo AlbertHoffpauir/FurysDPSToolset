@@ -95,7 +95,7 @@ local function OnSlotUsed(slot)
         return
     end
     if slot < LibFury.FIRST_SKILL_SLOT or slot > LibFury.ULT_SLOT then return end
-    local id = DT.Skills.SlotAbility(slot, bar)
+    local id = LibFury.Loadout.Slot(slot, bar)
     if not id or id == 0 then return end
     local sk = F.sk
     local info = sk.byAbility[id]
@@ -418,7 +418,7 @@ function FI.Record(endMs)
     end
     -- bars
     rec.bars = {}
-    for i, bar in ipairs(DT.Skills.BARS) do
+    for i, bar in ipairs(LibFury.Loadout.BARS) do
         local la = F.la[bar]
         rec.bars[i] = {
             time = F.ticks > 0 and (F.barTicks[bar] or 0) / F.ticks or 0,

@@ -11,55 +11,19 @@ R.AIM = {
 }
 local AIM = R.AIM
 local CRIT_CAP = 125
-local WORN = { EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST, EQUIP_SLOT_LEGS,
-    EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2, EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND,
-    EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF }
-R.WORN = WORN
-local FOOD_MIN, FOOD_MAX = 20 * 60, 3 * 60 * 60
 
 local function Pct(share) return DT.Pct(share) end
 local function Sec(ms) return DT.Sec(ms) end
 local function S1(ms) return DT.Theme.Fmt("%.1f", (ms or 0) / 1000) end
 
--- Your food or drink: its name and the seconds left, or nil.
-function R.Food()
-    -- LibFury's reader (and later) leaves out experience scrolls and drinks, which last as long as
-    -- food but are not food.
-    if LibFury.Ready and LibFury.Ready.Food then
-        local left, name = LibFury.Ready.Food()
-        return name, left or 0
-    end
-    local now, best, bestLeft = GetFrameTimeSeconds(), nil, 0
-    for i = 1, GetNumBuffs("player") do
-        local name, started, ends, _, _, _, _, effectType = GetUnitBuffInfo("player", i)
-        local length = ends - started
-        if effectType == BUFF_EFFECT_TYPE_BUFF and length >= FOOD_MIN and length <= FOOD_MAX and ends - now > bestLeft then
-            best, bestLeft = zo_strformat(SI_ABILITY_NAME, name), ends - now
-        end
-    end
-    return best, bestLeft
-end
-
-function R.Mundus()
-    local list = {}
-    for _, index in ipairs({ GetUnitActiveMundusStoneBuffIndices("player") }) do
-        list[#list + 1] = zo_strformat(SI_ABILITY_NAME, (GetUnitBuffInfo("player", index)))
-    end
-    return list
-end
-
 -- What you wore and ran, kept with the record for Sheet 1.
 function R.Snapshot()
-    local snap = { gear = {}, cp = {}, mundus = R.Mundus(), food = R.Food() }
-    for _, slot in ipairs(WORN) do
+    local snap = { gear = {}, cp = {}, mundus = LibFury.Loadout.Mundus(), food = select(2, LibFury.Ready.Food()) }
+    for _, slot in ipairs(LibFury.Loadout.WORN) do
         local link = GetItemLink(BAG_WORN, slot)
         if link ~= "" then snap.gear[#snap.gear + 1] = link end
     end
-    local first, last = GetAssignableChampionBarStartAndEndSlots()
-    for slot = first, last do
-        local id = GetSlotBoundId(slot, HOTBAR_CATEGORY_CHAMPION)
-        if id and id ~= 0 then snap.cp[#snap.cp + 1] = zo_strformat("<<1>>", GetChampionSkillName(id)) end
-    end
+    for _, star in ipairs(LibFury.Loadout.Stars()) do snap.cp[#snap.cp + 1] = star.name end
     return snap
 end
 

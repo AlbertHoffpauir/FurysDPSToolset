@@ -8,24 +8,10 @@ local DT = FurysDPSToolset
 local S = {}
 DT.Skills = S
 
-local BARS = { HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }
-S.BARS = BARS
 local Plain, HasWord = LibFury.Text.Plain, LibFury.Text.HasWord
 local KEEP_MIN_MS = 8000
 local ENCHANT_CD = 4000
 local GCD_MS = 1000
-local WEAPONS = {
-    [HOTBAR_CATEGORY_PRIMARY] = { EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, poison = EQUIP_SLOT_POISON },
-    [HOTBAR_CATEGORY_BACKUP] = { EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF, poison = EQUIP_SLOT_BACKUP_POISON },
-}
-
--- The ability on a slot, or 0 (scribed skills give their real ability).
-function S.SlotAbility(slot, bar)
-    local kind, id = GetSlotType(slot, bar), GetSlotBoundId(slot, bar)
-    if kind == ACTION_TYPE_CRAFTED_ABILITY then return GetAbilityIdForCraftedAbilityId(id) end
-    if kind ~= ACTION_TYPE_ABILITY then return 0 end
-    return id
-end
 
 -- A finisher's line: the share of health (10 to 60) its text names next to a "below" word and
 -- the word for health. nil when the text has none.
@@ -73,21 +59,11 @@ local function EnchantCooldown(link)
     return cd
 end
 
-local function ReadEnchant(sk, bar, link, poison)
-    local _, header = GetItemLinkEnchantInfo(link)
-    header = zo_strformat("<<1>>", header or "")
-    if header == "" then return end
-    local cd = EnchantCooldown(link)
-    sk.enchants[#sk.enchants + 1] = { bar = bar, name = header, low = zo_strlower(header), cd = cd, poison = poison }
-end
-
 local function ReadEnchants(sk)
-    for _, bar in ipairs(BARS) do
-        local slots = WEAPONS[bar]
-        local poison = GetItemLink(BAG_WORN, slots.poison) ~= ""
-        for _, slot in ipairs(slots) do
-            local link = GetItemLink(BAG_WORN, slot)
-            if link ~= "" then ReadEnchant(sk, bar, link, poison) end
+    for _, weapon in ipairs(LibFury.Loadout.Weapons()) do
+        if weapon.enchant ~= "" then
+            sk.enchants[#sk.enchants + 1] = { bar = weapon.bar, name = weapon.enchant, low = zo_strlower(weapon.enchant),
+                cd = EnchantCooldown(weapon.link), poison = weapon.poison }
         end
     end
 end
@@ -105,9 +81,7 @@ local function NoteSkill(sk, id, slot, bar)
     if info.line and (not sk.line or info.line > sk.line) then sk.line = info.line end
 end
 
-local function NoteSlot(sk, slot, bar)
-    local id = S.SlotAbility(slot, bar)
-    if id == 0 then return end
+local function NoteSlot(sk, id, slot, bar)
     sk.slotted = sk.slotted + 1
     NoteSkill(sk, id, slot, bar)
     if slot ~= LibFury.ULT_SLOT then return end
@@ -118,31 +92,13 @@ end
 
 function S.Scan()
     local sk = { skills = {}, byAbility = {}, byName = {}, rows = {}, enchants = {}, ultCost = 0, ults = 0, slotted = 0 }
-    for _, bar in ipairs(BARS) do
-        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do NoteSlot(sk, slot, bar) end
-    end
+    LibFury.Loadout.EachSkill(function(id, slot, bar) NoteSlot(sk, id, slot, bar) end)
     ReadEnchants(sk)
     return sk
 end
 
 -- One shared copy for read-only users, read again only when bars or worn gear changed.
-local cache, cacheSig = nil, nil
-local sigParts = {}
-function S.Cached()
-    local n = 0
-    for _, bar in ipairs(BARS) do
-        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
-            n = n + 1; sigParts[n] = GetSlotBoundId(slot, bar)
-        end
-    end
-    for slot = 0, GetBagSize(BAG_WORN) - 1 do
-        n = n + 1; sigParts[n] = GetItemId(BAG_WORN, slot)
-    end
-    for i = #sigParts, n + 1, -1 do sigParts[i] = nil end
-    local sig = table.concat(sigParts, ",")
-    if not cache or sig ~= cacheSig then cache, cacheSig = S.Scan(), sig end
-    return cache
-end
+S.Cached = LibFury.Loadout.Cached(S.Scan)
 
 -- The weapon enchant an ability name belongs to: the enchant's own name on the item holds it
 -- (or the other way round). nil for anything else.
