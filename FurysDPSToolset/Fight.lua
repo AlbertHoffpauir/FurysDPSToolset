@@ -522,7 +522,7 @@ local FEEDS = {
 }
 
 function FI.Needed()
-    return DT.SV().fightsOn or DT.Test.Running()
+    return DT.Fights.Needed() or DT.Test.Running()
 end
 
 function FI.Refresh()

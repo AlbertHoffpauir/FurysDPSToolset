@@ -253,5 +253,6 @@ SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
 SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "最初の命中からの毎秒ダメージです。",
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "ボスDPS",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "DPSのうちボスに入った分です。ボスのいない戦闘では0です。",
+SI_FURYSDPSTOOLSET_SHEETS = "2枚のシート",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -253,5 +253,6 @@ SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
 SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Ваш урон в секунду с первого попадания.",
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "DPS по боссу",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "Часть вашего урона в секунду, которая пришлась на боссов. 0 в бою без босса.",
+SI_FURYSDPSTOOLSET_SHEETS = "Два листа",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

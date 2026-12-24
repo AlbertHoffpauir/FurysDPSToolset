@@ -323,15 +323,8 @@ local NOTES = {
       { SI_FURYSDPSTOOLSET_FIRED, SI_FURYSDPSTOOLSET_NOTE_ENCHANT }, { SI_FURYSDPSTOOLSET_BUFFS_ON_YOU, SI_FURYSDPSTOOLSET_NOTE_BUFFS },
       { SI_FURYSDPSTOOLSET_DAMAGE_BY_SKILL, SI_FURYSDPSTOOLSET_NOTE_BY_SKILL } },
 }
-local FIX_LOOK = { bad = "bad", warn = "warn", good = "good" }
-
 -- "What this run says" as lines: the fixes, worst first.
-function SH.FixLines(L, record)
-    for _, fix in ipairs(DT.Report.Fixes(record)) do
-        L.Add(fix.title, FIX_LOOK[fix.level], 10)
-        L.Add(fix.detail, "sub", 2)
-    end
-end
+function SH.FixLines(L, record) LibFury.Roles.FixLines(L, DT.Report.Fixes(record)) end
 
 local function Explain()
     if not explainWin then

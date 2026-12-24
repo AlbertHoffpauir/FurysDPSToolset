@@ -18,14 +18,7 @@ DT.defaults = {
 
     dryPct = 15,                -- "running dry" under this % (the other roles start at 20)
 
-    -- Fights
-    fightsOn = false,           -- keep fights
-    fightsOpen = false,         -- open the fight after it ends
-    fightsBossOnly = true,
     bossDmgOnly = false,        -- in a fight with a boss, count only the damage on bosses
-    fightsDpsOnly = false,
-    fightsMinSeconds = 20,
-    fights = {},                -- newest first: up to 10, plus the ones you keep (up to 20)
 
     -- Test
     cards = {},                 -- DPS Qualification Cards, newest first
@@ -73,6 +66,7 @@ local function Upgrade(sv)
     Roles.FieldsToLines(sv, "alerts",
         { alertFinisher = "finisher", alertOff = "off", alertUlt = "ult", alertDry = "dry", alertPotion = "potion" })
     Roles.FieldsToLines(sv, "live", { liveTime = "time", liveDps = "dps", liveBoss = "boss" })
+    for _, rec in ipairs(sv.fights or {}) do rec.ended = rec.ended or rec.time end
 end
 
 -- Boxes, windows, moving, when a box shows, steps, Start here, slash command, settings page and load are
@@ -86,14 +80,8 @@ LibFury.Roles.Toolset(DT, {
     stepPicked = function() DT.RefreshPage() end,
     guide = { intro = GetString(SI_FURYSDPSTOOLSET_GUIDE_INTRO), sections = DT.START_SECTIONS },
     alpha = { text = GetString(SI_FURYSDPSTOOLSET_ALPHA_TEXT), url = "https://www.esoui.com/downloads/info5271.html#comments" },
-    fight = function(from, to) return DT.Fights.Side(from, to) end,
-    open = function(from, to) return DT.Fights.Open(from, to) end,
-    check = function(code, account) return DT.Test.CheckText(code, account) end,
     help = { SI_FURYSDPSTOOLSET_HELP_TEST, SI_FURYSDPSTOOLSET_HELP_SKILLS },
     commands = {
-        test = function() DT.ShowPage("test") end,
-        card = function() DT.Test.ShowLastCard() end,
-        verify = function(rest) DT.Test.Verify(rest) end,
         skills = function() DT.Skills.Print(DT.Msg) end,
     },
     -- The "Before the pull" tile in Fury's Command Center (an optional addon), shared with the other role

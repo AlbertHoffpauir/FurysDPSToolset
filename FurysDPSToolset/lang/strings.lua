@@ -254,5 +254,6 @@ SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
 SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Your damage per second since your first hit.",
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "Boss DPS",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "The part of your DPS that went into bosses. 0 in a fight with no boss.",
+SI_FURYSDPSTOOLSET_SHEETS = "The two sheets",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

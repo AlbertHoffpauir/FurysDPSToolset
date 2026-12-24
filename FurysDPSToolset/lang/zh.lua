@@ -253,5 +253,6 @@ SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
 SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "从你第一次命中起的每秒伤害。",
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "首领 DPS",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "你的 DPS 中打在首领身上的部分。没有首领的战斗为 0。",
+SI_FURYSDPSTOOLSET_SHEETS = "两张表",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

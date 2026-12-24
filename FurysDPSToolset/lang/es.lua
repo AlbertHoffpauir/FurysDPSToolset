@@ -253,5 +253,6 @@ SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
 SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Tu daño por segundo desde tu primer golpe.",
 SI_FURYSDPSTOOLSET_LIVE_BOSS = "DPS a jefes",
 SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "La parte de tu DPS que fue a los jefes. 0 en un combate sin jefe.",
+SI_FURYSDPSTOOLSET_SHEETS = "Las dos hojas",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
