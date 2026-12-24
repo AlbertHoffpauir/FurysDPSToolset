@@ -20,16 +20,6 @@ local function StepWhere()
     return step
 end
 
-local function StepRhythm() return W.Step(SI_FURYSDPSTOOLSET_RHYTHM, SI_FURYSDPSTOOLSET_GUIDE_2_A, W.Box("rhythm")) end
-local function StepKeep() return W.Step(SI_LIBFURY_KEEP_TITLE, SI_FURYSDPSTOOLSET_GUIDE_3_A, W.Box("keep")) end
-local function StepDebuffs() return W.Step(SI_LIBFURY_BOX_DEBUFFS, SI_LIBFURY_DEB_TIP, W.Box("deb")) end
-local function StepSets() return W.Step(SI_LIBFURY_BOX_SETS, SI_LIBFURY_SETS_TIP, W.Box("sets")) end
-
-local function StepAlerts()
-    return W.Step(SI_LIBFURY_ALERTS, SI_FURYSDPSTOOLSET_GUIDE_4_A,
-        W.Box("alerts", "alertFinisher", "alertOff", "alertUlt", "alertDry", "dryPct", "alertPotion"))
-end
-
 local function StepFights()
     return W.Step(SI_LIBFURY_FIGHTS, SI_FURYSDPSTOOLSET_GUIDE_5_A, {
         O("fightsOn"), O("fightsBossOnly"), O("bossDmgOnly"), O("fightsDpsOnly", true), O("fightsMinSeconds"), O("fightsOpen"),
@@ -44,22 +34,10 @@ local function StepTest()
     })
 end
 
-local function StepDone()
-    return { title = GetString(SI_LIBFURY_TOOL_WALK_DONE), note = GetString(SI_FURYSDPSTOOLSET_WALK_NOTE_LAST),
-        controls = {
-            W.PartsOn({
-                { "rhythmOn", GetString(SI_FURYSDPSTOOLSET_RHYTHM) }, { "keepOn", GetString(SI_LIBFURY_KEEP_TITLE) },
-                { "alertsOn", GetString(SI_LIBFURY_ALERTS) }, { "debOn", GetString(SI_LIBFURY_BOX_DEBUFFS) },
-                { "setsOn", GetString(SI_LIBFURY_BOX_SETS) }, { "trkOn", GetString(SI_LIBFURY_TRK_TITLE) },
-                { "liveOn", GetString(SI_LIBFURY_LIVE_TITLE) }, { "fightsOn", GetString(SI_LIBFURY_FIGHTS) },
-            }),
-            W.WhatEach(),
-            Text(SI_FURYSDPSTOOLSET_GUIDE_7_A),
-        } }
-end
+local function StepDone() return W.Done(SI_FURYSDPSTOOLSET_WALK_NOTE_LAST, SI_FURYSDPSTOOLSET_GUIDE_7_A) end
 
 DT.WALK = {
     where = SI_FURYSDPSTOOLSET_WHERE_ARE_YOU,
-    steps = { StepWelcome, StepWhere, StepRhythm, StepKeep, StepAlerts, StepDebuffs, DT.Trk.Step, DT.BattleBoxStep,
-        StepSets, StepFights, W.Move, StepTest, StepDone },
+    steps = W.Steps({ StepWelcome, StepWhere }, { "live", "alerts", "keep", "rhythm", "res", "deb", "trk" },
+        { StepFights, W.Move, StepTest, StepDone }),
 }

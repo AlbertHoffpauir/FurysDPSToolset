@@ -500,7 +500,6 @@ local function OnFight(what, startMs, endMs)
     if what == "start" then
         NewFight(startMs)
         Loop(true)
-        DT.RefreshBoxes()
     elseif F then
         Loop(false)
         local rec = F.casts > 0 and F.dmg > 0 and FI.Record(endMs) or nil
@@ -509,7 +508,6 @@ local function OnFight(what, startMs, endMs)
             last = rec
             for _, fn in ipairs(endListeners) do fn(rec) end
         end
-        DT.RefreshBoxes()
     end
 end
 
@@ -524,8 +522,7 @@ local FEEDS = {
 }
 
 function FI.Needed()
-    local sv = DT.SV()
-    return sv.rhythmOn or sv.keepOn or sv.alertsOn or sv.liveOn or sv.fightsOn or DT.Test.Running()
+    return DT.SV().fightsOn or DT.Test.Running()
 end
 
 function FI.Refresh()

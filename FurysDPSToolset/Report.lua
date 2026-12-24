@@ -10,6 +10,7 @@ R.AIM = {
     weaveMs = 200, dps = { 80000, 110000, 150000 }, lines = 4,
 }
 local AIM = R.AIM
+DT.about.aims = AIM         -- the Rhythm box colors its lines by them
 local CRIT_CAP = 125
 
 local function Pct(share) return DT.Pct(share) end

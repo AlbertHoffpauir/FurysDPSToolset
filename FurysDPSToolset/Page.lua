@@ -39,9 +39,4 @@ AddSheets("fights", function() return (DT.Fights.Shown()) end)
 AddSheets("test", DT.Test.LastRecord)
 
 LibFury.Roles.Page(DT, { own = Own, last = LastFight, buttons = buttons,
-    card = function(card) return string.format(GetString(SI_FURYSDPSTOOLSET_N_DPS), DT.Theme.Num(zo_round(card.dps))) end,
-    parts = {
-        { "alertsOn", SI_LIBFURY_ALERTS }, { "liveOn", SI_LIBFURY_LIVE_TITLE }, { "debOn", SI_LIBFURY_BOX_DEBUFFS },
-        { "fightsOn", SI_LIBFURY_FIGHTS }, { "rhythmOn", SI_FURYSDPSTOOLSET_RHYTHM }, { "setsOn", SI_LIBFURY_BOX_SETS },
-        { "keepOn", SI_LIBFURY_KEEP_TITLE }, { "trkOn", SI_LIBFURY_TRK_TITLE },
-    } })
+    card = function(card) return string.format(GetString(SI_FURYSDPSTOOLSET_N_DPS), DT.Theme.Num(zo_round(card.dps))) end })

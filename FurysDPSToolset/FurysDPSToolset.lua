@@ -16,45 +16,7 @@ DT.defaults = {
     moving = false,             -- the boxes can be dragged (off again at every load)
     heavyBuild = false,         -- a heavy attack build: the light attack line is left out
 
-    -- Rhythm
-    rhythmOn = false,
-    rhythmCombatOnly = true,
-    rhythmDpsOnly = false,
-    rhythmStay = false,         -- after a fight: false = hide, minutes, or true = until closed
-    rhythmScale = 100,
-    rhythmX = -510, rhythmY = 100,
-
-    -- What you keep up
-    keepOn = false,
-    keepCombatOnly = true,
-    keepDpsOnly = false,
-    keepStay = false,
-    keepScale = 100,
-
-    -- Alerts
-    alertsOn = false,
-    alertFinisher = true,       -- the enemy is under your finisher's line
-    alertOff = true,            -- one of your effects is off
-    alertUlt = true,            -- your ultimate is ready
-    alertDry = true,            -- your main resource is low
-    dryPct = 15,
-    alertPotion = false,        -- your potion is ready again
-    alertsCombatOnly = true,
-    alertsDpsOnly = false,
-    alertsStay = false,
-    alertsScale = 100,
-
-    -- Enemy debuffs and Set timers (the boxes LibFury draws for every role toolset)
-    debOn = false,
-    debCombatOnly = false,
-    debDpsOnly = false,
-    debStay = false,
-    debScale = 100,
-    setsOn = false,
-    setsCombatOnly = false,
-    setsDpsOnly = false,
-    setsStay = false,
-    setsScale = 100,
+    dryPct = 15,                -- "running dry" under this % (the other roles start at 20)
 
     -- Fights
     fightsOn = false,           -- keep fights
@@ -86,14 +48,14 @@ local STEPS = {
       on = { "keepOn", "alertsOn", "liveOn" } },
     { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS),
       text = GetString(SI_FURYSDPSTOOLSET_STEP_TRIALS_TEXT),
-      on = { "alertPotion", "debOn", "setsOn", "trkOn" } },
+      on = { "debOn", "setsOn", "trkOn" } },
 }
 
 -- "What each part does" (/fdps guide).
 DT.START_SECTIONS = {
     { title = GetString(SI_FURYSDPSTOOLSET_GUIDE_1_TITLE), lines = {
         GetString(SI_FURYSDPSTOOLSET_GUIDE_1_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_1_B), GetString(SI_FURYSDPSTOOLSET_GUIDE_1_C) } },
-    { title = GetString(SI_FURYSDPSTOOLSET_RHYTHM), lines = {
+    { title = GetString(SI_LIBFURY_RHYTHM), lines = {
         GetString(SI_FURYSDPSTOOLSET_GUIDE_2_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_2_B) } },
     { title = GetString(SI_LIBFURY_KEEP_TITLE), lines = {
         GetString(SI_FURYSDPSTOOLSET_GUIDE_3_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_3_B) } },
@@ -105,8 +67,13 @@ DT.START_SECTIONS = {
     { title = GetString(SI_FURYSDPSTOOLSET_GUIDE_7_TITLE), lines = { GetString(SI_FURYSDPSTOOLSET_GUIDE_7_A) } },
 }
 
--- The boxes on the game screen, by the start of their saved fields (alertsOn, alertsX, ...).
-local BOXES = { "alerts", "deb", "keep", "live", "rhythm", "sets", "trk" }
+-- Saved settings of older versions: the switches of a box are the ticked lines of it now.
+local function Upgrade(sv)
+    local Roles = LibFury.Roles
+    Roles.FieldsToLines(sv, "alerts",
+        { alertFinisher = "finisher", alertOff = "off", alertUlt = "ult", alertDry = "dry", alertPotion = "potion" })
+    Roles.FieldsToLines(sv, "live", { liveTime = "time", liveDps = "dps", liveBoss = "boss" })
+end
 
 -- Boxes, windows, moving, when a box shows, steps, Start here, slash command, settings page and load are
 -- the same in Fury's Tank, Healer and DPS Toolset: LibFury.Roles.Toolset adds them to DT.
@@ -115,8 +82,7 @@ LibFury.Roles.Toolset(DT, {
     slash = "/fdps", longSlash = "/furydps", saved = "FurysDPSToolset_SV", cards = "cards",
     only = "DpsOnly", test = SI_FURYSDPSTOOLSET_DPS_TEST, testTip = SI_FURYSDPSTOOLSET_DPS_TEST_TIP,
     fightsTip = SI_FURYSDPSTOOLSET_FIGHTS_TIP,
-    boxes = BOXES, places = BOXES, steps = STEPS,
-    fields = { fights = { "fightsOn" }, bossOnly = { "fightsBossOnly" } },
+    steps = STEPS, upgrade = Upgrade,
     stepPicked = function() DT.RefreshPage() end,
     guide = { intro = GetString(SI_FURYSDPSTOOLSET_GUIDE_INTRO), sections = DT.START_SECTIONS },
     alpha = { text = GetString(SI_FURYSDPSTOOLSET_ALPHA_TEXT), url = "https://www.esoui.com/downloads/info5271.html#comments" },

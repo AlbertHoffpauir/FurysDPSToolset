@@ -14,8 +14,6 @@ Fury.lua
 StartHere.xml
 Fight.lua
 Report.lua
-Boxes.lua
-Live.lua
 Sheets.lua
 Fights.lua
 Test.lua
