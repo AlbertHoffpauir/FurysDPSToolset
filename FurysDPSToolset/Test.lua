@@ -1,14 +1,7 @@
--- Fury's DPS Toolset - the DPS Qualification test and card (/fdps test)
--- The standard parse: kill the trial dummy in your house (Target Iron Atronach, Trial: 21 million
--- health) from full to dead, alone. The clock starts with your first hit. Leaving the house,
--- grouping up, calling a companion or dying stops the test.
---
--- The card shows the damage number everyone asks for. A level needs its damage AND its play lines
--- (Report.lua): Basic 80,000 DPS with the kill finished and 85% of the time casting; Advanced
--- 110,000 and 4 of the 6 lines at their aim; Expert 150,000 and all 6.
---
--- The verify code packs the card's numbers with a check worked out from them and your @account.
--- /fdps verify CODE @account shows what it says.
+-- Fury's DPS Toolset - the DPS Qualification test and card (/fdps test). The standard parse: kill the
+-- trial dummy in your house (Target Iron Atronach, Trial: 21 million health) from full to dead, alone.
+-- The clock starts with your first hit. Leaving the house, grouping up, calling a companion or dying
+-- stops the test. The card shows the damage number everyone asks for.
 
 local DT = FurysDPSToolset
 local Q = {}
@@ -22,7 +15,7 @@ local KEEP_CARDS = 10
 
 -- Which cards stay: the 10 newest, plus up to 5 you marked with Keep.
 local KEEP_MARKED = 5
--- 2026.12.23.04: trimming and verify-code maths come from LibFury (LibFury.Roles).
+-- Trimming and verify-code maths come from LibFury (LibFury.Roles).
 local function TrimCards(cards) LibFury.Roles.TrimCards(cards, "kept", KEEP_CARDS) end
 
 local YES = "|t18:18:/esoui/art/cadwell/check.dds|t"
@@ -48,9 +41,7 @@ function Q.Checks()
 end
 local function AllPass(c) return c.house and c.solo end
 
-------------------------------------------------------------------------------
 -- The verify code (the same packing as Fury's other role toolsets, with its own key)
-------------------------------------------------------------------------------
 local Code = LibFury.Roles.Code("FurysDPSToolset-Qualify-1")
 
 -- a: minutes since 2026-01-01 (22 bits), DPS in thousands (9 bits), level (2 bits), lines at their aim (3 bits)
@@ -73,9 +64,7 @@ local function ReadCode(code, account)
     return { time = Code.Time(a), dpsK = dpsK, tier = tier, ok = ok, number = number }
 end
 
-------------------------------------------------------------------------------
 -- Copy text window (Copy for Discord, Copy as text, verify)
-------------------------------------------------------------------------------
 function DT.ShowText(title, hint, text, selectable)
     T = DT.Theme
     if not textWin then
@@ -110,9 +99,7 @@ function DT.ShowText(title, hint, text, selectable)
     end
 end
 
-------------------------------------------------------------------------------
 -- While a test runs: a small box with the clock, your damage so far and a Stop button.
-------------------------------------------------------------------------------
 local function ShowHud(text)
     if not hud then
         hud = WINDOW_MANAGER:CreateTopLevelWindow(NAME .. "Hud")
@@ -158,9 +145,7 @@ local function HideHud()
     end
 end
 
-------------------------------------------------------------------------------
 -- The Test tab of the DPS Toolset window
-------------------------------------------------------------------------------
 function Q.Fill(L)
     local AIM = DT.Report.AIM
     local Num = DT.Theme.Num
@@ -199,9 +184,7 @@ end
 function Q.CanStart() return AllPass(Q.Checks()) and not run end
 function Q.LastRecord() return lastRec end
 
-------------------------------------------------------------------------------
 -- Running
-------------------------------------------------------------------------------
 local Stop, Fail
 
 function Q.Running() return run ~= nil end
@@ -220,8 +203,8 @@ local function Tick()
     elseif not run.started then
         ShowHud(GetString(SI_FURYSDPSTOOLSET_HIT_THE_DUMMY))
     elseif not IsUnitInCombat("player") then
-        -- 2026.12.21.10 (Albert: yes): the fight ended and nothing judged it (only light attacks,
-        -- so no fight was recorded). The test stops itself in place of staying armed with an old clock.
+        -- The fight ended and nothing judged it (only light attacks, so no fight was recorded). The
+        -- test stops itself in place of staying armed with an old clock.
         local now = GetFrameTimeMilliseconds()
         run.idleAt = run.idleAt or now
         if now - run.idleAt > 5000 then return Q.Cancel() end
@@ -314,9 +297,7 @@ local function OnFightEnd(rec)
 end
 DT.Fight.OnEnd(OnFightEnd)
 
-------------------------------------------------------------------------------
 -- The card
-------------------------------------------------------------------------------
 local function DiscordText(card)
     local rec = card.rec
     local out = {

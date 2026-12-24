@@ -1,15 +1,8 @@
--- Fury's DPS Toolset - what your bars hold
+-- Fury's DPS Toolset - what your bars hold.
 -- Read from the game's own skill and item text, so no list of skills or sets is kept here.
 -- From both bars:
 --   effects to keep up   a slotted skill (not an ultimate, not a channel) whose effect lasts 8
 --                        seconds or longer. It counts as up for that long after each cast.
---   finisher             a skill whose text gives more damage against an enemy below a share of
---                        its health (the words looked for are in the language files, MATCH_* ids)
---   ultimates            the cost of the most expensive one slotted: your ultimate is "ready" when
---                        you have that much (Albert 2026-12-21)
---   weapon enchants      the enchant on each bar's weapons, its cooldown (4 seconds, shorter by
---                        the Infused trait's own number), and whether a poison is on that bar (a
---                        poison takes the enchant's place)
 
 local DT = FurysDPSToolset
 local S = {}

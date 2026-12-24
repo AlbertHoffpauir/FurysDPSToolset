@@ -1,13 +1,5 @@
--- Fury's DPS Toolset - Setup check (a tab of the DPS Toolset window)
--- Outcomes only: what your setup does, never what to use.
---   Your numbers     penetration against a trial enemy's 18,200 armor, critical damage against
---                    its cap of 125%, weapon and spell damage, critical chance, max resources
---   What your bars hold   effects to keep up, a finisher, ultimates, weapon enchants
---   Your gear        generic lines only (Albert 2026-12-21: "X can be upgraded to gold" is fine,
---                    never a named set): pieces not gold, pieces under your level, pieces with no
---                    enchant, pieces with no trait
---   Ready to go      food, mundus stone, weapon charge, empty bar slots, unspent points
--- Read when the tab opens or on Check again.
+-- Fury's DPS Toolset - Setup check (a tab of the DPS Toolset window). Outcomes only: what your setup
+-- does, never what to use.
 
 local DT = FurysDPSToolset
 local SU = {}

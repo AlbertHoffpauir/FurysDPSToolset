@@ -1,9 +1,8 @@
--- Fury's DPS Toolset - saved fights (the Fights tab of the DPS Toolset window)
--- With "Keep fights" on, a fight's record is kept when it ends: the newest 10. A fight you mark
--- with Keep stays until you delete it (up to 20). The tab shows one fight at a time: its head line,
--- a graph of your damage over the fight, the 6 lines and "What to fix", with buttons to its two
--- sheets. You can name a fight and put a short summary of it in your chat box.
--- No card and no level: those are for the test.
+-- Fury's DPS Toolset - saved fights (the Fights tab of the DPS Toolset window). With "Keep fights" on,
+-- a fight's record is kept when it ends: the newest 10. A fight you mark with Keep stays until you
+-- delete it (up to 20). The tab shows one fight at a time: its head line, a graph of your damage over
+-- the fight, the 6 lines and "What to fix", with buttons to its two sheets. You can name a fight and
+-- put a short summary of it in your chat box.
 
 local DT = FurysDPSToolset
 local FG = {}
@@ -86,9 +85,7 @@ function FG.Open(from, to)
     return true
 end
 
-------------------------------------------------------------------------------
 -- Keep, Name, Post, Delete: a row of buttons under the fight's head line
-------------------------------------------------------------------------------
 local function ToggleKeep()
     local rec = FG.Shown()
     if not rec then return end
@@ -194,9 +191,7 @@ local function ButtonRow(win)
     return row
 end
 
-------------------------------------------------------------------------------
 -- The graph: bars = damage per second in each stretch of the fight, line = your DPS so far
-------------------------------------------------------------------------------
 local GRAPH_H, PAD_L, PAD_B, MAX_BARS = 190, 56, 22, 130
 local chart
 local drawnFor

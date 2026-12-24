@@ -131,8 +131,8 @@ end
 function DT.ShowWalkthrough()
     DT.SV().walkthroughPending = false
     DT.HideGuide()
-    -- 2026.12.21.07: Start here is see-through like every window, so the DPS Toolset window
-    -- under it showed its text between the options. It closes while Start here is open.
+    -- Start here is see-through like every window, so the DPS Toolset window under it showed its text
+    -- between the options. It closes while Start here is open.
     DT.HidePage()
     if not walk then
         walk = DT.Theme.SettingsWindow(nil, {

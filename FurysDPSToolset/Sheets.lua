@@ -1,12 +1,5 @@
--- Fury's DPS Toolset - the two sheets of a fight
--- The two pages guilds ask for as proof of a parse, laid out the way players already read them:
---   Sheet 1  Skill timings: per bar, each skill's casts, weave, misses, time between casts and
---            how long its effect lasts; the totals; what you wore and ran
---   Sheet 2  Damage and stats: DPS, where the damage went, resources each second, your stats in
---            the fight and at their highest, what fired by itself, buffs and debuffs, damage by skill
--- Every heading has a ? that says in plain words what the number is and what good looks like,
--- and "Explain this sheet" lists the same notes with what this run says. Numbers that need work
--- are colored. One window; the two sheets are its two pages.
+-- Fury's DPS Toolset: the two sheets of a fight, the pages guilds ask for as proof of a parse (skill
+-- timings; damage and stats).
 
 local DT = FurysDPSToolset
 local SH = {}
@@ -28,9 +21,7 @@ local function Pct1(share) return DT.Theme.Fmt("%.1f%%", (share or 0) * 100) end
 local function Sec(ms) return DT.Sec(ms) end
 local function S1(ms) return DT.Theme.Fmt("%.1f", (ms or 0) / 1000) end
 
-------------------------------------------------------------------------------
 -- A panel: rows of cells in columns, titles, and wrapped lines, flowing down.
-------------------------------------------------------------------------------
 local function NewPanel(key, x, w)
     local T = DT.Theme
     local p = { n = 0, t = 0, y = 0, w = w, cells = {}, texts = {} }
@@ -123,9 +114,7 @@ local function NewPanel(key, x, w)
     return p
 end
 
-------------------------------------------------------------------------------
 -- Sheet 1: Skill timings
-------------------------------------------------------------------------------
 local function GearLine(link)
     local name = zo_strformat("<<C:1>>", GetItemLinkName(link))
     local color = GetItemQualityColor(GetItemLinkDisplayQuality(link))
@@ -201,9 +190,7 @@ local function FillOne()
     for _, key in ipairs({ "a", "b", "c", "wide" }) do panels[key].Hide() end
 end
 
-------------------------------------------------------------------------------
 -- Sheet 2: Damage and stats
-------------------------------------------------------------------------------
 local function FillTwo()
     local T = DT.Theme
     local a, b, c, wide = panels.a, panels.b, panels.c, panels.wide
@@ -300,9 +287,7 @@ local function FillTwo()
     panels.right.Hide()
 end
 
-------------------------------------------------------------------------------
 -- Explain this sheet
-------------------------------------------------------------------------------
 local NOTES = {
     { { "#", SI_FURYSDPSTOOLSET_NOTE_COUNT }, { SI_FURYSDPSTOOLSET_COL_WEAVE, SI_FURYSDPSTOOLSET_NOTE_WEAVE }, { SI_FURYSDPSTOOLSET_COL_MISS, SI_FURYSDPSTOOLSET_NOTE_MISS },
       { SI_FURYSDPSTOOLSET_COL_TIME, SI_FURYSDPSTOOLSET_NOTE_TIME }, { SI_FURYSDPSTOOLSET_COL_LASTS, SI_FURYSDPSTOOLSET_NOTE_LASTS },
@@ -342,9 +327,7 @@ local function Explain()
     DT.ShowWindow(explainWin)
 end
 
-------------------------------------------------------------------------------
 -- The window
-------------------------------------------------------------------------------
 local function Fill()
     local T = DT.Theme
     win.title:SetText(GetString(page == 1 and SI_FURYSDPSTOOLSET_SHEET_1 or SI_FURYSDPSTOOLSET_SHEET_2))
@@ -383,7 +366,7 @@ local function Build()
     copy:SetAnchor(LEFT, win.other, RIGHT, 10, 0)
 end
 
-local noteOpen   -- 2026.12.23.01: notes the opening for the made-ahead rule (set below)
+local noteOpen   -- notes the opening for the made-ahead rule (set below)
 
 -- Show a record's sheet (1 or 2).
 function SH.Show(record, which)
@@ -396,6 +379,6 @@ function SH.Show(record, which)
 end
 
 -- The window is made ahead of time, once you stand idle after login. It stays hidden until opened.
--- 2026.12.23.01 (full review B1): made ahead only when this character opened it in the last 7
--- days (LibFury 2026.12.23.03; an older LibFury makes it ahead every time). noteOpen() notes the opening.
+-- Made ahead only when this character opened it in the last 7 days (an older LibFury makes it ahead
+-- every time). noteOpen() notes the opening.
 noteOpen = LibFury.Prebuild({ function() if not win and DT.Fight.Needed() then Build() end end }, "FurysDPSToolset.sheets")

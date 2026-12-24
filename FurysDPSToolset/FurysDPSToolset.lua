@@ -1,26 +1,13 @@
 -- Fury's DPS Toolset
 -- Tools for damage dealers, each one a switch on the settings page. Nothing runs until you turn
 -- it on. It shows what you did with your own bars: it never names a skill or set to use.
---
---   Skills.lua     what your bars hold: effects to keep up, a finisher, your ultimates, your
---                  weapon enchants (read from the game's own skill and item text)
---   Fight.lua      one recorder for the fight: your casts, light attacks, damage, resources
---   Report.lua     the numbers of a recorded fight: the 6 play lines and "What to fix"
---   Boxes.lua      the boxes on the game screen: Rhythm, What you keep up, Alerts
---   Sheets.lua     the two sheets of a fight: Skill timings, Damage and stats
---   Fights.lua     saved fights
---   Test.lua       the DPS Qualification test on the trial dummy, and its card
---   Setup.lua      Setup check: your numbers, what your bars hold, ready to go
---   Learn.lua      what the numbers mean
---   Page.lua       the DPS Toolset window (/fdps)
---   Settings.lua, Walkthrough.lua   the settings page and Start here
 
 FurysDPSToolset = {}
 local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.23.04"
+DT.version = "2026.12.23.05"
 
 local defaults = {
     welcomed = false,
@@ -59,7 +46,7 @@ local defaults = {
     alertsScale = 100,
     alertsX = 0, alertsY = -260,
 
-    -- Enemy debuffs and Set timers (2026.12.21.08: the boxes LibFury draws for every role toolset)
+    -- Enemy debuffs and Set timers (the boxes LibFury draws for every role toolset)
     debOn = false,
     debCombatOnly = false,
     debDpsOnly = false,
@@ -93,18 +80,16 @@ function DT.SV() return sv end
 
 function DT.Msg(text) DT.Theme.Chat(text) end
 
-DT.Clock = LibFury.Clock   -- 2026.12.23.04: one clock text for all role toolsets
+DT.Clock = LibFury.Clock   -- one clock text for all role toolsets
 
 function DT.Pct(share) return zo_round((share or 0) * 100) .. "%" end
 
 -- Seconds with two decimals (weave times).
 function DT.Sec(ms) return DT.Theme.Fmt("%.2f", (ms or 0) / 1000) end
 
-------------------------------------------------------------------------------
 -- Boxes on the game screen. One way of making them, the same as Fury's other role toolsets: a
 -- top-level window with the shared floating look (LibFury T.Hud), placed from the middle of the
 -- screen, dragged while "Move my windows" is on, only on the game screen (never in menus).
-------------------------------------------------------------------------------
 function DT.Label(name, parent, size, color, align)
     local label = WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
     label:SetFont(DT.Theme.Font("$(ANTIQUE_FONT)|" .. (size or 16) .. "|soft-shadow-thin"))
@@ -174,10 +159,8 @@ function DT.MakeBox(name, xKey, yKey, scaleKey)
     return b
 end
 
-------------------------------------------------------------------------------
 -- Windows: the Fury window look (LibFury T.Window), a title, a close button, Esc closes it.
 -- DT.Lines(win) fills a scrolling body with lines of text.
-------------------------------------------------------------------------------
 function DT.NewWindow(name, w, h, title, scroll)
     local T = DT.Theme
     local win = WINDOW_MANAGER:CreateTopLevelWindow(name)
@@ -267,18 +250,16 @@ function DT.Lines(win)
     return lines
 end
 
-------------------------------------------------------------------------------
 -- Moving the boxes: the shared "Move my windows" screen of every Fury addon (LibFury).
-------------------------------------------------------------------------------
 local REFRESH = {}   -- every part's refresh, filled by the part's file
 function DT.OnRefresh(fn) REFRESH[#REFRESH + 1] = fn end
 function DT.RefreshAll()
     for _, fn in ipairs(REFRESH) do fn() end
 end
 
--- 2026.12.22.02 (Albert Q247, the freeze at login, same as the Healer Toolset): at load the boxes
--- are made one per step right after the load instead of all in the load itself. (Made the first
--- time a box shows would move it to the start of a fight for boxes that show only in combat.)
+-- At load the boxes are made one per step right after the load instead of all in the load itself.
+-- (Made the first time a box shows would move it to the start of a fight for boxes that show only in
+-- combat.)
 local refreshTask
 function DT.RefreshInSteps()
     refreshTask = refreshTask or LibAsync:Create(DT.name .. "FirstRefresh")
@@ -303,9 +284,9 @@ function DT.IsDpsRole()
     return IsUnitGrouped("player") and GetGroupMemberSelectedRole("player") == LFG_ROLE_DPS
 end
 
--- A box's "Only when my group role is Damage" switch lets it show (true when the switch is off).
--- 2026.12.21.04: with "Follow my group role" on (two or more Fury role toolsets installed), every
--- box follows your role, whatever its own switch says.
+-- A box's "Only when my group role is Damage" switch lets it show (true when the switch is off). With
+-- "Follow my group role" on (two or more Fury role toolsets installed), every box follows your role,
+-- whatever its own switch says.
 function DT.RoleOk(field)
     if LibFury.Roles.Follow() then return DT.IsDpsRole() end
     return not sv[field] or DT.IsDpsRole()
@@ -335,11 +316,9 @@ function DT.ResetPlaces()
     DT.Msg(GetString(SI_FURYSDPSTOOLSET_BOXES_ARE_BACK))
 end
 
-------------------------------------------------------------------------------
--- Where are you as a damage dealer? Three steps, picked in Start here and the settings. A step
--- turns nothing on (2026.12.21.03): its switches say (suggested) in Start here, and a later step
--- has everything in the steps before it.
-------------------------------------------------------------------------------
+-- Where are you as a damage dealer? Three steps, picked in Start here and the settings. A step turns
+-- nothing on: its switches say (suggested) in Start here, and a later step has everything in the steps
+-- before it.
 DT.STEPS = {
     { key = "start",   name = GetString(SI_FURYSDPSTOOLSET_STEP_STARTING_OUT),
       text = GetString(SI_FURYSDPSTOOLSET_STEP_STARTING_OUT_TEXT),
@@ -355,8 +334,8 @@ DT.STEPS = {
 function DT.PickStep(index)
     local step = DT.STEPS[index]
     if not step then return end
-    -- 2026.12.21 (Albert): picking a step turns nothing on. Start here marks that step's switches
-    -- with (suggested), and every switch is your own click.
+    -- Picking a step turns nothing on. Start here marks that step's switches with (suggested), and
+    -- every switch is your own click.
     sv.step = step.key
     DT.RefreshPage()
     DT.Msg(string.format(GetString(SI_FURYSDPSTOOLSET_STEP_DONE), step.name))
@@ -384,10 +363,8 @@ function DT.InAStep(field)
     return false
 end
 
-------------------------------------------------------------------------------
 -- What each part does: one page on how the addon works (LibFury T.StartPage), /fdps guide.
 -- Start here itself is the walkthrough in Walkthrough.lua.
-------------------------------------------------------------------------------
 DT.START_SECTIONS = {
     { title = GetString(SI_FURYSDPSTOOLSET_GUIDE_1_TITLE), lines = {
         GetString(SI_FURYSDPSTOOLSET_GUIDE_1_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_1_B), GetString(SI_FURYSDPSTOOLSET_GUIDE_1_C) } },
@@ -432,9 +409,9 @@ function DT.ShowStart()
     end
 end
 
--- Alpha test (Albert 2026-12-21): once, before Start here, a short note that the addon is still
--- being built and asks damage dealers for feedback, with a button to the comments. Start here
--- follows either way. The same pop-up as Healer Toolset's.
+-- Alpha test: once, before Start here, a short note that the addon is still being built and asks
+-- damage dealers for feedback, with a button to the comments. Start here follows either way. The same
+-- pop-up as Healer Toolset's.
 DT.COMMENTS_URL = "https://www.esoui.com/downloads/info5271.html#comments"
 function DT.ShowAlpha()
     sv.alphaPending = false   -- false, not nil: a nil is refilled with the default
@@ -446,10 +423,8 @@ function DT.ShowAlpha()
         function() RequestOpenUnsafeURL(DT.COMMENTS_URL) Next() end, Next)
 end
 
-------------------------------------------------------------------------------
 -- Slash commands: /furydps, and /fdps when no other addon has it. The same sub-commands as
 -- Fury's other role toolsets.
-------------------------------------------------------------------------------
 local function Help()
     DT.Msg(string.format(GetString(SI_LIBFURY_W_N_VN_COMMANDS_2), DT.title, DT.version))
     for _, id in ipairs({ SI_FURYSDPSTOOLSET_HELP_MAIN, SI_FURYSDPSTOOLSET_HELP_START, SI_FURYSDPSTOOLSET_HELP_GUIDE,
@@ -489,9 +464,7 @@ local function Slash(args)
     end
 end
 
-------------------------------------------------------------------------------
 -- Start-up
-------------------------------------------------------------------------------
 local function OnPlayerActivated()
     EVENT_MANAGER:UnregisterForEvent(DT.name, EVENT_PLAYER_ACTIVATED)
     DT.Theme.Welcome(sv, "welcomed", GetString(SI_FURYSDPSTOOLSET_WELCOME))

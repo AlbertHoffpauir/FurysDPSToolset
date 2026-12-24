@@ -1,19 +1,5 @@
--- Fury's DPS Toolset - reading a fight's record
--- The 6 play lines, the level, and "What to fix". It says what happened in plain words, never
--- which skill or gear to change.
---
--- The aims (Albert 2026-12-21: "let's start with those and adjust if needed"):
---   T1 light attacks   9 in 10 skills have a light attack before them (left out for a heavy attack build)
---   T2 time casting    90% (85% for Basic)
---   T3 kept up         every effect that lasts 8 seconds or longer is up 90% of the time
---   T4 finisher        started within 3 seconds of the enemy going under the finisher's line
---   T5 ultimate        never ready and unused for more than 10 seconds (ready = you have the cost
---                      of your most expensive slotted ultimate)
---   T6 resources       your main resource never at 2% or less
--- The level needs its damage AND its lines (Albert 2026-12-21: "I don't care if you carried 6
--- play lines if your DPS is crap"): Basic 80,000 DPS, the kill finished and time casting 85%;
--- Advanced 110,000 and 4 of the 6 lines; Expert 150,000 and all 6. A line that does not apply to
--- your bars (no finisher, nothing to keep up, no ultimate) is left out and never counts against you.
+-- Fury's DPS Toolset - reading a fight's record. The 6 play lines, the level, and "What to fix". It
+-- says what happened in plain words, never which skill or gear to change.
 
 local DT = FurysDPSToolset
 local R = {}
@@ -37,8 +23,8 @@ local function S1(ms) return DT.Theme.Fmt("%.1f", (ms or 0) / 1000) end
 
 -- Your food or drink: its name and the seconds left, or nil.
 function R.Food()
-    -- 2026.12.23.02 (full review E6): LibFury's reader (2026.12.23.04 and later) leaves out
-    -- experience scrolls and drinks, which last as long as food but are not food.
+    -- LibFury's reader (and later) leaves out experience scrolls and drinks, which last as long as
+    -- food but are not food.
     if LibFury.Ready and LibFury.Ready.Food then
         local left, name = LibFury.Ready.Food()
         return name, left or 0
@@ -77,9 +63,7 @@ function R.Snapshot()
     return snap
 end
 
-------------------------------------------------------------------------------
 -- The 6 lines. Each: { key, ok = true, false or nil (does not apply), text }
-------------------------------------------------------------------------------
 function R.Lines(rec)
     local lines = {}
     local function Add(key, ok, text) lines[#lines + 1] = { key = key, ok = ok, text = text } end
@@ -133,9 +117,7 @@ function R.Level(rec, killed)
     return tier, ok, #lines, need, lines
 end
 
-------------------------------------------------------------------------------
 -- What to fix: worst first. Each: { level = "bad", "warn" or "good", title, detail }
-------------------------------------------------------------------------------
 local ORDER = { bad = 1, warn = 2, good = 3 }
 
 function R.Fixes(rec)
@@ -252,9 +234,7 @@ function R.Head(rec)
         string.format(GetString(SI_FURYSDPSTOOLSET_N_DPS), T.Num(zo_round(rec.dps))), T.DateTime(rec.time))
 end
 
-------------------------------------------------------------------------------
 -- Copy as text: tabs between columns, one line per row.
-------------------------------------------------------------------------------
 local function Row(...) return table.concat({ ... }, "\t") end
 
 function R.Text(rec)

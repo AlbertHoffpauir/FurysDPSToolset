@@ -1,4 +1,4 @@
--- Fury's DPS Toolset - Learn (a tab of the DPS Toolset window)
+-- Fury's DPS Toolset - Learn (a tab of the DPS Toolset window).
 -- What damage guides agree on, in our own words, each with where the addon shows it; the growth
 -- path (the three steps of Start here with the level each aims for); and short Why cards behind
 -- the numbers. Outcomes, not recipes: no named skill, set or champion star anywhere.

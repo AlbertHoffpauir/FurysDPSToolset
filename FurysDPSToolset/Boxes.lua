@@ -1,15 +1,4 @@
--- Fury's DPS Toolset - the boxes on the game screen
---   Rhythm            this fight: the share of your skills with a light attack before them,
---                     skills a minute, and the share of the time you were casting; a tick marks
---                     each aim
---   What you keep up  each effect on your bars that lasts 8 seconds or longer, with the seconds
---                     left since your last cast of it (red when it is off)
---   Alerts            the enemy is under your finisher's line; one of your effects is off; your
---                     ultimate is ready (you have the cost of your most expensive slotted one);
---                     your main resource is low; your potion is ready again
--- Each box is a switch, with the same four "when it shows" choices as Fury's other role toolsets:
--- only in combat, only when my group role is Damage, stay up after a fight, and its size.
--- Nothing here updates unless one of the boxes is on.
+-- Fury's DPS Toolset: the boxes on the game screen (Rhythm, What you keep up, Alerts).
 
 local DT = FurysDPSToolset
 
@@ -79,9 +68,8 @@ end
 local function Shown(key)
     local sv = DT.SV()
     if not sv[key .. "On"] or not DT.RoleOk(key .. "DpsOnly") then return false end
-    -- 2026.12.21.09: in combat counts too. The fight recorder only runs for Rhythm, What you keep
-    -- up, Alerts, Fights and the test, so Enemy debuffs and Set timers alone never showed with
-    -- "Only in combat" on.
+    -- In combat counts too. The fight recorder only runs for Rhythm, What you keep up, Alerts, Fights
+    -- and the test, so Enemy debuffs and Set timers alone never showed with "Only in combat" on.
     if DT.Fight.Current() then return true end
     if IsUnitInCombat("player") then
         hadFight = true
@@ -225,11 +213,9 @@ function DT.RefreshBoxes()
 end
 DT.OnRefresh(DT.RefreshBoxes)
 
-------------------------------------------------------------------------------
--- Enemy debuffs and Set timers (2026.12.21.07): drawn by LibFury.RoleBox, the piece Fury's role
--- toolsets share, so with more than one toolset installed each box shows once. Nothing here
--- listens or runs while its switch is off.
-------------------------------------------------------------------------------
+-- Enemy debuffs and Set timers: drawn by LibFury.RoleBox, the piece Fury's role toolsets share, so
+-- with more than one toolset installed each box shows once. Nothing here listens or runs while its
+-- switch is off.
 local function RoleBox(make, key, name)
     DT.OnRefresh(make({
         name = NAME .. name, role = "dps", T = DT.Theme,

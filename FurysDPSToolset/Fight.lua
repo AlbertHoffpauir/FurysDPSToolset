@@ -1,18 +1,5 @@
--- Fury's DPS Toolset - one recorder for the fight
--- Everything else asks here. It listens (through LibFury's shared fight reader) only while a part
--- that needs it is on, or a test runs. A fight starts when you enter combat and ends 3 seconds
--- after you leave it. Then it becomes a record (FI.Record) for the sheets, the saved fights and
--- the test. What the words mean, everywhere in this addon:
---   skill        a press of one of your 5 skills or your ultimate
---   weave        the dead time after a skill before your next skill started: the time between the
---                moment the skill let you act again (1 second after the press, or the end of a
---                longer cast or channel) and the next press. A pause of over 3 seconds is a break,
---                not a weave: it counts as lost time but not in the weaving average.
---   miss         a skill pressed with no light or heavy attack since the skill before it
---   Time         the average time between two presses of the same skill
---   kept up      an effect counts as up for its own length after each cast, from its first cast
---   early        a recast with more than 3 seconds of the effect left
---   active time  from your first hit to your last
+-- Fury's DPS Toolset - one recorder for the fight. Everything else asks here. It listens (through
+-- LibFury's shared fight reader) only while a part that needs it is on, or a test runs.
 
 local DT = FurysDPSToolset
 local FI = {}
@@ -68,13 +55,10 @@ local function Share(tag, power)
     return current / max, max
 end
 
-------------------------------------------------------------------------------
 -- A new fight
-------------------------------------------------------------------------------
 local function NewFight(startMs)
-    -- 2026.12.23.02 (full review C6: both bars and the enchants were read again in the frame of
-    -- every pull). The kept copy is read again only when bars or gear changed. A fight adds to
-    -- byAbility (a morph that swaps while it runs), so it gets its own copy of that list.
+    -- The kept copy is read again only when bars or gear changed. A fight adds to byAbility (a morph
+    -- that swaps while it runs), so it gets its own copy of that list.
     local base = DT.Skills.Cached()
     local sk = {}
     for key, value in pairs(base) do sk[key] = value end
@@ -103,9 +87,7 @@ local function NewFight(startMs)
     end
 end
 
-------------------------------------------------------------------------------
 -- Your presses
-------------------------------------------------------------------------------
 local function OnSlotUsed(slot)
     if not F then return end
     local now = GetFrameTimeMilliseconds()
@@ -202,16 +184,14 @@ local function OnSlotUsed(slot)
     end
 end
 
-------------------------------------------------------------------------------
 -- Your damage (and your pets')
-------------------------------------------------------------------------------
 local names = {}    -- raw ability name -> its formatted name
 local targetNames = {}   -- raw target name -> its formatted name
 local SERIES_MS, SERIES_MAX = 2000, 900   -- the graph: 2 second stretches, 30 minutes at most
 local function OnDamage(pet, result, isError, abilityName, _, _, _, _, targetName, targetType, hitValue)
     if isError or not F or hitValue <= 0 or targetType == COMBAT_UNIT_TYPE_PLAYER then return end
-    -- 2026.12.21.07 "Count only damage on bosses": in a fight with a boss, a hit on anything
-    -- else is left out of every number. A fight with no boss counts everything.
+    -- "Count only damage on bosses": in a fight with a boss, a hit on anything else is left out of
+    -- every number. A fight with no boss counts everything.
     if F.bossNames then
         local target = targetNames[targetName]
         if not target then
@@ -272,9 +252,7 @@ local function OnPower(key, value)
     r.last = value
 end
 
-------------------------------------------------------------------------------
 -- Samples
-------------------------------------------------------------------------------
 local function CritDamage()
     local _, _, percent = GetAdvancedStatValue(ADVANCED_STAT_DISPLAY_TYPE_CRITICAL_DAMAGE)
     return percent or 0
@@ -369,8 +347,8 @@ local function Tick()
             F.readySince = nil
         end
     end
-    -- 2026.12.23.03: while you are dead the game reports an empty pool. That is not running dry:
-    -- the lowest value is not taken and the "running dry" alert stays away (mainShare = nil).
+    -- While you are dead the game reports an empty pool. That is not running dry: the lowest value is
+    -- not taken and the "running dry" alert stays away (mainShare = nil).
     if IsUnitDead("player") then
         F.mainShare = nil
     else
@@ -381,9 +359,7 @@ local function Tick()
     if F.ticks % SLOW_EVERY == 0 then Slow(target) end
 end
 
-------------------------------------------------------------------------------
 -- Live numbers for the boxes
-------------------------------------------------------------------------------
 -- Share of your skills with a weapon attack before them, skills a minute, share of time casting.
 function FI.Rhythm()
     if not F or F.casts == 0 then return nil end
@@ -393,9 +369,7 @@ function FI.Rhythm()
     return 1 - F.misses / F.casts, F.casts * 60000 / span, zo_clamp(1 - lost / span, 0, 1)
 end
 
-------------------------------------------------------------------------------
 -- The record of a finished fight: plain numbers only, small enough to save.
-------------------------------------------------------------------------------
 local function Avg(sum, n) return n > 0 and sum / n or 0 end
 
 local function BarRows(bar)
@@ -536,9 +510,7 @@ function FI.Record(endMs)
     return rec
 end
 
-------------------------------------------------------------------------------
 -- Listening: only while a part needs the fight.
-------------------------------------------------------------------------------
 local function OnFight(what, startMs, endMs)
     if what == "start" then
         NewFight(startMs)

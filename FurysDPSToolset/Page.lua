@@ -1,11 +1,5 @@
--- Fury's DPS Toolset - the DPS Toolset window (/fdps, the Command Center icon). Start here and
--- the settings gear sit in the title bar. Five tabs, the same shape as Fury's other role toolsets:
---   Overview      (refreshes once a second while open) your group role and step, what your bars
---                 hold, which parts are on, your last fight and card
---   Setup check   (Setup.lua) read when the tab opens or on Check again
---   Fights        (Fights.lua) saved fights, one at a time, with their two sheets
---   Test          (Test.lua) the DPS Qualification test
---   Learn         (Learn.lua)
+-- Fury's DPS Toolset - the DPS Toolset window (/fdps, the Command Center icon). Start here and the
+-- settings gear sit in the title bar.
 
 local DT = FurysDPSToolset
 
@@ -152,8 +146,8 @@ local function Build()
     body:ClearAnchors()
     body:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 98)
     body:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -64)
-    -- 2026.12.22 (Albert: "resizable like Tank is"): drag the top or bottom edge to make the window
-    -- taller, so more shows without scrolling. Never shorter than before; the height is remembered.
+    -- Drag the top or bottom edge to make the window taller, so more shows without scrolling. Never
+    -- shorter than before; the height is remembered.
     T.Resizable(win, {
         minW = 820, minH = 760, sides = "height",
         get = function() return DT.SV().pageSize end,
@@ -192,11 +186,11 @@ local function Build()
         buttons[r[1]] = button
     end
 
-    -- 2026.12.21.09: under a name of their own. Without a name these replaced the handler that
-    -- T.TitleIcons (above) uses to draw the jump icons, so the title bar never got them.
+    -- Under a name of their own. Without a name these replaced the handler that T.TitleIcons (above)
+    -- uses to draw the jump icons, so the title bar never got them.
     win:SetHandler("OnEffectivelyShown", function() DT.PageTab(tab); StartLoop() end, NAME)
     win:SetHandler("OnEffectivelyHidden", StopLoop, NAME)
-    -- 2026.12.21.04: with another Fury role toolset installed, a row of role tabs on top.
+    -- With another Fury role toolset installed, a row of role tabs on top.
     LibFury.Roles.Row(T, win, "dps")
 end
 
@@ -210,8 +204,8 @@ function DT.PageTab(key)
 end
 
 -- The window is made ahead of time, once you stand idle after login. It stays hidden until opened.
--- 2026.12.23.01 (full review B1): made ahead only when this character opened it in the last 7
--- days (LibFury 2026.12.23.03; an older LibFury makes it ahead every time). noteOpen() notes the opening.
+-- Made ahead only when this character opened it in the last 7 days (an older LibFury makes it ahead
+-- every time). noteOpen() notes the opening.
 local noteOpen = LibFury.Prebuild({ function() if not win then Build() end end }, "FurysDPSToolset.page")
 
 function DT.ShowPage(key)

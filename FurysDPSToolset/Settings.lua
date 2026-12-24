@@ -1,4 +1,4 @@
--- Fury's DPS Toolset - settings page (Settings > Addons > Fury's DPS Toolset)
+-- Fury's DPS Toolset - settings page (Settings > Addons > Fury's DPS Toolset).
 -- One box per feature; inside each, what it shows, then when it shows, then its look.
 
 local DT = FurysDPSToolset
