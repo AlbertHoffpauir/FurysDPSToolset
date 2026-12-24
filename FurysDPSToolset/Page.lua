@@ -6,7 +6,6 @@ local DT = FurysDPSToolset
 local NAME = "FurysDPSToolset_Page"
 local TICK = 1000
 local win
-local looping = false
 local tab = "overview"
 local tabs, buttons = {}, {}
 
@@ -101,19 +100,7 @@ local function Tick()
     if tab == "overview" or tab == "test" then Fill() end
 end
 
-local function StopLoop()
-    if looping then
-        looping = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
-    end
-end
-
-local function StartLoop()
-    if not looping then
-        looping = true
-        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Tick)
-    end
-end
+local Loop = LibFury.Fight.Every(TICK, Tick)
 
 local function Build()
     local T = DT.Theme
@@ -196,8 +183,8 @@ local function Build()
 
     -- Under a name of their own. Without a name these replaced the handler that T.TitleIcons (above)
     -- uses to draw the jump icons, so the title bar never got them.
-    win:SetHandler("OnEffectivelyShown", function() DT.PageTab(tab); StartLoop() end, NAME)
-    win:SetHandler("OnEffectivelyHidden", StopLoop, NAME)
+    win:SetHandler("OnEffectivelyShown", function() DT.PageTab(tab); Loop(true) end, NAME)
+    win:SetHandler("OnEffectivelyHidden", function() Loop(false) end, NAME)
     -- With another Fury role toolset installed, a row of role tabs on top.
     LibFury.Roles.Row(T, win, "dps")
 end

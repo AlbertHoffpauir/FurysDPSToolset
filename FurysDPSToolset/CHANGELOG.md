@@ -5,6 +5,7 @@
 - A new enchant on a weapon is noticed right away. The finisher alert goes away when you no longer aim at an enemy.
 - **After a fight** is now a choice in every box that shows only in combat: hide right away, stay up 1 to 10 minutes, or stay until you close it. A box that stays up has a small X above it; `/fdps close` works too. A box with "Stay up after a fight" on is set to "Until I close it", so nothing changes until you change it.
 - The window, Start here and the settings page now run on the frame Tank, Healer and DPS Toolset share in LibFury. `/fdps guide` a second time closes the page again.
+- Every repeating check of the addon now runs on one game timer that Tank, Healer and DPS Toolset share, spread over frames, so several boxes no longer update in the same frame.
 
 ## 2026.12.24.01
 - The test card and explain windows can be made taller and the copy text window resized by dragging an edge; the size is remembered.

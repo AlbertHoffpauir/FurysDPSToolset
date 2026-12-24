@@ -499,14 +499,16 @@ function FI.Record(endMs)
     return rec
 end
 
+local Loop = LibFury.Fight.Every(TICK, Tick)
+
 -- Listening: only while a part needs the fight.
 local function OnFight(what, startMs, endMs)
     if what == "start" then
         NewFight(startMs)
-        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Tick)
+        Loop(true)
         DT.RefreshBoxes()
     elseif F then
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
+        Loop(false)
         local rec = F.casts > 0 and F.dmg > 0 and FI.Record(endMs) or nil
         F = nil
         if rec then
@@ -540,7 +542,7 @@ function FI.Refresh()
         if need then LibFury.Fight.On(NAME, feed, fn) else LibFury.Fight.Off(NAME, feed) end
     end
     if not need then
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
+        Loop(false)
         F = nil
     end
 end
