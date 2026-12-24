@@ -3,25 +3,6 @@
 Longer explanations of how the code works. They used to sit in the code as comments;
 the code keeps a short line and the full text lives here. Grouped by file, in file order.
 
-## Boxes.lua
-
-Above `local DT = FurysDPSToolset`:
-
-```text
-Fury's DPS Toolset - the boxes on the game screen
-  Rhythm            this fight: the share of your skills with a light attack before them,
-                    skills a minute, and the share of the time you were casting; a tick marks
-                    each aim
-  What you keep up  each effect on your bars that lasts 8 seconds or longer, with the seconds
-                    left since your last cast of it (red when it is off)
-  Alerts            the enemy is under your finisher's line; one of your effects is off; your
-                    ultimate is ready (you have the cost of your most expensive slotted one);
-                    your main resource is low; your potion is ready again
-Each box is a switch, with the same four "when it shows" choices as Fury's other role toolsets:
-only in combat, only when my group role is Damage, what it does after a fight, and its size.
-Nothing here updates unless one of the boxes is on.
-```
-
 ## Fight.lua
 
 Above `local DT = FurysDPSToolset`:
@@ -149,25 +130,6 @@ The two pages guilds ask for as proof of a parse, laid out the way players alrea
 Every heading has a ? that says in plain words what the number is and what good looks like,
 and "Explain this sheet" lists the same notes with what this run says. Numbers that need work
 are colored. One window; the two sheets are its two pages.
-```
-
-## Skills.lua
-
-Above `local DT = FurysDPSToolset`:
-
-```text
-Fury's DPS Toolset - what your bars hold
-Read from the game's own skill and item text, so no list of skills or sets is kept here.
-From both bars:
-  effects to keep up   a slotted skill (not an ultimate, not a channel) whose effect lasts 8
-                       seconds or longer. It counts as up for that long after each cast.
-  finisher             a skill whose text gives more damage against an enemy below a share of
-                       its health (the words looked for are in the language files, MATCH_* ids)
-  ultimates            the cost of the most expensive one slotted: your ultimate is "ready" when
-                       you have that much
-  weapon enchants      the enchant on each bar's weapons, its cooldown (4 seconds, shorter by
-                       the Infused trait's own number), and whether a poison is on that bar (a
-                       poison takes the enchant's place)
 ```
 
 ## Test.lua
