@@ -16,20 +16,7 @@ local YES = "|t18:18:/esoui/art/cadwell/check.dds|t"
 local NO = "|t18:18:/esoui/art/buttons/decline_up.dds|t"
 local NAME_DIALOG = "FurysDPSToolset_NameFight"
 
--- Drops the oldest fights you did not mark with Keep, until 10 of those are left.
-local function Trim(fights)
-    local loose = 0
-    for _, rec in ipairs(fights) do
-        if not rec.kept then loose = loose + 1 end
-    end
-    for i = #fights, 1, -1 do
-        if loose <= MAX_FIGHTS then return end
-        if not fights[i].kept then
-            table.remove(fights, i)
-            loose = loose - 1
-        end
-    end
-end
+local function Marked(rec) return rec.kept end
 
 local function OnFightEnd(rec)
     local sv = DT.SV()
@@ -37,8 +24,7 @@ local function OnFightEnd(rec)
     if sv.fightsBossOnly and not rec.boss then return end
     if rec.combatMs < sv.fightsMinSeconds * 1000 then return end
     if not DT.RoleOk("fightsDpsOnly") then return end
-    table.insert(sv.fights, 1, rec)
-    Trim(sv.fights)
+    LibFury.Fight.Keep(sv.fights, rec, MAX_FIGHTS, Marked)
     shown = 1
     if sv.fightsOpen then
         -- after the fight, once you are out of menus' way
@@ -91,7 +77,7 @@ local function ToggleKeep()
     if not rec then return end
     if rec.kept then
         rec.kept = nil
-        Trim(DT.SV().fights)
+        LibFury.Fight.Trim(DT.SV().fights, MAX_FIGHTS, Marked)
     else
         local kept = 0
         for _, other in ipairs(DT.SV().fights) do

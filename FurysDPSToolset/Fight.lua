@@ -311,7 +311,7 @@ local function Tick()
     local bar = GetActiveHotbarCategory()
     F.bar = bar
     F.barTicks[bar] = (F.barTicks[bar] or 0) + 1
-    if not F.boss and DoesUnitExist("boss1") then F.boss = true end
+    F.boss = F.boss or LibFury.Fight.BossName()
     if F.boss and DT.SV().bossDmgOnly then
         -- the bosses seen in this fight, by name (a boss that died stays on the list)
         F.bossNames = F.bossNames or {}
@@ -395,20 +395,18 @@ function FI.Record(endMs)
     local sk = F.sk
     local first, lastHit = F.firstHit or F.startMs, F.lastHit or endMs
     local active = math.max(lastHit - first, 1)
-    local rec = {
-        time = os.time(), ms = active, combatMs = math.max(endMs - F.startMs, 1),
-        zone = zo_strformat("<<1>>", GetUnitZone("player")),
+    local rec = LibFury.Fight.Record({
+        time = os.time(), combatMs = math.max(endMs - F.startMs, 1),
         account = GetDisplayName(), character = zo_strformat("<<1>>", GetUnitName("player")),
         dmg = F.dmg, dps = F.dmg * 1000 / active,
         normal = F.normal, crit = F.crit, blocked = F.blocked, shielded = F.shielded, hitsN = F.hitsN, hitsC = F.hitsC,
         casts = F.casts, lights = F.lights, heavies = F.heavies, misses = F.misses, swapMisses = F.swapMisses,
         weave = Avg(F.weaveMs, F.weaveN), longGap = F.longGap, breaks = F.breaks, lostMs = F.lostMs,
-        boss = F.boss or nil, bossDmg = F.bossNames and true or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax,
-            version = DT.version,
+        bossDmg = F.bossNames and true or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax,
+        version = DT.version,
         setup = DT.Report.Snapshot(),
         series = F.series, seriesMs = SERIES_MS,
-        build = LibFury.Roles.Build(),
-    }
+    }, active, LibFury.Text.Clean(GetUnitZone("player")), F.boss)
     local span = F.firstCast and math.max((F.readyAt or lastHit) - F.firstCast, 1000) or 0
     rec.casting = span > 0 and zo_clamp(1 - F.lostMs / span, 0, 1) or 0
     -- the enemy you hit the most
