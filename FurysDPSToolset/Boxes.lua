@@ -155,7 +155,8 @@ local function UpdateAlerts(b)
         for _, info in ipairs(sv.alertOff and sk.rows or {}) do
             local k = F.keep[info.name]
             if k.n > 0 and now > k.untilMs then
-                Add(string.format(GetString(SI_FURYSDPSTOOLSET_ALERT_OFF_NOW), info.name), string.format("%.0f s", (now - k.untilMs) / 1000), T.BAD)
+                Add(string.format(GetString(SI_FURYSDPSTOOLSET_ALERT_OFF_NOW), info.name), string.format("%.0f s", (now - k.untilMs) / 1000),
+                    T.BAD)
             end
         end
         if sv.alertUlt and sk.ults > 0 and F.readySince then

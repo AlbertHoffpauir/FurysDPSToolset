@@ -83,7 +83,8 @@ local function NewFight(startMs)
         buffs = {}, debuffs = {}, slow = 0, tgtMax = 0,
     }
     for _, info in ipairs(sk.rows) do
-        F.keep[info.name] = { name = info.name, dur = info.dur, icon = info.icon, up = 0, untilMs = 0, drops = 0, longDrop = 0, early = 0, n = 0 }
+        F.keep[info.name] = { name = info.name, dur = info.dur, icon = info.icon, up = 0, untilMs = 0, drops = 0, longDrop = 0, early = 0,
+            n = 0 }
     end
 end
 
@@ -417,7 +418,8 @@ function FI.Record(endMs)
         normal = F.normal, crit = F.crit, blocked = F.blocked, shielded = F.shielded, hitsN = F.hitsN, hitsC = F.hitsC,
         casts = F.casts, lights = F.lights, heavies = F.heavies, misses = F.misses, swapMisses = F.swapMisses,
         weave = Avg(F.weaveMs, F.weaveN), longGap = F.longGap, breaks = F.breaks, lostMs = F.lostMs,
-        boss = F.boss or nil, bossDmg = F.bossNames and true or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax, version = DT.version,
+        boss = F.boss or nil, bossDmg = F.bossNames and true or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax,
+            version = DT.version,
         setup = DT.Report.Snapshot(),
         series = F.series, seriesMs = SERIES_MS,
         build = LibFury.Roles.Build(),

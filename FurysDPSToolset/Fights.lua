@@ -154,7 +154,8 @@ end
 local function DeleteFight()
     local rec = FG.Shown()
     if not rec then return end
-    DT.Theme.Confirm(GetString(SI_FURYSDPSTOOLSET_DELETE_FIGHT), GetString(SI_FURYSDPSTOOLSET_DELETE_FIGHT_TEXT), GetString(SI_MAIL_READ_DELETE), function()
+    DT.Theme.Confirm(GetString(SI_FURYSDPSTOOLSET_DELETE_FIGHT), GetString(SI_FURYSDPSTOOLSET_DELETE_FIGHT_TEXT),
+        GetString(SI_MAIL_READ_DELETE), function()
         local fights = DT.SV().fights
         for index, other in ipairs(fights) do
             if other == rec then

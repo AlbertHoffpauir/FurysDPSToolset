@@ -160,7 +160,9 @@ function Q.Fill(L)
     L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_LEVEL_ADVANCED_TEXT), Num(AIM.dps[2]), AIM.lines))
     L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_LEVEL_EXPERT_TEXT), Num(AIM.dps[3])))
     L.Add(GetString(SI_FURYSDPSTOOLSET_THE_LINES), "title")
-    for _, id in ipairs({ SI_FURYSDPSTOOLSET_AIM_LIGHT, SI_FURYSDPSTOOLSET_AIM_CASTING, SI_FURYSDPSTOOLSET_AIM_KEEP, SI_FURYSDPSTOOLSET_AIM_FINISHER,
+    for _,
+            id in ipairs({ SI_FURYSDPSTOOLSET_AIM_LIGHT, SI_FURYSDPSTOOLSET_AIM_CASTING, SI_FURYSDPSTOOLSET_AIM_KEEP,
+                SI_FURYSDPSTOOLSET_AIM_FINISHER,
         SI_FURYSDPSTOOLSET_AIM_ULTIMATE, SI_FURYSDPSTOOLSET_AIM_RESOURCES }) do
         L.Add(GetString(id))
     end
@@ -264,7 +266,9 @@ end
 local function OnFightEnd(rec)
     if not run or not run.started then return end
     T = DT.Theme
-    if rec.tgtMax < DUMMY_LOW or rec.tgtMax > DUMMY_HIGH then return Fail(GetString(SI_FURYSDPSTOOLSET_FAIL_NOT_DUMMY)) end
+    if rec.tgtMax < DUMMY_LOW or rec.tgtMax > DUMMY_HIGH then
+        return Fail(GetString(SI_FURYSDPSTOOLSET_FAIL_NOT_DUMMY))
+    end
     local killed = (rec.tgtDmg or 0) >= rec.tgtMax * KILL_SHARE
     if not killed then return Fail(GetString(SI_FURYSDPSTOOLSET_FAIL_NO_KILL)) end
     Stop()
@@ -273,7 +277,8 @@ local function OnFightEnd(rec)
     lastRec = rec
     if tier == 0 then
         lastResult = { { text = GetString(SI_FURYSDPSTOOLSET_NOT_PASSED), kind = "bad" },
-            { text = string.format(GetString(SI_FURYSDPSTOOLSET_NEED_BASIC), T.Num(zo_round(rec.dps)), T.Num(AIM.dps[1]), DT.Pct(rec.casting), DT.Pct(AIM.castingBasic)) } }
+            { text = string.format(GetString(SI_FURYSDPSTOOLSET_NEED_BASIC), T.Num(zo_round(rec.dps)), T.Num(AIM.dps[1]),
+                DT.Pct(rec.casting), DT.Pct(AIM.castingBasic)) } }
         Say(GetString(SI_FURYSDPSTOOLSET_NOT_PASSED))
         T.Alert(GetString(SI_FURYSDPSTOOLSET_NOT_PASSED), "warn", 5000, nil, true)
         DT.ShowPage("test")
@@ -303,7 +308,8 @@ local function DiscordText(card)
     local out = {
         string.format("**%s** · %s", GetString(SI_FURYSDPSTOOLSET_CARD_TITLE), TIERS[card.tier]),
         string.format("%s · %s · %s", card.account, card.character, DT.Theme.DateTime(card.time)),
-        string.format("**%s** · %s · %s", string.format(GetString(SI_FURYSDPSTOOLSET_N_DPS), DT.Theme.Num(zo_round(card.dps))), DT.Clock(card.ms),
+        string.format("**%s** · %s · %s", string.format(GetString(SI_FURYSDPSTOOLSET_N_DPS), DT.Theme.Num(zo_round(card.dps))),
+            DT.Clock(card.ms),
             rec.target or ""),
     }
     for _, line in ipairs(DT.Report.Lines(rec)) do
@@ -340,10 +346,12 @@ local function FillCard()
     L.Add(Mark(true) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_DPS_NEEDS), Num(zo_round(card.dps)), Num(AIM.dps[1])))
     L.Add(Mark(true) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_CASTING), DT.Pct(rec.casting), DT.Pct(AIM.castingBasic)))
     L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_CARD_ADVANCED), Num(AIM.dps[2]), card.need, card.lines), "title")
-    L.Add(Mark(card.dps >= AIM.dps[2]) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_DPS_NEEDS), Num(zo_round(card.dps)), Num(AIM.dps[2])))
+    L.Add(Mark(card.dps >= AIM.dps[2])
+        .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_DPS_NEEDS), Num(zo_round(card.dps)), Num(AIM.dps[2])))
     L.Add(Mark(card.ok >= card.need) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_LINES), card.ok, card.lines))
     L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_CARD_EXPERT), Num(AIM.dps[3])), "title")
-    L.Add(Mark(card.dps >= AIM.dps[3]) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_DPS_NEEDS), Num(zo_round(card.dps)), Num(AIM.dps[3])))
+    L.Add(Mark(card.dps >= AIM.dps[3])
+        .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_DPS_NEEDS), Num(zo_round(card.dps)), Num(AIM.dps[3])))
     L.Add(Mark(card.ok == card.lines) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_LINES), card.ok, card.lines))
     L.Add(GetString(SI_FURYSDPSTOOLSET_THE_LINES), "title")
     for _, line in ipairs(DT.Report.Lines(rec)) do L.Add(Mark(line.ok) .. line.text) end
@@ -371,8 +379,11 @@ function Q.ShowCard(index)
             function() if Card() then DT.Sheets.Show(Card().rec, 1) end end)
         local two = Button("Two", GetString(SI_FURYSDPSTOOLSET_SHEET_2_SHORT), GetString(SI_FURYSDPSTOOLSET_SHEET_2_TIP), 90,
             function() if Card() then DT.Sheets.Show(Card().rec, 2) end end, one)
-        local copy = Button("Copy", GetString(SI_LIBFURY_W_COPY_FOR_DISCORD), GetString(SI_FURYSDPSTOOLSET_COPY_FOR_DISCORD_TIP), 170, function()
-            if Card() then DT.ShowText(GetString(SI_LIBFURY_W_COPY_FOR_DISCORD), GetString(SI_FURYSDPSTOOLSET_COPY_HINT), DiscordText(Card()), true) end
+        local copy = Button("Copy", GetString(SI_LIBFURY_W_COPY_FOR_DISCORD), GetString(SI_FURYSDPSTOOLSET_COPY_FOR_DISCORD_TIP), 170,
+            function()
+            if Card() then
+                DT.ShowText(GetString(SI_LIBFURY_W_COPY_FOR_DISCORD), GetString(SI_FURYSDPSTOOLSET_COPY_HINT), DiscordText(Card()), true)
+            end
         end, two)
         cardWin.prev = Button("Prev", GetString(SI_FURYSDPSTOOLSET_OLDER), GetString(SI_FURYSDPSTOOLSET_OLDER_CARD_TIP), 90,
             function() shownCard = shownCard + 1; FillCard() end, copy)

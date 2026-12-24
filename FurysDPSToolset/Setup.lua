@@ -11,7 +11,9 @@ local STATS = { STAT_POWER, STAT_SPELL_POWER, STAT_CRITICAL_STRIKE, STAT_SPELL_C
 
 local function Left(seconds)
     local minutes = math.floor(seconds / 60)
-    if minutes >= 60 then return string.format(GetString(SI_FURYSDPSTOOLSET_H_M), math.floor(minutes / 60), minutes % 60) end
+    if minutes >= 60 then
+        return string.format(GetString(SI_FURYSDPSTOOLSET_H_M), math.floor(minutes / 60), minutes % 60)
+    end
     return string.format(GetString(SI_FURYSDPSTOOLSET_M), minutes)
 end
 
@@ -49,7 +51,9 @@ local function Bars(L)
     end
     local fin = {}
     for _, info in ipairs(sk.skills) do
-        if info.line then fin[#fin + 1] = string.format(GetString(SI_FURYSDPSTOOLSET_SETUP_FINISHER_ONE), info.name, info.line) end
+        if info.line then
+            fin[#fin + 1] = string.format(GetString(SI_FURYSDPSTOOLSET_SETUP_FINISHER_ONE), info.name, info.line)
+        end
     end
     if #fin > 0 then
         L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_SETUP_FINISHER), table.concat(fin, ", ")))
@@ -64,7 +68,8 @@ local function Bars(L)
     for _, e in ipairs(sk.enchants) do
         local barIndex = e.bar == HOTBAR_CATEGORY_BACKUP and 2 or 1
         if e.poison then
-            L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_FIX_POISON), barIndex) .. " " .. string.format(GetString(SI_FURYSDPSTOOLSET_FIX_POISON_DETAIL), e.name), "warn")
+            L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_FIX_POISON), barIndex) .. " "
+                .. string.format(GetString(SI_FURYSDPSTOOLSET_FIX_POISON_DETAIL), e.name), "warn")
         else
             L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_SETUP_ENCHANT), barIndex, e.name, DT.Theme.Fmt("%.1f", e.cd / 1000)))
         end
@@ -83,7 +88,9 @@ local function Gear(L)
         local link = GetItemLink(BAG_WORN, slot)
         if link ~= "" then
             total = total + 1
-            if GetItemLinkFunctionalQuality(link) < ITEM_FUNCTIONAL_QUALITY_LEGENDARY then notGold = notGold + 1 end
+            if GetItemLinkFunctionalQuality(link) < ITEM_FUNCTIONAL_QUALITY_LEGENDARY then
+                notGold = notGold + 1
+            end
             if capped and GetItemLinkRequiredChampionPoints(link) < cap then under = under + 1 end
             local _, header = GetItemLinkEnchantInfo(link)
             if not header or header == "" then noEnchant = noEnchant + 1 end
@@ -125,7 +132,8 @@ local function Ready(L, empty)
             if maxCharges > 0 then charge = math.min(charge, zo_round(charges / maxCharges * 100)) end
         end
     end
-    L.Add((charge >= 10 and CHECK or "") .. string.format(GetString(SI_FURYSDPSTOOLSET_SETUP_CHARGE), charge), charge >= 10 and "good" or "warn")
+    L.Add((charge >= 10 and CHECK or "") .. string.format(GetString(SI_FURYSDPSTOOLSET_SETUP_CHARGE), charge), charge >= 10 and "good"
+        or "warn")
     if empty > 0 then L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_SETUP_EMPTY_SLOTS), empty), "warn") end
     local cp = 0
     for index = 1, GetNumChampionDisciplines() do cp = cp + GetNumUnspentChampionPoints(GetChampionDisciplineId(index)) end

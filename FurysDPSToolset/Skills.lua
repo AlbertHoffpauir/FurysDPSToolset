@@ -183,8 +183,12 @@ function DT.PrintSkills()
     DT.Msg(GetString(SI_FURYSDPSTOOLSET_SKILLS_READ))
     for _, info in ipairs(sk.skills) do
         local tags = {}
-        if info.keep then tags[#tags + 1] = string.format(GetString(SI_FURYSDPSTOOLSET_SKILLS_KEEP), zo_round(info.dur / 1000)) end
-        if info.line then tags[#tags + 1] = string.format(GetString(SI_FURYSDPSTOOLSET_SKILLS_FINISHER), info.line) end
+        if info.keep then
+            tags[#tags + 1] = string.format(GetString(SI_FURYSDPSTOOLSET_SKILLS_KEEP), zo_round(info.dur / 1000))
+        end
+        if info.line then
+            tags[#tags + 1] = string.format(GetString(SI_FURYSDPSTOOLSET_SKILLS_FINISHER), info.line)
+        end
         if info.ult then tags[#tags + 1] = GetString(SI_FURYSDPSTOOLSET_ULTIMATE) end
         DT.Msg(info.name .. (#tags > 0 and (": " .. table.concat(tags, ", ")) or ""))
     end

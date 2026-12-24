@@ -35,7 +35,9 @@ local function FillOverview(L, line)
     L.Add(GetString(SI_FURYSDPSTOOLSET_SETUP_BARS), "title")
     local sk = DT.Skills.Cached()
     L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_PAGE_BARS), #sk.rows, sk.line and 1 or 0, sk.ults))
-    if sk.ults > 0 then L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_SKILLS_ULT_COST), sk.ultCost), "sub") end
+    if sk.ults > 0 then
+        L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_SKILLS_ULT_COST), sk.ultCost), "sub")
+    end
 
     L.Add(GetString(SI_FURYSDPSTOOLSET_PAGE_PARTS), "title")
     local parts = {
@@ -124,7 +126,8 @@ local function Build()
     T.TitleIcons(win, gear, start)
 
     -- Tabs under the title bar; the page scrolls below them.
-    local TABS = { { "overview", SI_FURYSDPSTOOLSET_TAB_OVERVIEW }, { "setup", SI_FURYSDPSTOOLSET_TAB_SETUP }, { "fights", SI_FURYSDPSTOOLSET_FIGHTS },
+    local TABS = { { "overview", SI_FURYSDPSTOOLSET_TAB_OVERVIEW }, { "setup", SI_FURYSDPSTOOLSET_TAB_SETUP },
+        { "fights", SI_FURYSDPSTOOLSET_FIGHTS },
         { "test", SI_FURYSDPSTOOLSET_TAB_TEST }, { "learn", SI_FURYSDPSTOOLSET_TAB_LEARN } }
     local previous
     for _, t in ipairs(TABS) do
@@ -165,12 +168,16 @@ local function Build()
         end },
         { "older", "fights", SI_FURYSDPSTOOLSET_OLDER, SI_FURYSDPSTOOLSET_OLDER_FIGHT_TIP, 100, function() DT.Fights.Step(1) end },
         { "newer", "fights", SI_FURYSDPSTOOLSET_NEWER, SI_FURYSDPSTOOLSET_NEWER_FIGHT_TIP, 100, function() DT.Fights.Step(-1) end },
-        { "fightOne", "fights", SI_FURYSDPSTOOLSET_SHEET_1_SHORT, SI_FURYSDPSTOOLSET_SHEET_1_TIP, 100, function() DT.Sheets.Show(DT.Fights.Shown(), 1) end },
-        { "fightTwo", "fights", SI_FURYSDPSTOOLSET_SHEET_2_SHORT, SI_FURYSDPSTOOLSET_SHEET_2_TIP, 100, function() DT.Sheets.Show(DT.Fights.Shown(), 2) end },
+        { "fightOne", "fights", SI_FURYSDPSTOOLSET_SHEET_1_SHORT, SI_FURYSDPSTOOLSET_SHEET_1_TIP, 100,
+            function() DT.Sheets.Show(DT.Fights.Shown(), 1) end },
+        { "fightTwo", "fights", SI_FURYSDPSTOOLSET_SHEET_2_SHORT, SI_FURYSDPSTOOLSET_SHEET_2_TIP, 100,
+            function() DT.Sheets.Show(DT.Fights.Shown(), 2) end },
         { "start", "test", SI_FURYSDPSTOOLSET_START_TEST, SI_FURYSDPSTOOLSET_START_TEST_TIP, 170, function() DT.Test.Start() end },
         { "testCards", "test", SI_FURYSDPSTOOLSET_MY_CARDS, SI_FURYSDPSTOOLSET_MY_CARDS_TIP, 130, function() DT.Test.ShowLastCard() end },
-        { "testOne", "test", SI_FURYSDPSTOOLSET_SHEET_1_SHORT, SI_FURYSDPSTOOLSET_SHEET_1_TIP, 100, function() DT.Sheets.Show(DT.Test.LastRecord(), 1) end },
-        { "testTwo", "test", SI_FURYSDPSTOOLSET_SHEET_2_SHORT, SI_FURYSDPSTOOLSET_SHEET_2_TIP, 100, function() DT.Sheets.Show(DT.Test.LastRecord(), 2) end },
+        { "testOne", "test", SI_FURYSDPSTOOLSET_SHEET_1_SHORT, SI_FURYSDPSTOOLSET_SHEET_1_TIP, 100,
+            function() DT.Sheets.Show(DT.Test.LastRecord(), 1) end },
+        { "testTwo", "test", SI_FURYSDPSTOOLSET_SHEET_2_SHORT, SI_FURYSDPSTOOLSET_SHEET_2_TIP, 100,
+            function() DT.Sheets.Show(DT.Test.LastRecord(), 2) end },
     }
     local lastOf = {}
     for _, r in ipairs(ROWS) do

@@ -120,7 +120,9 @@ local function GearLine(link)
     local color = GetItemQualityColor(GetItemLinkDisplayQuality(link))
     local parts = { color:Colorize(name) }
     local trait = GetItemLinkTraitInfo(link)
-    if trait and trait ~= ITEM_TRAIT_TYPE_NONE then parts[#parts + 1] = GetString("SI_ITEMTRAITTYPE", trait) end
+    if trait and trait ~= ITEM_TRAIT_TYPE_NONE then
+        parts[#parts + 1] = GetString("SI_ITEMTRAITTYPE", trait)
+    end
     local _, header = GetItemLinkEnchantInfo(link)
     if header and header ~= "" then parts[#parts + 1] = zo_strformat("<<1>>", header) end
     return table.concat(parts, " · ")
@@ -158,7 +160,8 @@ local function FillOne()
           GetString(SI_FURYSDPSTOOLSET_NOTE_TIME), GetString(SI_FURYSDPSTOOLSET_NOTE_LASTS) }, true)
     for i, bar in ipairs(rec.bars) do
         if #bar.rows > 0 or bar.la > 0 then
-            left.Title(string.format(GetString(SI_FURYSDPSTOOLSET_BAR_HEAD), i, Pct1(bar.time), Pct1(bar.dmg)), GetString(SI_FURYSDPSTOOLSET_NOTE_BAR), T.VIOLET)
+            left.Title(string.format(GetString(SI_FURYSDPSTOOLSET_BAR_HEAD), i, Pct1(bar.time), Pct1(bar.dmg)),
+                GetString(SI_FURYSDPSTOOLSET_NOTE_BAR), T.VIOLET)
             if bar.la > 0 then
                 left.Row({ GetString(SI_FURYSDPSTOOLSET_LIGHT_ATTACK), bar.la, Sec(bar.wait) }, { [3] = "sub" })
             end
@@ -173,13 +176,16 @@ local function FillOne()
     right.Cols({ { 300 }, { 104, true } })
     right.Title(GetString(SI_FURYSDPSTOOLSET_TOTALS))
     right.Row({ GetString(SI_FURYSDPSTOOLSET_WEAVING_AVERAGE), Sec(rec.weave) .. " s" },
-        { [2] = rec.weave >= WEAVE_BAD and "bad" or (rec.weave >= WEAVE_WARN and "warn" or nil) }, { GetString(SI_FURYSDPSTOOLSET_NOTE_AVERAGE) })
+        { [2] = rec.weave >= WEAVE_BAD and "bad" or (rec.weave >= WEAVE_WARN and "warn" or nil) },
+            { GetString(SI_FURYSDPSTOOLSET_NOTE_AVERAGE) })
     right.Row({ GetString(SI_FURYSDPSTOOLSET_TIME_LOST), S1(rec.lostMs) .. " s" }, nil, { GetString(SI_FURYSDPSTOOLSET_NOTE_LOST) })
-    right.Row({ GetString(SI_FURYSDPSTOOLSET_WEAPON_ATTACKS), rec.lights + rec.heavies }, nil, { GetString(SI_FURYSDPSTOOLSET_NOTE_ATTACKS) })
+    right.Row({ GetString(SI_FURYSDPSTOOLSET_WEAPON_ATTACKS), rec.lights + rec.heavies }, nil,
+        { GetString(SI_FURYSDPSTOOLSET_NOTE_ATTACKS) })
     right.Row({ GetString(SI_FURYSDPSTOOLSET_SKILLS), rec.casts })
     if not rec.heavyBuild then
         right.Row({ GetString(SI_FURYSDPSTOOLSET_MISSES), rec.misses },
-            { [2] = rec.misses > rec.casts * 0.1 and "bad" or (rec.misses > 0 and "warn" or "good") }, { GetString(SI_FURYSDPSTOOLSET_NOTE_MISS) })
+            { [2] = rec.misses > rec.casts * 0.1 and "bad" or (rec.misses > 0 and "warn" or "good") },
+                { GetString(SI_FURYSDPSTOOLSET_NOTE_MISS) })
     end
     for _, e in ipairs(rec.ench or {}) do
         right.Row({ string.format(GetString(SI_FURYSDPSTOOLSET_ENCHANT_ROW), e.bar, e.name), e.poison and "·" or (e.n .. " / " .. e.could) },
@@ -215,7 +221,8 @@ local function FillTwo()
     a.Row({ GetString(SI_FURYSDPSTOOLSET_ACTIVE_TIME), DT.Clock(rec.ms) }, nil, { GetString(SI_FURYSDPSTOOLSET_NOTE_ACTIVE) })
     a.Row({ GetString(SI_FURYSDPSTOOLSET_IN_COMBAT), DT.Clock(rec.combatMs) })
     a.Row({ GetString(SI_FURYSDPSTOOLSET_DAMAGE), T.Num(rec.dmg) })
-    a.Row({ GetString(SI_FURYSDPSTOOLSET_NORMAL), T.Num(rec.normal) .. " · " .. Pct1(rec.normal / total) }, nil, { GetString(SI_FURYSDPSTOOLSET_NOTE_SPLIT) })
+    a.Row({ GetString(SI_FURYSDPSTOOLSET_NORMAL), T.Num(rec.normal) .. " · " .. Pct1(rec.normal / total) }, nil,
+        { GetString(SI_FURYSDPSTOOLSET_NOTE_SPLIT) })
     a.Row({ GetString(SI_FURYSDPSTOOLSET_COL_CRITICAL), T.Num(rec.crit) .. " · " .. Pct1(rec.crit / total) })
     a.Row({ GetString(SI_FURYSDPSTOOLSET_BLOCKED), T.Num(rec.blocked) })
     a.Row({ GetString(SI_FURYSDPSTOOLSET_SHIELDED), T.Num(rec.shielded) })
@@ -301,13 +308,17 @@ end
 
 -- Explain this sheet
 local NOTES = {
-    { { "#", SI_FURYSDPSTOOLSET_NOTE_COUNT }, { SI_FURYSDPSTOOLSET_COL_WEAVE, SI_FURYSDPSTOOLSET_NOTE_WEAVE }, { SI_FURYSDPSTOOLSET_COL_MISS, SI_FURYSDPSTOOLSET_NOTE_MISS },
+    { { "#", SI_FURYSDPSTOOLSET_NOTE_COUNT }, { SI_FURYSDPSTOOLSET_COL_WEAVE, SI_FURYSDPSTOOLSET_NOTE_WEAVE },
+        { SI_FURYSDPSTOOLSET_COL_MISS, SI_FURYSDPSTOOLSET_NOTE_MISS },
       { SI_FURYSDPSTOOLSET_COL_TIME, SI_FURYSDPSTOOLSET_NOTE_TIME }, { SI_FURYSDPSTOOLSET_COL_LASTS, SI_FURYSDPSTOOLSET_NOTE_LASTS },
-      { SI_FURYSDPSTOOLSET_NOTE_BAR_TITLE, SI_FURYSDPSTOOLSET_NOTE_BAR }, { SI_FURYSDPSTOOLSET_WEAVING_AVERAGE, SI_FURYSDPSTOOLSET_NOTE_AVERAGE },
+      { SI_FURYSDPSTOOLSET_NOTE_BAR_TITLE, SI_FURYSDPSTOOLSET_NOTE_BAR },
+          { SI_FURYSDPSTOOLSET_WEAVING_AVERAGE, SI_FURYSDPSTOOLSET_NOTE_AVERAGE },
       { SI_FURYSDPSTOOLSET_TIME_LOST, SI_FURYSDPSTOOLSET_NOTE_LOST }, { SI_FURYSDPSTOOLSET_WEAPON_ATTACKS, SI_FURYSDPSTOOLSET_NOTE_ATTACKS },
       { SI_FURYSDPSTOOLSET_FIRED, SI_FURYSDPSTOOLSET_NOTE_ENCHANT } },
-    { { "DPS", SI_FURYSDPSTOOLSET_NOTE_DPS }, { SI_FURYSDPSTOOLSET_ACTIVE_TIME, SI_FURYSDPSTOOLSET_NOTE_ACTIVE }, { SI_FURYSDPSTOOLSET_NORMAL, SI_FURYSDPSTOOLSET_NOTE_SPLIT },
-      { SI_FURYSDPSTOOLSET_RESOURCES_EACH_SECOND, SI_FURYSDPSTOOLSET_NOTE_RESOURCES }, { SI_FURYSDPSTOOLSET_YOUR_STATS, SI_FURYSDPSTOOLSET_NOTE_STATS },
+    { { "DPS", SI_FURYSDPSTOOLSET_NOTE_DPS }, { SI_FURYSDPSTOOLSET_ACTIVE_TIME, SI_FURYSDPSTOOLSET_NOTE_ACTIVE },
+        { SI_FURYSDPSTOOLSET_NORMAL, SI_FURYSDPSTOOLSET_NOTE_SPLIT },
+      { SI_FURYSDPSTOOLSET_RESOURCES_EACH_SECOND, SI_FURYSDPSTOOLSET_NOTE_RESOURCES },
+          { SI_FURYSDPSTOOLSET_YOUR_STATS, SI_FURYSDPSTOOLSET_NOTE_STATS },
       { SI_FURYSDPSTOOLSET_PENETRATION, SI_FURYSDPSTOOLSET_NOTE_PEN }, { SI_FURYSDPSTOOLSET_CRITICAL_DAMAGE, SI_FURYSDPSTOOLSET_NOTE_CRIT },
       { SI_FURYSDPSTOOLSET_FIRED, SI_FURYSDPSTOOLSET_NOTE_ENCHANT }, { SI_FURYSDPSTOOLSET_BUFFS_ON_YOU, SI_FURYSDPSTOOLSET_NOTE_BUFFS },
       { SI_FURYSDPSTOOLSET_DAMAGE_BY_SKILL, SI_FURYSDPSTOOLSET_NOTE_BY_SKILL } },
@@ -362,7 +373,8 @@ local function Build()
     NewPanel("b", 364, 320)
     NewPanel("c", 708, 312)
     NewPanel("wide", 20, W - 40)
-    local explain = T.Button(NAME .. "Explain", win, GetString(SI_FURYSDPSTOOLSET_EXPLAIN), Explain, GetString(SI_FURYSDPSTOOLSET_EXPLAIN_TIP))
+    local explain = T.Button(NAME .. "Explain", win, GetString(SI_FURYSDPSTOOLSET_EXPLAIN), Explain,
+        GetString(SI_FURYSDPSTOOLSET_EXPLAIN_TIP))
     explain:SetDimensions(190, 30)
     explain:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 20, -16)
     win.other = T.Button(NAME .. "Other", win, "", function()

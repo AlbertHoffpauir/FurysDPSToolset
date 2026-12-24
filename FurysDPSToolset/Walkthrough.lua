@@ -49,7 +49,8 @@ local function StepWhere()
         controls[#controls + 1] = { type = "description", text = step.text }
     end
     controls[#controls + 1] = O("heavyBuild")
-    return { title = GetString(SI_FURYSDPSTOOLSET_WHERE_ARE_YOU), intro = GetString(SI_FURYSDPSTOOLSET_WALK_STEPS_INTRO), controls = controls }
+    return { title = GetString(SI_FURYSDPSTOOLSET_WHERE_ARE_YOU), intro = GetString(SI_FURYSDPSTOOLSET_WALK_STEPS_INTRO),
+        controls = controls }
 end
 
 local function StepRhythm()
@@ -138,7 +139,8 @@ function DT.ShowWalkthrough()
         walk = DT.Theme.SettingsWindow(nil, {
             title = GetString(SI_FURYSDPSTOOLSET_WALK_TITLE), version = DT.version,
             -- MOVE_STEP (top of the file) is the place of StepMove here.
-            steps = { StepWelcome(), StepWhere(), StepRhythm(), StepKeep(), StepAlerts(), StepDebuffs(), StepSets(), StepFights(), StepMove(), StepTest(), StepDone() },
+            steps = { StepWelcome(), StepWhere(), StepRhythm(), StepKeep(), StepAlerts(), StepDebuffs(), StepSets(), StepFights(),
+                StepMove(), StepTest(), StepDone() },
         })
     end
     walk:Show(1)

@@ -7,7 +7,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.23.07"
+DT.version = "2026.12.23.08"
 
 local defaults = {
     welcomed = false,
@@ -302,7 +302,9 @@ LibFury.Roles.Register("dps", {
     card = function()
         local me = GetDisplayName()
         for _, card in ipairs(DT.SV().cards) do
-            if card.account == me then return { tier = card.tier, time = card.time, code = card.code, verify = "/fdps verify" } end
+            if card.account == me then
+                return { tier = card.tier, time = card.time, code = card.code, verify = "/fdps verify" }
+            end
         end
     end,
     check = function(code, account) return DT.Test.CheckText(code, account) end,

@@ -142,7 +142,8 @@ function R.Fixes(rec)
     elseif rec.casting < AIM.casting then
         Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING), Pct(rec.casting), Pct(AIM.casting)), castDetail)
     else
-        Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING_GOOD), Pct(rec.casting)), GetString(SI_FURYSDPSTOOLSET_NOTHING_TO_FIX))
+        Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING_GOOD), Pct(rec.casting)),
+            GetString(SI_FURYSDPSTOOLSET_NOTHING_TO_FIX))
     end
     -- the back bar is where the time goes
     local b1, b2 = rec.bars[1], rec.bars[2]
@@ -154,7 +155,8 @@ function R.Fixes(rec)
         end
         local w1, w2 = BarWeave(b1), BarWeave(b2)
         if w2 > AIM.weaveMs and w2 > w1 * 1.5 then
-            Add("warn", GetString(SI_FURYSDPSTOOLSET_FIX_BACK_BAR), string.format(GetString(SI_FURYSDPSTOOLSET_FIX_BACK_BAR_DETAIL), Sec(w2), Sec(w1)))
+            Add("warn", GetString(SI_FURYSDPSTOOLSET_FIX_BACK_BAR),
+                string.format(GetString(SI_FURYSDPSTOOLSET_FIX_BACK_BAR_DETAIL), Sec(w2), Sec(w1)))
         end
     end
     -- effects
@@ -175,15 +177,18 @@ function R.Fixes(rec)
         end
     end
     if kept > 0 and kept == #rec.keep then
-        Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_KEEP_GOOD), kept, Pct(AIM.keep)), GetString(SI_FURYSDPSTOOLSET_NOTHING_TO_FIX))
+        Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_KEEP_GOOD), kept, Pct(AIM.keep)),
+            GetString(SI_FURYSDPSTOOLSET_NOTHING_TO_FIX))
     end
     -- finisher
     local fin = rec.fin
     if fin and fin.reached then
         if not fin.delay then
-            Add("bad", string.format(GetString(SI_FURYSDPSTOOLSET_LINE_FINISHER_NEVER), fin.line), GetString(SI_FURYSDPSTOOLSET_FIX_FINISHER_DETAIL))
+            Add("bad", string.format(GetString(SI_FURYSDPSTOOLSET_LINE_FINISHER_NEVER), fin.line),
+                GetString(SI_FURYSDPSTOOLSET_FIX_FINISHER_DETAIL))
         elseif fin.delay > AIM.finMs then
-            Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_LINE_FINISHER), S1(fin.delay), fin.line), GetString(SI_FURYSDPSTOOLSET_FIX_FINISHER_DETAIL))
+            Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_LINE_FINISHER), S1(fin.delay), fin.line),
+                GetString(SI_FURYSDPSTOOLSET_FIX_FINISHER_DETAIL))
         else
             Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_LINE_FINISHER), S1(fin.delay), fin.line),
                 string.format(GetString(SI_FURYSDPSTOOLSET_FIX_FINISHER_GOOD), fin.casts))
@@ -207,9 +212,11 @@ function R.Fixes(rec)
     -- weapon enchants
     for _, e in ipairs(rec.ench or {}) do
         if e.poison then
-            Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_POISON), e.bar), string.format(GetString(SI_FURYSDPSTOOLSET_FIX_POISON_DETAIL), e.name))
+            Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_POISON), e.bar),
+                string.format(GetString(SI_FURYSDPSTOOLSET_FIX_POISON_DETAIL), e.name))
         elseif e.could >= 5 and e.n < e.could * 0.6 then
-            Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_ENCHANT), e.bar, e.n, e.could), GetString(SI_FURYSDPSTOOLSET_FIX_ENCHANT_DETAIL))
+            Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_ENCHANT), e.bar, e.n, e.could),
+                GetString(SI_FURYSDPSTOOLSET_FIX_ENCHANT_DETAIL))
         end
     end
     -- numbers past their cap
@@ -218,7 +225,8 @@ function R.Fixes(rec)
             GetString(SI_FURYSDPSTOOLSET_FIX_PEN_DETAIL))
     end
     if rec.critDamage and rec.critDamage.avg > CRIT_CAP + 2 then
-        Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CRIT), zo_round(rec.critDamage.avg), CRIT_CAP), GetString(SI_FURYSDPSTOOLSET_FIX_CRIT_DETAIL))
+        Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CRIT), zo_round(rec.critDamage.avg), CRIT_CAP),
+            GetString(SI_FURYSDPSTOOLSET_FIX_CRIT_DETAIL))
     end
     table.sort(fixes, function(a, b)
         if ORDER[a.level] ~= ORDER[b.level] then return ORDER[a.level] < ORDER[b.level] end
@@ -245,9 +253,12 @@ function R.Text(rec)
         GetString(SI_FURYSDPSTOOLSET_COL_TIME), GetString(SI_FURYSDPSTOOLSET_COL_LASTS))
     for i, bar in ipairs(rec.bars) do
         Put(string.format(GetString(SI_FURYSDPSTOOLSET_BAR_HEAD), i, Pct(bar.time), Pct(bar.dmg)))
-        if bar.la > 0 then Put(GetString(SI_FURYSDPSTOOLSET_LIGHT_ATTACK), bar.la, Sec(bar.wait), "", "", "") end
+        if bar.la > 0 then
+            Put(GetString(SI_FURYSDPSTOOLSET_LIGHT_ATTACK), bar.la, Sec(bar.wait), "", "", "")
+        end
         for _, row in ipairs(bar.rows) do
-            Put(row.name, row.n, Sec(row.weave), row.miss, row.time > 0 and S1(row.time) or "", row.dur > 0 and zo_round(row.dur / 1000) or "")
+            Put(row.name, row.n, Sec(row.weave), row.miss, row.time > 0 and S1(row.time) or "", row.dur > 0 and zo_round(row.dur / 1000)
+                or "")
         end
     end
     out[#out + 1] = ""
