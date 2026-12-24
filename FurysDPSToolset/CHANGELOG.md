@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.24.01
+- The test card and explain windows can be made taller and the copy text window resized by dragging an edge; the size is remembered.
+
 ## 2026.12.23.12
 - Settings: Reset places now also sits next to Move my boxes at the top of the page.
 

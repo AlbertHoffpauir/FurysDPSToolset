@@ -87,6 +87,7 @@ function DT.ShowText(title, hint, text, selectable)
         end, GetString(SI_LIBFURY_W_SELECTS_ALL_THE_TEXT_THEN_PRESS))
         select:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -20, -18)
         textWin = { win = win, title = win:GetNamedChild("Title"), hint = hintLabel, box = box, select = select }
+        T.KeepSize(win)
     end
     textWin.title:SetText(title)
     textWin.hint:SetText(hint)
@@ -364,6 +365,7 @@ function Q.ShowCard(index)
     if not cardWin then
         cardWin = DT.NewWindow(NAME .. "Card", 760, 760, GetString(SI_FURYSDPSTOOLSET_CARD_TITLE), 64)
         T.Paint(cardWin:GetNamedChild("Title"), T.GOLD)
+        T.KeepSize(cardWin, { sides = "height" })
         local function Card() return SV().cards[shownCard] end
         local function Button(suffix, text, tip, width, onClick, after)
             local button = T.Button(NAME .. "Card" .. suffix, cardWin, text, onClick, tip)

@@ -336,6 +336,7 @@ end
 local function Explain()
     if not explainWin then
         explainWin = DT.NewWindow(NAME .. "Explain", 620, 720, GetString(SI_FURYSDPSTOOLSET_EXPLAIN), 20)
+        DT.Theme.KeepSize(explainWin, { sides = "height" })
     end
     local L = DT.Lines(explainWin)
     L.Add(GetString(SI_FURYSDPSTOOLSET_EXPLAIN_INTRO), "sub")
