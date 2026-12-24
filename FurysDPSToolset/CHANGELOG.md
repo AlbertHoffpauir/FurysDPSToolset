@@ -6,6 +6,7 @@
 - **Same words in every role.** The box, tab, settings and test names now match Tank and Healer Toolset: Fights, Places, Set timers, Uptime, Where are you as a DPS? Nothing you set is lost.
 - **All role toolsets**: with two or more role toolsets installed, a first settings box sets things for all of them at once. Shared boxes have a list with Tank, Healer and DPS to tick.
 - **Same places in these roles**: the boxes that every role has can share their place and size.
+- **Reset places** now puts the boxes in the spot the same boxes have in Tank and Healer Toolset. Boxes you placed stay where they are.
 - With Tank or Healer Toolset installed too, the boxes now show only while you play damage, unless you turn off **Follow my group role**. If you turned that off yourself, it stays off.
 - `/fdps` a second time closes the window. `/fdps overview`, `setup`, `trackers` and `learn` open that tab. `/frole` opens the toolset of the role you have selected.
 - Size: the Battle Box and Your trackers are two new boxes, the trackers with their own tab.

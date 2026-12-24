@@ -22,7 +22,7 @@ DT.defaults = {
     rhythmDpsOnly = false,
     rhythmStay = false,         -- after a fight: false = hide, minutes, or true = until closed
     rhythmScale = 100,
-    rhythmX = -420, rhythmY = 60,
+    rhythmX = -510, rhythmY = 100,
 
     -- What you keep up
     keepOn = false,
@@ -30,7 +30,6 @@ DT.defaults = {
     keepDpsOnly = false,
     keepStay = false,
     keepScale = 100,
-    keepX = 420, keepY = 60,
 
     -- Alerts
     alertsOn = false,
@@ -44,7 +43,6 @@ DT.defaults = {
     alertsDpsOnly = false,
     alertsStay = false,
     alertsScale = 100,
-    alertsX = 0, alertsY = -260,
 
     -- Enemy debuffs and Set timers (the boxes LibFury draws for every role toolset)
     debOn = false,
@@ -52,13 +50,11 @@ DT.defaults = {
     debDpsOnly = false,
     debStay = false,
     debScale = 100,
-    debX = -420, debY = -120,
     setsOn = false,
     setsCombatOnly = false,
     setsDpsOnly = false,
     setsStay = false,
     setsScale = 100,
-    setsX = 420, setsY = -120,
 
     -- Fights
     fightsOn = false,           -- keep fights
