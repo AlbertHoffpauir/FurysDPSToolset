@@ -7,7 +7,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.23.10"
+DT.version = "2026.12.23.11"
 
 local defaults = {
     welcomed = false,
@@ -249,12 +249,18 @@ LibFury.Roles.Register("dps", {
     check = function(code, account) return DT.Test.CheckText(code, account) end,
 })
 
-function DT.ResetPlaces()
+local function PutBack()
     for _, key in ipairs({ "alertsX", "alertsY", "debX", "debY", "keepX", "keepY", "rhythmX", "rhythmY", "setsX", "setsY" }) do
         sv[key] = defaults[key]
     end
     DT.RefreshAll()
     DT.Msg(GetString(SI_FURYSDPSTOOLSET_BOXES_ARE_BACK))
+end
+
+-- Asked first: it can't be undone.
+function DT.ResetPlaces()
+    local yes = GetString(SI_FURYSDPSTOOLSET_RESET_PLACES)
+    DT.Theme.Confirm(yes, GetString(SI_FURYSDPSTOOLSET_RESET_PLACES_TIP), yes, PutBack)
 end
 
 -- Where are you as a damage dealer? Three steps, picked in Start here and the settings. A step turns

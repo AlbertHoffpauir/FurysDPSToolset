@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.23.11
+- Reset places now also sits next to Move my boxes (Overview tab), and asks before it puts the boxes back.
+
 ## 2026.12.23.10
 - README: the ZeniMax disclaimer the Add-On Terms ask for. Nothing changes in game.
 
