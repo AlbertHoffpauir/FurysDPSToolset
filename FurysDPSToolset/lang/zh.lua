@@ -361,5 +361,10 @@ SI_FURYSDPSTOOLSET_BOSS_DMG_TIP = "在有首领的战斗中，所有数字（DPS
 SI_FURYSDPSTOOLSET_BOSS_DMG_NOTE = "这场战斗只统计对首领的伤害。",
 SI_FURYSDPSTOOLSET_ONLY_DUMMY = "只有试炼练习假人才算数：Target Iron Atronach, Trial（2100 万生命）。较小的假人和其他敌人不算。",
 SI_FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolset 仍在开发中。它需要输出玩家的真实反馈来完善。\n\n如果有错误、缺少的内容或妨碍你的地方，请在评论中告诉我。",
+SI_FURYSDPSTOOLSET_LIVE_TIP = "一个小框，在战斗中显示你的伤害：战斗时间、每秒伤害，以及其中对首领的部分。",
+SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
+SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "从你第一次命中起的每秒伤害。",
+SI_FURYSDPSTOOLSET_LIVE_BOSS = "首领 DPS",
+SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "你的 DPS 中打在首领身上的部分。没有首领的战斗为 0。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

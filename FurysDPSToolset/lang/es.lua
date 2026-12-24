@@ -361,5 +361,10 @@ SI_FURYSDPSTOOLSET_BOSS_DMG_TIP = "En un combate con jefe, cada número (DPS, lo
 SI_FURYSDPSTOOLSET_BOSS_DMG_NOTE = "En este combate solo se cuenta el daño a jefes.",
 SI_FURYSDPSTOOLSET_ONLY_DUMMY = "Solo cuenta el maniquí de práctica de prueba: Target Iron Atronach, Trial (21 millones de salud). Los maniquíes más pequeños y otros enemigos no cuentan.",
 SI_FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolset aún está en desarrollo. Necesita opiniones reales de jugadores de daño para afinarse.\n\nSi algo está mal, falta o te estorba, dímelo en los comentarios.",
+SI_FURYSDPSTOOLSET_LIVE_TIP = "Un cuadro pequeño con tu daño durante el combate: duración del combate, daño por segundo y la parte hecha a jefes.",
+SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
+SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Tu daño por segundo desde tu primer golpe.",
+SI_FURYSDPSTOOLSET_LIVE_BOSS = "DPS a jefes",
+SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "La parte de tu DPS que fue a los jefes. 0 en un combate sin jefe.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

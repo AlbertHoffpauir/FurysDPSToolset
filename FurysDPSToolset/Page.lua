@@ -42,6 +42,8 @@ local function FillOverview(L, line)
     local parts = {
         { sv.alertsOn, SI_FURYSDPSTOOLSET_ALERTS }, { sv.fightsOn, SI_FURYSDPSTOOLSET_FIGHTS },
         { sv.rhythmOn, SI_FURYSDPSTOOLSET_RHYTHM }, { sv.keepOn, SI_FURYSDPSTOOLSET_KEEP_TITLE },
+        { sv.liveOn, SI_LIBFURY_LIVE_TITLE }, { sv.debOn, SI_LIBFURY_BOX_DEBUFFS },
+        { sv.setsOn, SI_LIBFURY_BOX_SETS }, { sv.trkOn, SI_LIBFURY_TRK_TITLE },
     }
     for _, part in ipairs(parts) do
         L.Add(string.format(line, GetString(part[2]), GetString(part[1] and SI_CHECK_BUTTON_ON or SI_CHECK_BUTTON_OFF)),
@@ -77,6 +79,9 @@ local function Fill()
         DT.Fights.Fill(L)
     elseif tab == "test" then
         DT.Test.Fill(L)
+    elseif tab == "trackers" then
+        DT.Trk.Fill(L)
+        win.TrkBoxText()
     elseif tab == "learn" then
         DT.Learn.Fill(L)
     else
@@ -115,7 +120,8 @@ local function Build()
     -- Tabs under the title bar; the page scrolls below them.
     local TABS = { { "overview", SI_FURYSDPSTOOLSET_TAB_OVERVIEW }, { "setup", SI_FURYSDPSTOOLSET_TAB_SETUP },
         { "fights", SI_FURYSDPSTOOLSET_FIGHTS },
-        { "test", SI_FURYSDPSTOOLSET_TAB_TEST }, { "learn", SI_FURYSDPSTOOLSET_TAB_LEARN } }
+        { "test", SI_FURYSDPSTOOLSET_TAB_TEST }, { "trackers", SI_LIBFURY_TAB_TRACKERS },
+        { "learn", SI_FURYSDPSTOOLSET_TAB_LEARN } }
     local previous
     for _, t in ipairs(TABS) do
         local key = t[1]
@@ -180,6 +186,12 @@ local function Build()
         button.pageTab = r[2]
         buttons[r[1]] = button
     end
+    local trackerButtons
+    trackerButtons, win.TrkBoxText = DT.Trk.Buttons(win)
+    for i, button in ipairs(trackerButtons) do
+        button.pageTab = "trackers"
+        buttons["trk" .. i] = button
+    end
 
     -- Under a name of their own. Without a name these replaced the handler that T.TitleIcons (above)
     -- uses to draw the jump icons, so the title bar never got them.
@@ -189,7 +201,7 @@ local function Build()
     LibFury.Roles.Row(T, win, "dps")
 end
 
--- Switch the window to a tab: overview, setup, fights, test or learn.
+-- Switch the window to a tab: overview, setup, fights, test, trackers or learn.
 function DT.PageTab(key)
     tab = key
     for k, button in pairs(tabs) do DT.Theme.TabActive(button, k == key) end
@@ -223,5 +235,7 @@ function DT.TogglePage()
     if win and not win:IsHidden() then DT.HidePage() else DT.ShowStart() end
 end
 
-function DT.RefreshPage() Fill() end
+function DT.RefreshPage(key)
+    if not key or key == tab then Fill() end
+end
 function DT.PageWindow() return win end

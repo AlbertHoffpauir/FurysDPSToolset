@@ -361,5 +361,10 @@ SI_FURYSDPSTOOLSET_BOSS_DMG_TIP = "ボスのいる戦闘では、すべての数
 SI_FURYSDPSTOOLSET_BOSS_DMG_NOTE = "この戦闘ではボスへのダメージだけを数えています。",
 SI_FURYSDPSTOOLSET_ONLY_DUMMY = "有効なのは試練用の練習ダミーだけです: Target Iron Atronach, Trial (体力2100万)。小さいダミーやほかの敵は数えません。",
 SI_FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolsetはまだ開発中です。完成度を高めるには、ダメージ役の皆さんの実際の意見が必要です。\n\n間違っている所、足りない所、邪魔になる所があれば、コメントで教えてください。",
+SI_FURYSDPSTOOLSET_LIVE_TIP = "戦闘中のダメージを表示する小さなボックスです。戦闘時間、毎秒のダメージ、そのうちボスに与えた分を表示します。",
+SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
+SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "最初の命中からの毎秒ダメージです。",
+SI_FURYSDPSTOOLSET_LIVE_BOSS = "ボスDPS",
+SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "DPSのうちボスに入った分です。ボスのいない戦闘では0です。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -362,5 +362,10 @@ SI_FURYSDPSTOOLSET_BOSS_DMG_TIP = "In a fight with a boss, every number (DPS, th
 SI_FURYSDPSTOOLSET_BOSS_DMG_NOTE = "Only damage on bosses is counted in this fight.",
 SI_FURYSDPSTOOLSET_ONLY_DUMMY = "Only the trial practice dummy counts: Target Iron Atronach, Trial (21 million health). Smaller dummies and other enemies do not.",
 SI_FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolset is still under development. It needs real feedback from damage dealers to firm it up.\n\nIf something is wrong, missing or gets in your way, please tell me in the comments.",
+SI_FURYSDPSTOOLSET_LIVE_TIP = "A small box with your damage as the fight goes: fight time, damage per second, and the part of it on bosses.",
+SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
+SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Your damage per second since your first hit.",
+SI_FURYSDPSTOOLSET_LIVE_BOSS = "Boss DPS",
+SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "The part of your DPS that went into bosses. 0 in a fight with no boss.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

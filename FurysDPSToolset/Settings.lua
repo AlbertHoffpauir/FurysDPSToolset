@@ -69,6 +69,9 @@ function DT.SettingsPage()
             When("rhythm"), Look("rhythm"),
         }, "rhythmOn"),
 
+        DT.BattleBoxSettings(),
+        DT.Trk.Settings(),
+
         Box(GetString(SI_LIBFURY_BOX_SETS), GetString(SI_FURYSDPSTOOLSET_SETS_TIP), {
             { heading = GetString(SI_FURYSDPSTOOLSET_WHAT_IT_SHOWS),
               Switch("setsOn", GetString(SI_FURYSDPSTOOLSET_SHOW_SETS), GetString(SI_FURYSDPSTOOLSET_SETS_TIP)) },

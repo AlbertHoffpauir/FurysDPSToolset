@@ -50,7 +50,8 @@ local function StepDone()
             W.PartsOn({
                 { "rhythmOn", GetString(SI_FURYSDPSTOOLSET_RHYTHM) }, { "keepOn", GetString(SI_FURYSDPSTOOLSET_KEEP_TITLE) },
                 { "alertsOn", GetString(SI_FURYSDPSTOOLSET_ALERTS) }, { "debOn", GetString(SI_LIBFURY_BOX_DEBUFFS) },
-                { "setsOn", GetString(SI_LIBFURY_BOX_SETS) }, { "fightsOn", GetString(SI_FURYSDPSTOOLSET_FIGHTS) },
+                { "setsOn", GetString(SI_LIBFURY_BOX_SETS) }, { "trkOn", GetString(SI_LIBFURY_TRK_TITLE) },
+                { "liveOn", GetString(SI_LIBFURY_LIVE_TITLE) }, { "fightsOn", GetString(SI_FURYSDPSTOOLSET_FIGHTS) },
             }),
             W.WhatEach(),
             Text(SI_FURYSDPSTOOLSET_GUIDE_7_A),
@@ -59,5 +60,6 @@ end
 
 DT.WALK = {
     title = GetString(SI_FURYSDPSTOOLSET_WALK_TITLE), where = SI_FURYSDPSTOOLSET_WHERE_ARE_YOU,
-    steps = { StepWelcome, StepWhere, StepRhythm, StepKeep, StepAlerts, StepDebuffs, StepSets, StepFights, W.Move, StepTest, StepDone },
+    steps = { StepWelcome, StepWhere, StepRhythm, StepKeep, StepAlerts, StepDebuffs, DT.Trk.Step, DT.BattleBoxStep,
+        StepSets, StepFights, W.Move, StepTest, StepDone },
 }

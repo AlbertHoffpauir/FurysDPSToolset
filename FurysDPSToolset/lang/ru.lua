@@ -361,5 +361,10 @@ SI_FURYSDPSTOOLSET_BOSS_DMG_TIP = "В бою с боссом каждое чис
 SI_FURYSDPSTOOLSET_BOSS_DMG_NOTE = "В этом бою учитывается только урон по боссам.",
 SI_FURYSDPSTOOLSET_ONLY_DUMMY = "Засчитывается только тренировочный манекен испытаний: Target Iron Atronach, Trial (21 миллион здоровья). Манекены поменьше и другие враги не засчитываются.",
 SI_FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolset ещё в разработке. Ему нужны настоящие отзывы бойцов, наносящих урон, чтобы стать надёжным.\n\nЕсли что-то не так, чего-то не хватает или что-то мешает, напишите мне в комментариях.",
+SI_FURYSDPSTOOLSET_LIVE_TIP = "Небольшое окно с вашим уроном по ходу боя: время боя, урон в секунду и его часть по боссам.",
+SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
+SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Ваш урон в секунду с первого попадания.",
+SI_FURYSDPSTOOLSET_LIVE_BOSS = "DPS по боссу",
+SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "Часть вашего урона в секунду, которая пришлась на боссов. 0 в бою без босса.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

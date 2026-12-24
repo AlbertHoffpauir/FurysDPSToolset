@@ -361,5 +361,10 @@ SI_FURYSDPSTOOLSET_BOSS_DMG_TIP = "In einem Kampf mit einem Boss zählt jede Zah
 SI_FURYSDPSTOOLSET_BOSS_DMG_NOTE = "In diesem Kampf zählt nur der Schaden an Bossen.",
 SI_FURYSDPSTOOLSET_ONLY_DUMMY = "Nur die Übungspuppe für Prüfungen zählt: Target Iron Atronach, Trial (21 Millionen Leben). Kleinere Puppen und andere Gegner zählen nicht.",
 SI_FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolset ist noch in Entwicklung. Es braucht echte Rückmeldungen von Schadensausteilern, um ausgereift zu werden.\n\nWenn etwas falsch ist, fehlt oder dich stört, schreib es mir bitte in die Kommentare.",
+SI_FURYSDPSTOOLSET_LIVE_TIP = "Eine kleine Box mit deinem Schaden während des Kampfes: Kampfdauer, Schaden pro Sekunde und der Teil davon an Bossen.",
+SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
+SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Dein Schaden pro Sekunde seit deinem ersten Treffer.",
+SI_FURYSDPSTOOLSET_LIVE_BOSS = "Boss-DPS",
+SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "Der Teil deines DPS, der an Bosse ging. 0 in einem Kampf ohne Boss.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

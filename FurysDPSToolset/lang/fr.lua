@@ -361,5 +361,10 @@ SI_FURYSDPSTOOLSET_BOSS_DMG_TIP = "Dans un combat avec un boss, chaque chiffre (
 SI_FURYSDPSTOOLSET_BOSS_DMG_NOTE = "Seuls les dégâts sur les boss sont comptés dans ce combat.",
 SI_FURYSDPSTOOLSET_ONLY_DUMMY = "Seul le mannequin d'entraînement d'épreuve compte : Target Iron Atronach, Trial (21 millions de santé). Les mannequins plus petits et les autres ennemis ne comptent pas.",
 SI_FURYSDPSTOOLSET_ALPHA_TEXT = "Fury's DPS Toolset est encore en développement. Il a besoin de vrais retours de joueurs de dégâts pour s'affiner.\n\nSi quelque chose est faux, manque ou vous gêne, dites-le-moi dans les commentaires.",
+SI_FURYSDPSTOOLSET_LIVE_TIP = "Un petit cadre avec vos dégâts pendant le combat : durée du combat, dégâts par seconde, et la part sur les boss.",
+SI_FURYSDPSTOOLSET_LIVE_DPS = "DPS",
+SI_FURYSDPSTOOLSET_LIVE_DPS_TIP = "Vos dégâts par seconde depuis votre premier coup.",
+SI_FURYSDPSTOOLSET_LIVE_BOSS = "DPS sur boss",
+SI_FURYSDPSTOOLSET_LIVE_BOSS_TIP = "La part de votre DPS qui est allée aux boss. 0 dans un combat sans boss.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

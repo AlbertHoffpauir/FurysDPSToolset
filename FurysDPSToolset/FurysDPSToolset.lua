@@ -7,7 +7,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.24.02"
+DT.version = "2026.12.24.03"
 
 DT.defaults = {
     welcomed = false,
@@ -87,10 +87,10 @@ local STEPS = {
       on = { "rhythmOn", "fightsOn", "fightsOpen" } },
     { key = "dungeon", name = GetString(SI_FURYSDPSTOOLSET_STEP_DUNGEONS),
       text = GetString(SI_FURYSDPSTOOLSET_STEP_DUNGEONS_TEXT),
-      on = { "keepOn", "alertsOn" } },
+      on = { "keepOn", "alertsOn", "liveOn" } },
     { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS),
       text = GetString(SI_FURYSDPSTOOLSET_STEP_TRIALS_TEXT),
-      on = { "alertPotion", "debOn", "setsOn" } },
+      on = { "alertPotion", "debOn", "setsOn", "trkOn" } },
 }
 
 -- "What each part does" (/fdps guide).
@@ -110,9 +110,7 @@ DT.START_SECTIONS = {
 }
 
 -- The boxes on the game screen, by the start of their saved fields (alertsOn, alertsX, ...).
-local BOXES = { "alerts", "deb", "keep", "rhythm", "sets" }
-
-local function Fights() DT.ShowPage("fights") end
+local BOXES = { "alerts", "deb", "keep", "live", "rhythm", "sets", "trk" }
 
 -- Boxes, windows, moving, when a box shows, steps, Start here, slash command, settings page and load are
 -- the same in Fury's Tank, Healer and DPS Toolset: LibFury.Roles.Toolset adds them to DT.
@@ -122,17 +120,15 @@ LibFury.Roles.Toolset(DT, {
     welcome = SI_FURYSDPSTOOLSET_WELCOME,
     only = "DpsOnly", onlyText = SI_FURYSDPSTOOLSET_ONLY_DPS_ROLE, onlyTip = SI_FURYSDPSTOOLSET_ONLY_DPS_ROLE_TIP,
     boxes = BOXES, places = BOXES, steps = STEPS,
+    fields = { fights = { "fightsOn" }, bossOnly = { "fightsBossOnly" } },
     stepPicked = function() DT.RefreshPage() end,
     guide = { intro = GetString(SI_FURYSDPSTOOLSET_GUIDE_INTRO), sections = DT.START_SECTIONS },
     alpha = { text = GetString(SI_FURYSDPSTOOLSET_ALPHA_TEXT), url = "https://www.esoui.com/downloads/info5271.html#comments" },
     fight = function(from, to) return DT.Fights.Side(from, to) end,
     open = function(from, to) return DT.Fights.Open(from, to) end,
     check = function(code, account) return DT.Test.CheckText(code, account) end,
-    help = { SI_FURYSDPSTOOLSET_HELP_MAIN, SI_FURYSDPSTOOLSET_HELP_FIGHT, SI_FURYSDPSTOOLSET_HELP_TEST, SI_FURYSDPSTOOLSET_HELP_CARD,
-        SI_FURYSDPSTOOLSET_HELP_VERIFY, SI_FURYSDPSTOOLSET_HELP_SKILLS },
+    help = { SI_FURYSDPSTOOLSET_HELP_TEST, SI_FURYSDPSTOOLSET_HELP_CARD, SI_FURYSDPSTOOLSET_HELP_VERIFY, SI_FURYSDPSTOOLSET_HELP_SKILLS },
     commands = {
-        [""] = function() DT.ShowStart() end,
-        fight = Fights, fights = Fights,
         test = function() DT.ShowPage("test") end,
         card = function() DT.Test.ShowLastCard() end,
         verify = function(rest) DT.Test.Verify(rest) end,

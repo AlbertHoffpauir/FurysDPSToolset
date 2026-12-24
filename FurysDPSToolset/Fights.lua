@@ -265,6 +265,7 @@ function FG.Fill(L)
     end
     L.Add(GetString(SI_FURYSDPSTOOLSET_WHAT_TO_FIX), "title")
     DT.Sheets.FixLines(L, rec)
+    DT.Trk.AddReport(rec.trk, L.Add)
     -- What the other role toolsets you have saved about the same fight.
     for _, side in ipairs(LibFury.Roles.Sides("dps", rec.time)) do
         L.Add(side.title, "title")
