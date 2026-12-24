@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.23.07
+- Code tidy only: one helper renamed so no two helpers in a file share a name. Nothing changes in game.
+
 ## 2026.12.23.06
 - Nothing changes in game. Seven functions that nested four to six levels deep were untangled, and the two checks that looked through each step's switch list now look the switch up directly.
 

@@ -269,7 +269,7 @@ local function AddStat(key, value, weight)
 end
 
 -- One sight of an effect: a tick per slow pass, and one more use when it started anew.
-local function Tick(b, e)
+local function EffectTick(b, e)
     if b.at == F.slow then return end
     b.at, b.ticks = F.slow, b.ticks + 1
     if e.started ~= b.started then b.n, b.started = b.n + 1, e.started end
@@ -283,7 +283,7 @@ local function Effects(list, into, mineOnly)
                 b = { n = 0, ticks = 0, at = 0 }
                 into[e.name] = b
             end
-            Tick(b, e)
+            EffectTick(b, e)
         end
     end
 end
