@@ -61,7 +61,7 @@ Five tabs.
 - **Enemy debuffs.** The boss and your target, with the seconds left on each Major and Minor debuff and on yours.
 - **Set timers.** A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again.
 
-Every box has the same switches: only in combat, only when my group role is Damage, stay up after a fight, and size. The settings also have a **Characters** box: all your characters share the settings, or this character gets its own. Cards stay shared. **Compare gear** on the Setup check tab: save your numbers, change gear, see what went up or down. **Count only damage on bosses** (settings > Fights): in a fight with a boss, every number counts only your damage on bosses. The DPS test counts only the trial practice dummy (Target Iron Atronach, Trial, 21 million health). With cards in more than one role, the Test tab gives one check code for all of them.
+Every box has the same switches: only in combat, only when my group role is Damage, after a fight (hide right away, stay up 1 to 10 minutes, or stay until you close it), and size. The settings also have a **Characters** box: all your characters share the settings, or this character gets its own. Cards stay shared. **Compare gear** on the Setup check tab: save your numbers, change gear, see what went up or down. **Count only damage on bosses** (settings > Fights): in a fight with a boss, every number counts only your damage on bosses. The DPS test counts only the trial practice dummy (Target Iron Atronach, Trial, 21 million health). With cards in more than one role, the Test tab gives one check code for all of them.
 
 ## With Tank Toolset or Healer Toolset
 
@@ -93,6 +93,7 @@ Passing gives you a **DPS Qualification Card** with a check code. **Copy for Dis
 
 - `/fdps start`: Start here
 - `/fdps guide`: what each part does
+- `/fdps close`: puts away the boxes that stay up after a fight
 - `/fdps settings`: the settings page
 - `/fdps fights`: saved fights
 - `/fdps test`: the DPS test

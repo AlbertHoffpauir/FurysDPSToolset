@@ -18,7 +18,7 @@ Fury's DPS Toolset - the boxes on the game screen
                     ultimate is ready (you have the cost of your most expensive slotted one);
                     your main resource is low; your potion is ready again
 Each box is a switch, with the same four "when it shows" choices as Fury's other role toolsets:
-only in combat, only when my group role is Damage, stay up after a fight, and its size.
+only in combat, only when my group role is Damage, what it does after a fight, and its size.
 Nothing here updates unless one of the boxes is on.
 ```
 
@@ -79,6 +79,9 @@ it on. It shows what you did with your own bars: it never names a skill or set t
   Page.lua       the DPS Toolset window (/fdps)
   Settings.lua, Walkthrough.lua   the settings page and Start here
 ```
+
+What the three role toolsets do the same way (saved settings, role, when a box shows, moving, Start here,
+the settings page, the slash command) is LibFury's Toolset.lua: see docs/CODE-NOTES.md of LibFury.
 
 ## Page.lua
 

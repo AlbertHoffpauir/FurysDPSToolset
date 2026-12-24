@@ -63,7 +63,7 @@ Fünf Reiter.
 - **Gegnerische Schwächungen.** Der Boss und dein Ziel, mit den übrigen Sekunden jedes größeren und kleineren Schwächungseffekts und deiner eigenen.
 - **Set-Timer.** Eine Zeile für jedes getragene Set, dessen Bonus eine Abklingzeit hat: bereit, oder die Sekunden, bis es wieder auslösen kann.
 
-Jede Box hat dieselben Schalter: nur im Kampf, nur wenn meine Gruppenrolle Schaden ist, nach einem Kampf stehen lassen und Größe. In den Einstellungen gibt es außerdem eine Box **Charaktere**: Alle deine Charaktere teilen die Einstellungen, oder dieser Charakter bekommt eigene. Karten bleiben geteilt. **Ausrüstung vergleichen** im Tab Setup-Check: Werte speichern, Ausrüstung wechseln, sehen, was gestiegen oder gefallen ist. **Nur Schaden an Bossen zählen** (Einstellungen > Kämpfe): In einem Kampf mit Boss zählt jede Zahl nur deinen Schaden an Bossen. Der DPS-Test zählt nur die Übungspuppe für Prüfungen (Target Iron Atronach, Trial, 21 Millionen Leben). Mit Karten in mehr als einer Rolle gibt der Test-Tab einen Prüfcode für alle.
+Jede Box hat dieselben Schalter: nur im Kampf, nur wenn meine Gruppenrolle Schaden ist, nach einem Kampf (sofort ausblenden, 1 bis 10 Minuten offen lassen oder bis du sie schließt) und Größe. In den Einstellungen gibt es außerdem eine Box **Charaktere**: Alle deine Charaktere teilen die Einstellungen, oder dieser Charakter bekommt eigene. Karten bleiben geteilt. **Ausrüstung vergleichen** im Tab Setup-Check: Werte speichern, Ausrüstung wechseln, sehen, was gestiegen oder gefallen ist. **Nur Schaden an Bossen zählen** (Einstellungen > Kämpfe): In einem Kampf mit Boss zählt jede Zahl nur deinen Schaden an Bossen. Der DPS-Test zählt nur die Übungspuppe für Prüfungen (Target Iron Atronach, Trial, 21 Millionen Leben). Mit Karten in mehr als einer Rolle gibt der Test-Tab einen Prüfcode für alle.
 
 ## Mit Tank Toolset oder Healer Toolset
 
@@ -95,6 +95,7 @@ Wer besteht, bekommt eine **DPS-Qualifikationskarte** mit einem Prüfcode. **Fü
 
 - `/fdps start`: Hier starten
 - `/fdps guide`: was jeder Teil macht
+- `/fdps close`: räumt die Boxen weg, die nach einem Kampf offen bleiben
 - `/fdps settings`: die Einstellungsseite
 - `/fdps fights`: gespeicherte Kämpfe
 - `/fdps test`: der DPS-Test

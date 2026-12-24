@@ -8,12 +8,10 @@ local WIDTH, PAD, ROW_H = 270, 8, 22
 local MAX_KEEP, MAX_ALERTS = 8, 5
 
 local boxes = {}
-local looping = false
-local hadFight = false
 
 local function MakeBox(key, title, rows, withBar)
     local T = DT.Theme
-    local b = DT.MakeBox(NAME .. key, key .. "X", key .. "Y", key .. "Scale")
+    local b = DT.MakeBox(NAME .. key, key)
     b.key, b.rows = key, {}
     b.win:SetWidth(WIDTH)
     b.title = DT.Label(NAME .. key .. "Title", b.box, 15, T.VIOLET)
@@ -60,18 +58,10 @@ local function MakeBox(key, title, rows, withBar)
     return b
 end
 
--- A box shows when it is on, your role fits, and you are in a fight (or it need not be).
+-- The fight recorder only runs for Rhythm, What you keep up, Alerts, Fights and the test: with none of
+-- them on, the other two boxes go by combat alone.
 local function Shown(key)
-    local sv = DT.SV()
-    if not sv[key .. "On"] or not DT.RoleOk(key .. "DpsOnly") then return false end
-    -- In combat counts too. The fight recorder only runs for Rhythm, What you keep up, Alerts, Fights
-    -- and the test, so Enemy debuffs and Set timers alone never showed with "Only in combat" on.
-    if DT.Fight.Current() then return true end
-    if IsUnitInCombat("player") then
-        hadFight = true
-        return true
-    end
-    return not sv[key .. "CombatOnly"] or (sv[key .. "Stay"] and hadFight)
+    return DT.SV()[key .. "On"] and DT.WhenOk(key, DT.Fight.Current() ~= nil)
 end
 
 local function UpdateRhythm(b)
@@ -185,11 +175,12 @@ local function Update()
     end
 end
 
+local Loop = LibFury.Fight.Every(TICK, Update)
+
 -- Builds the boxes that are on, places them, and runs the update only while one of them is on
 -- and there is something to show (a fight, or a box that also shows out of combat).
 function DT.RefreshBoxes()
     local sv = DT.SV()
-    if DT.Fight.Current() then hadFight = true end
     local want = false
     for key in pairs(UPDATE) do
         local on = sv[key .. "On"] == true
@@ -197,13 +188,7 @@ function DT.RefreshBoxes()
         if boxes[key] then boxes[key].Place() end
         if on and (DT.Fight.Current() or not sv[key .. "CombatOnly"] or sv.moving) then want = true end
     end
-    if want and not looping then
-        looping = true
-        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
-    elseif not want and looping then
-        looping = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
-    end
+    Loop(want)
     Update()
 end
 DT.OnRefresh(DT.RefreshBoxes)
@@ -217,7 +202,7 @@ local function RoleBox(make, key, name)
         on = function() return DT.SV()[key .. "On"] == true end,
         when = function() return Shown(key) end,
         moving = function() return DT.SV().moving == true end,
-        makeBox = function(control) return DT.MakeBox(control, key .. "X", key .. "Y", key .. "Scale") end,
+        makeBox = function(control) return DT.MakeBox(control, key) end,
         label = DT.Label,
     }))
 end

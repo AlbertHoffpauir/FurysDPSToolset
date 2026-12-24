@@ -63,7 +63,7 @@ Cinco pestañas.
 - **Perjuicios del enemigo.** El jefe y tu objetivo, con los segundos que quedan de cada perjuicio mayor y menor y de los tuyos.
 - **Temporizadores de conjuntos.** Una línea por cada conjunto que llevas cuyo bono tiene reutilización: listo, o los segundos hasta que pueda activarse otra vez.
 
-Todos los cuadros tienen los mismos interruptores: solo en combate, solo cuando mi rol de grupo es Daño, dejarlo a la vista tras un combate, y tamaño. Los ajustes también tienen un cuadro **Personajes**: todos tus personajes comparten los ajustes, o este personaje tiene los suyos. Las tarjetas siguen compartidas. **Comparar equipo** en la pestaña Revisión: guarda tus números, cambia de equipo y mira qué subió o bajó. **Contar solo el daño a jefes** (ajustes > Combates): en un combate con jefe, cada número cuenta solo tu daño a jefes. La prueba de DPS solo cuenta el maniquí de práctica de prueba (Target Iron Atronach, Trial, 21 millones de salud). Con tarjetas en más de un rol, la pestaña Prueba da un solo código de comprobación para todas.
+Todos los cuadros tienen los mismos interruptores: solo en combate, solo cuando mi rol de grupo es Daño, después de un combate (ocultar enseguida, dejar visible de 1 a 10 minutos o hasta que lo cierres), y tamaño. Los ajustes también tienen un cuadro **Personajes**: todos tus personajes comparten los ajustes, o este personaje tiene los suyos. Las tarjetas siguen compartidas. **Comparar equipo** en la pestaña Revisión: guarda tus números, cambia de equipo y mira qué subió o bajó. **Contar solo el daño a jefes** (ajustes > Combates): en un combate con jefe, cada número cuenta solo tu daño a jefes. La prueba de DPS solo cuenta el maniquí de práctica de prueba (Target Iron Atronach, Trial, 21 millones de salud). Con tarjetas en más de un rol, la pestaña Prueba da un solo código de comprobación para todas.
 
 ## Con Tank Toolset o Healer Toolset
 
@@ -95,6 +95,7 @@ Aprobar te da una **Tarjeta de Cualificación de DPS** con un código de comprob
 
 - `/fdps start`: Empieza aquí
 - `/fdps guide`: qué hace cada parte
+- `/fdps close`: guarda los cuadros que se quedan visibles tras un combate
 - `/fdps settings`: la página de ajustes
 - `/fdps fights`: combates guardados
 - `/fdps test`: el examen de DPS

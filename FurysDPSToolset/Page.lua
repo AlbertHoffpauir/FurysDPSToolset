@@ -161,8 +161,8 @@ local function Build()
     local ROWS = {
         { "fights", "overview", SI_FURYSDPSTOOLSET_FIGHTS, SI_FURYSDPSTOOLSET_FIGHTS_TIP, 130, function() DT.PageTab("fights") end },
         { "cards", "overview", SI_FURYSDPSTOOLSET_MY_CARDS, SI_FURYSDPSTOOLSET_MY_CARDS_TIP, 130, function() DT.Test.ShowLastCard() end },
-        { "move", "overview", SI_FURYSDPSTOOLSET_MOVE_BOXES, SI_FURYSDPSTOOLSET_MOVE_BOXES_TIP, 170, function() DT.Theme.StartMoving() end },
-        { "reset", "overview", SI_FURYSDPSTOOLSET_RESET_PLACES, SI_FURYSDPSTOOLSET_RESET_PLACES_TIP, 170, function() DT.ResetPlaces() end },
+        { "move", "overview", SI_LIBFURY_TOOL_MOVE, SI_LIBFURY_TOOL_MOVE_TIP, 170, function() DT.Theme.StartMoving() end },
+        { "reset", "overview", SI_LIBFURY_TOOL_RESET_PLACES, DT.resetTip, 170, function() DT.ResetPlaces() end },
         { "again", "setup", SI_FURYSDPSTOOLSET_SETUP_AGAIN, SI_FURYSDPSTOOLSET_SETUP_AGAIN_TIP, 150, function() Fill() end },
         { "copy", "setup", SI_FURYSDPSTOOLSET_COPY_AS_TEXT, SI_FURYSDPSTOOLSET_COPY_AS_TEXT_TIP, 150, function()
             DT.ShowText(GetString(SI_FURYSDPSTOOLSET_TAB_SETUP), GetString(SI_FURYSDPSTOOLSET_COPY_HINT), DT.Setup.Text(), true)
@@ -182,7 +182,7 @@ local function Build()
     }
     local lastOf = {}
     for _, r in ipairs(ROWS) do
-        local button = T.Button(NAME .. "B" .. r[1], win, GetString(r[3]), r[6], GetString(r[4]))
+        local button = T.Button(NAME .. "B" .. r[1], win, GetString(r[3]), r[6], type(r[4]) == "string" and r[4] or GetString(r[4]))
         button:SetDimensions(r[5], 30)
         if lastOf[r[2]] then
             button:SetAnchor(LEFT, lastOf[r[2]], RIGHT, 10, 0)

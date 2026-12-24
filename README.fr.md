@@ -63,7 +63,7 @@ Cinq onglets.
 - **Affaiblissements ennemis.** Le boss et votre cible, avec les secondes restantes de chaque affaiblissement majeur et mineur et des vôtres.
 - **Minuteurs d'ensembles.** Une ligne pour chaque ensemble porté dont le bonus a un temps de recharge : prêt, ou les secondes avant qu'il puisse se déclencher à nouveau.
 
-Chaque cadre a les mêmes options : seulement en combat, seulement quand mon rôle de groupe est Dégâts, rester affiché après un combat, et taille. Les réglages ont aussi un cadre **Personnages** : tous vos personnages partagent les réglages, ou ce personnage reçoit les siens. Les cartes restent partagées. **Comparer l'équipement** dans l'onglet Vérification : enregistrez vos chiffres, changez d'équipement, voyez ce qui a monté ou baissé. **Ne compter que les dégâts sur les boss** (réglages > Combats) : dans un combat avec un boss, chaque chiffre ne compte que vos dégâts sur les boss. Le test DPS ne compte que le mannequin d'entraînement d'épreuve (Target Iron Atronach, Trial, 21 millions de santé). Avec des cartes dans plusieurs rôles, l'onglet Test donne un seul code de vérification pour toutes.
+Chaque cadre a les mêmes options : seulement en combat, seulement quand mon rôle de groupe est Dégâts, après un combat (masquer aussitôt, laisser affiché de 1 à 10 minutes, ou jusqu'à ce que vous le fermiez), et taille. Les réglages ont aussi un cadre **Personnages** : tous vos personnages partagent les réglages, ou ce personnage reçoit les siens. Les cartes restent partagées. **Comparer l'équipement** dans l'onglet Vérification : enregistrez vos chiffres, changez d'équipement, voyez ce qui a monté ou baissé. **Ne compter que les dégâts sur les boss** (réglages > Combats) : dans un combat avec un boss, chaque chiffre ne compte que vos dégâts sur les boss. Le test DPS ne compte que le mannequin d'entraînement d'épreuve (Target Iron Atronach, Trial, 21 millions de santé). Avec des cartes dans plusieurs rôles, l'onglet Test donne un seul code de vérification pour toutes.
 
 ## Avec Tank Toolset ou Healer Toolset
 
@@ -95,6 +95,7 @@ Réussir vous donne une **Carte de qualification DPS** avec un code de vérifica
 
 - `/fdps start` : Commencer ici
 - `/fdps guide` : ce que fait chaque partie
+- `/fdps close` : range les cadres qui restent affichés après un combat
 - `/fdps settings` : la page des réglages
 - `/fdps fights` : les combats gardés
 - `/fdps test` : le test de DPS

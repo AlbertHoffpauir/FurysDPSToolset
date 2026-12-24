@@ -3,95 +3,25 @@
 
 local DT = FurysDPSToolset
 
-local panel
--- Every switch and slider by its saved field, so Start here (Walkthrough.lua) shows the same ones.
-local walkOptions = {}
-function DT.WalkOption(field) return walkOptions[field] end
+local Switch, Slider = DT.Switch, DT.Slider
+local Box, Off, When, Look = DT.OptionBox, DT.Off, DT.When, DT.Look
 
-local function Switch(field, name, tooltip, disabled)
-    walkOptions[field] = { type = "checkbox", name = name, tooltip = tooltip,
-             getFunc = function() return DT.SV()[field] end,
-             setFunc = function(value)
-                 DT.SV()[field] = value
-                 DT.RefreshAll()
-             end,
-             default = DT.defaults[field], disabled = disabled }
-    return walkOptions[field]
-end
-
-local function Slider(field, name, tooltip, low, high, step, disabled)
-    walkOptions[field] = { type = "slider", name = name, tooltip = tooltip, min = low, max = high, step = step,
-             getFunc = function() return DT.SV()[field] end,
-             setFunc = function(value)
-                 DT.SV()[field] = value
-                 DT.RefreshAll()
-             end,
-             default = DT.defaults[field], disabled = disabled }
-    return walkOptions[field]
-end
-
-local function Box(name, tip, groups, state)
-    local controls = {}
-    for _, group in ipairs(groups) do
-        if group.heading then controls[#controls + 1] = { type = "header", name = group.heading } end
-        for _, control in ipairs(group) do controls[#controls + 1] = control end
-    end
-    return { type = "submenu", name = name, controls = controls,
-             state = state and function() return DT.SV()[state] == true end or nil,
-             tooltip = string.format(GetString(SI_FURYSDPSTOOLSET_BOX_TIP), name, tip) }
-end
-
-local function Off(field) return function() return not DT.SV()[field] end end
-
--- The same four "when it shows" choices on every box (the same in Fury's other role toolsets).
-local function When(key)
-    local off = Off(key .. "On")
-    return { heading = GetString(SI_FURYSDPSTOOLSET_WHEN_IT_SHOWS),
-        Switch(key .. "CombatOnly", GetString(SI_LIBFURY_W_ONLY_IN_COMBAT), GetString(SI_FURYSDPSTOOLSET_COMBAT_ONLY_TIP), off),
-        Switch(key .. "DpsOnly", GetString(SI_FURYSDPSTOOLSET_ONLY_DPS_ROLE), GetString(SI_FURYSDPSTOOLSET_ONLY_DPS_ROLE_TIP), off),
-        Switch(key .. "Stay", GetString(SI_FURYSDPSTOOLSET_STAY), GetString(SI_FURYSDPSTOOLSET_STAY_TIP),
-            function() return not DT.SV()[key .. "On"] or not DT.SV()[key .. "CombatOnly"] end) }
-end
-
-local function Look(key)
-    return { heading = GetString(SI_LIBFURY_W_LOOK),
-        Slider(key .. "Scale", GetString(SI_LIBFURY_W_SIZE), GetString(SI_FURYSDPSTOOLSET_SIZE_TIP), 50, 150, 5, Off(key .. "On")) }
-end
-
-function DT.InitSettings()
-    local LAM = LibAddonMenu2
-    panel = LAM:RegisterAddonPanel("FurysDPSToolset_Settings", {
-        type = "panel",
-        name = DT.title,
-        displayName = "|c" .. DT.Theme.HEX.VIOLET .. DT.title .. "|r",
-        author = "Furyous",
-        version = DT.version,
-        registerForRefresh = true,
-        registerForDefaults = true,
-    })
-    DT.settingsPanel = panel
-
+function DT.SettingsPage()
     local alertsOff = Off("alertsOn")
-    local options = {
+    local steps = DT.StepButtons()
+    steps[#steps + 1] = Switch("heavyBuild", GetString(SI_FURYSDPSTOOLSET_HEAVY_BUILD), GetString(SI_FURYSDPSTOOLSET_HEAVY_BUILD_TIP))
+    local move, reset = DT.PlaceButtons()
+    return {
         { type = "description", text = GetString(SI_FURYSDPSTOOLSET_SETTINGS_INTRO) },
         { type = "button", name = GetString(SI_FURYSDPSTOOLSET_START_HERE), width = "half",
           tooltip = GetString(SI_FURYSDPSTOOLSET_START_HERE_TIP), func = function() DT.ShowWalkthrough() end },
         { type = "button", name = GetString(SI_FURYSDPSTOOLSET_FIGHTS), width = "half",
           tooltip = GetString(SI_FURYSDPSTOOLSET_FIGHTS_TIP), func = function() DT.ShowPage("fights") end },
-        { type = "button", name = GetString(SI_FURYSDPSTOOLSET_MOVE_BOXES), width = "half",
-          tooltip = GetString(SI_FURYSDPSTOOLSET_MOVE_BOXES_TIP), func = function() DT.Theme.StartMoving(DT.OpenSettings) end },
-        { type = "button", name = GetString(SI_FURYSDPSTOOLSET_RESET_PLACES), width = "half",
-          tooltip = GetString(SI_FURYSDPSTOOLSET_RESET_PLACES_TIP), func = function() DT.ResetPlaces() end },
+        move, reset,
         { type = "button", name = GetString(SI_FURYSDPSTOOLSET_DPS_TEST), width = "half",
           tooltip = GetString(SI_FURYSDPSTOOLSET_DPS_TEST_TIP), func = function() DT.ShowPage("test") end },
 
-        Box(GetString(SI_FURYSDPSTOOLSET_WHERE_ARE_YOU), GetString(SI_FURYSDPSTOOLSET_WHERE_ARE_YOU_TIP), {
-            { { type = "description", text = GetString(SI_FURYSDPSTOOLSET_STEPS_INTRO) },
-              { type = "button", name = DT.STEPS[1].name, tooltip = DT.STEPS[1].text, width = "full", func = function() DT.PickStep(1) end },
-              { type = "button", name = DT.STEPS[2].name, tooltip = DT.STEPS[2].text, width = "full", func = function() DT.PickStep(2) end },
-              { type = "button", name = DT.STEPS[3].name, tooltip = DT.STEPS[3].text, width = "full", func = function() DT.PickStep(3) end },
-              Switch("heavyBuild", GetString(SI_FURYSDPSTOOLSET_HEAVY_BUILD), GetString(SI_FURYSDPSTOOLSET_HEAVY_BUILD_TIP)) },
-        }),
+        Box(GetString(SI_FURYSDPSTOOLSET_WHERE_ARE_YOU), GetString(SI_FURYSDPSTOOLSET_WHERE_ARE_YOU_TIP), { steps }),
 
         Box(GetString(SI_FURYSDPSTOOLSET_ALERTS), GetString(SI_FURYSDPSTOOLSET_ALERTS_TIP), {
             { heading = GetString(SI_FURYSDPSTOOLSET_WHAT_IT_SHOWS),
@@ -131,12 +61,7 @@ function DT.InitSettings()
                 func = function() DT.SV().fights = {} DT.RefreshPage() end, width = "half" } },
         }, "fightsOn"),
 
-        Box(GetString(SI_FURYSDPSTOOLSET_PLACES), GetString(SI_FURYSDPSTOOLSET_PLACES_TIP), {
-            { { type = "button", name = GetString(SI_FURYSDPSTOOLSET_MOVE_BOXES), tooltip = GetString(SI_FURYSDPSTOOLSET_MOVE_BOXES_TIP),
-                func = function() DT.Theme.StartMoving(DT.OpenSettings) end, width = "half" },
-              { type = "button", name = GetString(SI_FURYSDPSTOOLSET_RESET_PLACES), tooltip = GetString(SI_FURYSDPSTOOLSET_RESET_PLACES_TIP),
-                func = function() DT.ResetPlaces() end, width = "half" } },
-        }),
+        Box(GetString(SI_FURYSDPSTOOLSET_PLACES), GetString(SI_FURYSDPSTOOLSET_PLACES_TIP), { { DT.PlaceButtons() } }),
 
         Box(GetString(SI_FURYSDPSTOOLSET_RHYTHM), GetString(SI_FURYSDPSTOOLSET_RHYTHM_TIP), {
             { heading = GetString(SI_FURYSDPSTOOLSET_WHAT_IT_SHOWS),
@@ -156,19 +81,4 @@ function DT.InitSettings()
             When("keep"), Look("keep"),
         }, "keepOn"),
     }
-    for _, o in ipairs(DT.Theme.ChatOptions()) do options[#options + 1] = o end
-    for _, o in ipairs(DT.Theme.ThemeOptions()) do options[#options + 1] = o end
-    options = DT.Theme.Boxes(options)
-    DT.Theme.MoreOptions(options)
-    LAM:RegisterOptionControls("FurysDPSToolset_Settings", options)
-    DT.Theme.StylePanel(panel)
-end
-
-function DT.OpenSettings()
-    DT.HideGuide()
-    LibAddonMenu2:OpenToPanel(panel)
-end
-
-function DT.ToggleMove()
-    if DT.Theme.IsMoving() then DT.Theme.StopMoving() else DT.Theme.StartMoving() end
 end

@@ -9,18 +9,18 @@ DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
 DT.version = "2026.12.24.02"
 
-local defaults = {
+DT.defaults = {
     welcomed = false,
     alphaPending = true,        -- the Alpha test pop-up shows once, before Start here
     walkthroughPending = true,  -- Start here opens over the window the first time it opens
-    moving = false,             -- the boxes can be dragged (never saved on: see OnAddOnLoaded)
+    moving = false,             -- the boxes can be dragged (off again at every load)
     heavyBuild = false,         -- a heavy attack build: the light attack line is left out
 
     -- Rhythm
     rhythmOn = false,
     rhythmCombatOnly = true,
     rhythmDpsOnly = false,
-    rhythmStay = false,         -- stays up after a fight until the next one
+    rhythmStay = false,         -- after a fight: false = hide, minutes, or true = until closed
     rhythmScale = 100,
     rhythmX = -420, rhythmY = 60,
 
@@ -73,13 +73,6 @@ local defaults = {
     cards = {},                 -- DPS Qualification Cards, newest first
     cardCount = 0,
 }
-DT.defaults = defaults
-
-local sv
-function DT.SV() return sv end
-
-function DT.Msg(text) DT.Theme.Chat(text) end
-
 DT.Clock = LibFury.Clock   -- one clock text for all role toolsets
 
 function DT.Pct(share) return zo_round((share or 0) * 100) .. "%" end
@@ -87,108 +80,8 @@ function DT.Pct(share) return zo_round((share or 0) * 100) .. "%" end
 -- Seconds with two decimals (weave times).
 function DT.Sec(ms) return DT.Theme.Fmt("%.2f", (ms or 0) / 1000) end
 
--- Boxes on the game screen. One way of making them, the same as Fury's other role toolsets: a
--- top-level window with the shared floating look (LibFury T.Hud), placed from the middle of the
--- screen, dragged while "Move my windows" is on, only on the game screen (never in menus).
-function DT.Label(name, parent, size, color, align)
-    return LibFury.RoleBox.Label(DT.Theme, name, parent, size, color, align)
-end
-
--- A bar: a dim back and a fill. bar.Set(share, color, aim); aim = a thin mark at that share.
-function DT.Bar(name, parent, w, h) return LibFury.RoleBox.Bar(DT.Theme, name, parent, w, h) end
-
-function DT.MakeBox(name, xKey, yKey, scaleKey)
-    return LibFury.RoleBox.Frame(DT.Theme, name, DT.SV, xKey, yKey, scaleKey)
-end
-
--- Windows: the Fury window look (LibFury T.Window), a title, a close button, Esc closes it.
--- DT.Lines(win) fills a scrolling body with lines of text.
-function DT.NewWindow(name, w, h, title, scroll)
-    return LibFury.RoleBox.Window(DT.Theme, name, w, h, title, scroll)
-end
-
-function DT.ShowWindow(win) LibFury.RoleBox.Show(DT.Theme, win) end
-
-function DT.Lines(win) return LibFury.RoleBox.Lines(DT.Theme, win) end
-
--- Moving the boxes: the shared "Move my windows" screen of every Fury addon (LibFury).
-local REFRESH = {}   -- every part's refresh, filled by the part's file
-function DT.OnRefresh(fn) REFRESH[#REFRESH + 1] = fn end
-function DT.RefreshAll()
-    for _, fn in ipairs(REFRESH) do fn() end
-end
-
--- At load the boxes are made one per step right after the load instead of all in the load itself.
--- (Made the first time a box shows would move it to the start of a fight for boxes that show only in
--- combat.)
-local refreshTask
-function DT.RefreshInSteps()
-    refreshTask = refreshTask or LibAsync:Create(DT.name .. "FirstRefresh")
-    local i = 0
-    refreshTask:Call(function()
-        i = i + 1
-        local fn = REFRESH[i]
-        if not fn then return false end
-        fn()
-        return true
-    end)
-end
-
-function DT.SetMoving(on)
-    sv.moving = on
-    DT.RefreshAll()
-end
-
--- Your group role is Damage (picked in the group finder; in a group, the role the group sees).
-function DT.IsDpsRole()
-    if GetSelectedLFGRole() == LFG_ROLE_DPS then return true end
-    return IsUnitGrouped("player") and GetGroupMemberSelectedRole("player") == LFG_ROLE_DPS
-end
-
--- A box's "Only when my group role is Damage" switch lets it show (true when the switch is off). With
--- "Follow my group role" on (two or more Fury role toolsets installed), every box follows your role,
--- whatever its own switch says.
-function DT.RoleOk(field)
-    if LibFury.Roles.Follow() then return DT.IsDpsRole() end
-    return not sv[field] or DT.IsDpsRole()
-end
-LibFury.Roles.Register("dps", {
-    show = function() DT.ShowPage() end,
-    hide = function() DT.HidePage() end,
-    refresh = function() DT.RefreshAll() end,
-    -- One fight, every side: this toolset's lines about a saved fight, for the other toolsets.
-    fight = function(from, to) return DT.Fights.Side(from, to) end,
-    open = function(from, to) return DT.Fights.Open(from, to) end,
-    -- The newest card of the account that is logged in, for "Your cards in every role".
-    card = function()
-        local me = GetDisplayName()
-        for _, card in ipairs(DT.SV().cards) do
-            if card.account == me then
-                return { tier = card.tier, time = card.time, code = card.code, verify = "/fdps verify" }
-            end
-        end
-    end,
-    check = function(code, account) return DT.Test.CheckText(code, account) end,
-})
-
-local function PutBack()
-    for _, key in ipairs({ "alertsX", "alertsY", "debX", "debY", "keepX", "keepY", "rhythmX", "rhythmY", "setsX", "setsY" }) do
-        sv[key] = defaults[key]
-    end
-    DT.RefreshAll()
-    DT.Msg(GetString(SI_FURYSDPSTOOLSET_BOXES_ARE_BACK))
-end
-
--- Asked first: it can't be undone.
-function DT.ResetPlaces()
-    local yes = GetString(SI_FURYSDPSTOOLSET_RESET_PLACES)
-    DT.Theme.Confirm(yes, GetString(SI_FURYSDPSTOOLSET_RESET_PLACES_TIP), yes, PutBack)
-end
-
--- Where are you as a damage dealer? Three steps, picked in Start here and the settings. A step turns
--- nothing on: its switches say (suggested) in Start here, and a later step has everything in the steps
--- before it.
-DT.STEPS = {
+-- "Where are you as a damage dealer?"
+local STEPS = {
     { key = "start",   name = GetString(SI_FURYSDPSTOOLSET_STEP_STARTING_OUT),
       text = GetString(SI_FURYSDPSTOOLSET_STEP_STARTING_OUT_TEXT),
       on = { "rhythmOn", "fightsOn", "fightsOpen" } },
@@ -200,45 +93,7 @@ DT.STEPS = {
       on = { "alertPotion", "debOn", "setsOn" } },
 }
 
-function DT.PickStep(index)
-    local step = DT.STEPS[index]
-    if not step then return end
-    -- Picking a step turns nothing on. Start here marks that step's switches with (suggested), and
-    -- every switch is your own click.
-    sv.step = step.key
-    DT.RefreshPage()
-    DT.Msg(string.format(GetString(SI_FURYSDPSTOOLSET_STEP_DONE), step.name))
-end
-
--- A step's switches as a set, made the first time it is asked for.
-local function Suggests(step, field)
-    if not step.onSet then
-        step.onSet = {}
-        for _, key in ipairs(step.on) do step.onSet[key] = true end
-    end
-    return step.onSet[field] == true
-end
-
--- True when the step you picked (or an earlier one) suggests this switch. Before you pick, the
--- first step's switches are the suggested ones.
-function DT.StepSuggests(field)
-    for _, step in ipairs(DT.STEPS) do
-        if Suggests(step, field) then return true end
-        if step.key == sv.step or not sv.step then return false end
-    end
-    return false
-end
-
--- True when any step suggests this switch.
-function DT.InAStep(field)
-    for _, step in ipairs(DT.STEPS) do
-        if Suggests(step, field) then return true end
-    end
-    return false
-end
-
--- What each part does: one page on how the addon works (LibFury T.StartPage), /fdps guide.
--- Start here itself is the walkthrough in Walkthrough.lua.
+-- "What each part does" (/fdps guide).
 DT.START_SECTIONS = {
     { title = GetString(SI_FURYSDPSTOOLSET_GUIDE_1_TITLE), lines = {
         GetString(SI_FURYSDPSTOOLSET_GUIDE_1_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_1_B), GetString(SI_FURYSDPSTOOLSET_GUIDE_1_C) } },
@@ -254,118 +109,38 @@ DT.START_SECTIONS = {
     { title = GetString(SI_FURYSDPSTOOLSET_GUIDE_7_TITLE), lines = { GetString(SI_FURYSDPSTOOLSET_GUIDE_7_A) } },
 }
 
-local startReady = false
-function DT.ShowGuide()
-    local win = FurysDPSToolset_StartHere
-    local T = DT.Theme
-    T.StartPage(win, GetString(SI_FURYSDPSTOOLSET_GUIDE_INTRO), DT.START_SECTIONS)
-    if not startReady then
-        startReady = true
-        T.SetTitle(win, DT.title, DT.version)
-        local gear = T.Gear(win, win:GetNamedChild("Close"), DT.OpenSettings, GetString(SI_FURYSDPSTOOLSET_SETTINGS_TIP))
-        T.TitleIcons(win, gear)
-    end
-end
+-- The boxes on the game screen, by the start of their saved fields (alertsOn, alertsX, ...).
+local BOXES = { "alerts", "deb", "keep", "rhythm", "sets" }
 
-function DT.HideGuide()
-    SCENE_MANAGER:HideTopLevel(FurysDPSToolset_StartHere)
-end
+local function Fights() DT.ShowPage("fights") end
 
--- The DPS Toolset window (/fdps, the Command Center icon). The first time it opens, the Start
--- here walkthrough opens over it.
-function DT.ShowStart()
-    DT.HideGuide()
-    DT.ShowPage()
-    if sv.alphaPending then
-        DT.ShowAlpha()
-    elseif sv.walkthroughPending then
-        DT.ShowWalkthrough()
-    end
-end
-
--- Alpha test: once, before Start here, a short note that the addon is still being built and asks
--- damage dealers for feedback, with a button to the comments. Start here follows either way. The same
--- pop-up as Healer Toolset's.
-DT.COMMENTS_URL = "https://www.esoui.com/downloads/info5271.html#comments"
-function DT.ShowAlpha()
-    sv.alphaPending = false   -- false, not nil: a nil is refilled with the default
-    local function Next()
-        if sv.walkthroughPending then DT.ShowWalkthrough() end
-    end
-    DT.Theme.Confirm(GetString(SI_FURYSDPSTOOLSET_ALPHA_TITLE), GetString(SI_FURYSDPSTOOLSET_ALPHA_TEXT),
-        GetString(SI_FURYSDPSTOOLSET_ALPHA_OPEN),
-        function() RequestOpenUnsafeURL(DT.COMMENTS_URL) Next() end, Next)
-end
-
--- Slash commands: /furydps, and /fdps when no other addon has it. The same sub-commands as
--- Fury's other role toolsets.
-local function Help()
-    DT.Msg(string.format(GetString(SI_LIBFURY_W_N_VN_COMMANDS_2), DT.title, DT.version))
-    for _, id in ipairs({ SI_FURYSDPSTOOLSET_HELP_MAIN, SI_FURYSDPSTOOLSET_HELP_START, SI_FURYSDPSTOOLSET_HELP_GUIDE,
-        SI_FURYSDPSTOOLSET_HELP_SETTINGS, SI_FURYSDPSTOOLSET_HELP_FIGHT, SI_FURYSDPSTOOLSET_HELP_TEST, SI_FURYSDPSTOOLSET_HELP_CARD,
-        SI_FURYSDPSTOOLSET_HELP_VERIFY, SI_FURYSDPSTOOLSET_HELP_MOVE, SI_FURYSDPSTOOLSET_HELP_SKILLS }) do
-        DT.Msg(GetString(id))
-    end
-end
-
-local function Slash(args)
-    local first, rest = string.match(args or "", "^%s*(%S*)%s*(.-)%s*$")
-    local cmd = zo_strlower(first or "")
-    if cmd == "verify" then
-        DT.Test.Verify(rest)
-    elseif cmd == "" then
-        DT.ShowStart()
-    elseif cmd == "start" then
-        DT.ShowWalkthrough()
-    elseif cmd == "guide" then
-        DT.ShowGuide()
-    elseif cmd == "settings" then
-        DT.OpenSettings()
-    elseif cmd == "fight" or cmd == "fights" then
-        DT.ShowPage("fights")
-    elseif cmd == "test" then
-        DT.ShowPage("test")
-    elseif cmd == "card" then
-        DT.Test.ShowLastCard()
-    elseif cmd == "move" then
-        if DT.Theme.IsMoving() then DT.Theme.StopMoving() else DT.Theme.StartMoving() end
-    elseif cmd == "skills" then
-        DT.PrintSkills()
-    elseif DT.Theme.SlashWord(cmd) then
-        return
-    else
-        Help()
-    end
-end
-
--- Start-up
-local function OnPlayerActivated()
-    EVENT_MANAGER:UnregisterForEvent(DT.name, EVENT_PLAYER_ACTIVATED)
-    DT.Theme.Welcome(sv, "welcomed", GetString(SI_FURYSDPSTOOLSET_WELCOME))
-    -- The "Before the pull" tile in Fury's Command Center (an optional addon), shared with the
-    -- other role toolsets through LibFury.
-    if FurysCommandCenter then LibFury.Ready:Tile(FurysCommandCenter, DT.Theme.MENU_NAME) end
-end
-
-local function OnAddOnLoaded(_, name)
-    if name ~= DT.name then return end
-    EVENT_MANAGER:UnregisterForEvent(DT.name, EVENT_ADD_ON_LOADED)
-    -- "All characters" or "This character only" (LibFury.Characters). Cards stay shared.
-    sv, DT.chars = LibFury.Characters(DT.Theme, DT.Theme.SavedVars("FurysDPSToolset_SV"),
-        { title = DT.title, keep = { "cards" }, panel = function() return DT.settingsPanel end })
-    for key, value in pairs(defaults) do
-        if sv[key] == nil then
-            if type(value) == "table" then sv[key] = {} else sv[key] = value end
-        end
-    end
-    sv.moving = false
-    DT.Theme.AddMover(DT.SetMoving)
-
-    DT.InitSettings()
-    DT.RefreshInSteps()
-
-    DT.Theme.Slash(Slash, "/furydps", "/fdps")
-    EVENT_MANAGER:RegisterForEvent(DT.name, EVENT_PLAYER_ACTIVATED, OnPlayerActivated)
-end
-
-EVENT_MANAGER:RegisterForEvent(DT.name, EVENT_ADD_ON_LOADED, OnAddOnLoaded)
+-- Boxes, windows, moving, when a box shows, steps, Start here, slash command, settings page and load are
+-- the same in Fury's Tank, Healer and DPS Toolset: LibFury.Roles.Toolset adds them to DT.
+LibFury.Roles.Toolset(DT, {
+    key = "dps", role = LFG_ROLE_DPS, short = "DPS Toolset",
+    slash = "/fdps", longSlash = "/furydps", saved = "FurysDPSToolset_SV", cards = "cards",
+    welcome = SI_FURYSDPSTOOLSET_WELCOME,
+    only = "DpsOnly", onlyText = SI_FURYSDPSTOOLSET_ONLY_DPS_ROLE, onlyTip = SI_FURYSDPSTOOLSET_ONLY_DPS_ROLE_TIP,
+    boxes = BOXES, places = BOXES, steps = STEPS,
+    stepPicked = function() DT.RefreshPage() end,
+    guide = { intro = GetString(SI_FURYSDPSTOOLSET_GUIDE_INTRO), sections = DT.START_SECTIONS },
+    alpha = { text = GetString(SI_FURYSDPSTOOLSET_ALPHA_TEXT), url = "https://www.esoui.com/downloads/info5271.html#comments" },
+    fight = function(from, to) return DT.Fights.Side(from, to) end,
+    open = function(from, to) return DT.Fights.Open(from, to) end,
+    check = function(code, account) return DT.Test.CheckText(code, account) end,
+    help = { SI_FURYSDPSTOOLSET_HELP_MAIN, SI_FURYSDPSTOOLSET_HELP_FIGHT, SI_FURYSDPSTOOLSET_HELP_TEST, SI_FURYSDPSTOOLSET_HELP_CARD,
+        SI_FURYSDPSTOOLSET_HELP_VERIFY, SI_FURYSDPSTOOLSET_HELP_SKILLS },
+    commands = {
+        [""] = function() DT.ShowStart() end,
+        fight = Fights, fights = Fights,
+        test = function() DT.ShowPage("test") end,
+        card = function() DT.Test.ShowLastCard() end,
+        verify = function(rest) DT.Test.Verify(rest) end,
+        skills = function() DT.PrintSkills() end,
+    },
+    -- The "Before the pull" tile in Fury's Command Center (an optional addon), shared with the other role
+    -- toolsets through LibFury.
+    activated = function()
+        if FurysCommandCenter then LibFury.Ready:Tile(FurysCommandCenter, DT.Theme.MENU_NAME) end
+    end,
+})

@@ -66,7 +66,7 @@ A line that does not apply to your bars is left out and never counts against you
 [*][B]Enemy debuffs[/B]: the boss and your target, with the seconds left on each Major and Minor debuff and on yours.
 [*][B]Set timers[/B]: a line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again.
 [/LIST]
-Every box has the same switches: only in combat, only when my group role is Damage, stay up after a fight, and size. [B]Count only damage on bosses[/B] (settings, Fights): in a fight with a boss, every number counts only your damage on bosses. The settings also have a [B]Characters[/B] box: all your characters share the settings, or this character gets its own. Cards stay shared.[/SPOILER]
+Every box has the same switches: only in combat, only when my group role is Damage, after a fight (hide right away, stay up 1 to 10 minutes, or stay until you close it), and size. [B]Count only damage on bosses[/B] (settings, Fights): in a fight with a boss, every number counts only your damage on bosses. The settings also have a [B]Characters[/B] box: all your characters share the settings, or this character gets its own. Cards stay shared.[/SPOILER]
 [B]The two sheets[/B]
 [SPOILER][B]Sheet 1: Skill timings.[/B] For every skill on each bar: Casts, Weave (the dead time after it), Miss (no light attack before it), Time (average time between casts) and Lasts. Below: weaving average, total time lost, weapon attacks against skills, and how often each weapon enchant fired next to how often its cooldown allowed.
 
@@ -88,6 +88,7 @@ Passing gives you a [B]DPS Qualification Card[/B] with a check code and a [B]Cop
 [LIST]
 [*][FONT="Courier New"]/fdps start[/FONT]: Start here
 [*][FONT="Courier New"]/fdps guide[/FONT]: what each part does
+[*][FONT="Courier New"]/fdps close[/FONT]: puts away the boxes that stay up after a fight
 [*][FONT="Courier New"]/fdps settings[/FONT]: the settings page
 [*][FONT="Courier New"]/fdps fights[/FONT]: saved fights
 [*][FONT="Courier New"]/fdps test[/FONT]: the DPS test
