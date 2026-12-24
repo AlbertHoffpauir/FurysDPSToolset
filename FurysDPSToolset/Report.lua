@@ -214,7 +214,7 @@ function R.Text(rec)
     local out = { R.Head(rec), "" }
     local function Put(...) out[#out + 1] = Row(...) end
     Put(GetString(SI_FURYSDPSTOOLSET_COL_SKILL), "#", GetString(SI_FURYSDPSTOOLSET_COL_WEAVE), GetString(SI_FURYSDPSTOOLSET_COL_MISS),
-        GetString(SI_FURYSDPSTOOLSET_COL_TIME), GetString(SI_FURYSDPSTOOLSET_COL_LASTS))
+        GetString(SI_LIBFURY_TIME), GetString(SI_FURYSDPSTOOLSET_COL_LASTS))
     for i, bar in ipairs(rec.bars) do
         Put(string.format(GetString(SI_FURYSDPSTOOLSET_BAR_HEAD), i, Pct(bar.time), Pct(bar.dmg)))
         if bar.la > 0 then
@@ -236,11 +236,11 @@ function R.Text(rec)
     end
     out[#out + 1] = ""
     Put(GetString(SI_FURYSDPSTOOLSET_ACTIVE_TIME), DT.Clock(rec.ms))
-    Put(GetString(SI_FURYSDPSTOOLSET_DAMAGE), T.Num(rec.dmg))
+    Put(GetString(SI_LIBFURY_DAMAGE), T.Num(rec.dmg))
     Put("DPS", T.Num(zo_round(rec.dps)))
     out[#out + 1] = ""
-    Put(GetString(SI_FURYSDPSTOOLSET_COL_SKILL), GetString(SI_FURYSDPSTOOLSET_COL_SHARE), "DPS", GetString(SI_FURYSDPSTOOLSET_DAMAGE),
-        GetString(SI_FURYSDPSTOOLSET_COL_HITS), GetString(SI_FURYSDPSTOOLSET_COL_CRITICAL))
+    Put(GetString(SI_FURYSDPSTOOLSET_COL_SKILL), GetString(SI_LIBFURY_SHARE), "DPS", GetString(SI_LIBFURY_DAMAGE),
+        GetString(SI_LIBFURY_HITS), GetString(SI_FURYSDPSTOOLSET_COL_CRITICAL))
     for _, a in ipairs(rec.abil) do
         local name = a.name
         if a.rest then name = GetString(SI_FURYSDPSTOOLSET_EVERYTHING_ELSE) end

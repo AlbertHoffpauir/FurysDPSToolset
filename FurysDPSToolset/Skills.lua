@@ -123,7 +123,7 @@ function DT.PrintSkills()
         if info.line then
             tags[#tags + 1] = string.format(GetString(SI_FURYSDPSTOOLSET_SKILLS_FINISHER), info.line)
         end
-        if info.ult then tags[#tags + 1] = GetString(SI_FURYSDPSTOOLSET_ULTIMATE) end
+        if info.ult then tags[#tags + 1] = GetString(SI_LIBFURY_ULTIMATE) end
         DT.Msg(info.name .. (#tags > 0 and (": " .. table.concat(tags, ", ")) or ""))
     end
     if sk.ults > 0 then DT.Msg(string.format(GetString(SI_FURYSDPSTOOLSET_SKILLS_ULT_COST), sk.ultCost)) end

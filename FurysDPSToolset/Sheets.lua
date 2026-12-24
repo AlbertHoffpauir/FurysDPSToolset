@@ -155,7 +155,7 @@ local function FillOne()
     right.Reset(88)
     left.Cols({ { 250 }, { 40, true }, { 62, true }, { 50, true }, { 56, true }, { 56, true } })
     left.Row({ GetString(SI_FURYSDPSTOOLSET_COL_SKILL), "#", GetString(SI_FURYSDPSTOOLSET_COL_WEAVE), GetString(SI_FURYSDPSTOOLSET_COL_MISS),
-        GetString(SI_FURYSDPSTOOLSET_COL_TIME), GetString(SI_FURYSDPSTOOLSET_COL_LASTS) }, nil,
+        GetString(SI_LIBFURY_TIME), GetString(SI_FURYSDPSTOOLSET_COL_LASTS) }, nil,
         { nil, GetString(SI_FURYSDPSTOOLSET_NOTE_COUNT), GetString(SI_FURYSDPSTOOLSET_NOTE_WEAVE), GetString(SI_FURYSDPSTOOLSET_NOTE_MISS),
           GetString(SI_FURYSDPSTOOLSET_NOTE_TIME), GetString(SI_FURYSDPSTOOLSET_NOTE_LASTS) }, true)
     for i, bar in ipairs(rec.bars) do
@@ -220,18 +220,18 @@ local function FillTwo()
     a.Row({ "DPS" }, nil, { GetString(SI_FURYSDPSTOOLSET_NOTE_DPS) }, true)
     a.Row({ GetString(SI_FURYSDPSTOOLSET_ACTIVE_TIME), DT.Clock(rec.ms) }, nil, { GetString(SI_FURYSDPSTOOLSET_NOTE_ACTIVE) })
     a.Row({ GetString(SI_FURYSDPSTOOLSET_IN_COMBAT), DT.Clock(rec.combatMs) })
-    a.Row({ GetString(SI_FURYSDPSTOOLSET_DAMAGE), T.Num(rec.dmg) })
+    a.Row({ GetString(SI_LIBFURY_DAMAGE), T.Num(rec.dmg) })
     a.Row({ GetString(SI_FURYSDPSTOOLSET_NORMAL), T.Num(rec.normal) .. " · " .. Pct1(rec.normal / total) }, nil,
         { GetString(SI_FURYSDPSTOOLSET_NOTE_SPLIT) })
     a.Row({ GetString(SI_FURYSDPSTOOLSET_COL_CRITICAL), T.Num(rec.crit) .. " · " .. Pct1(rec.crit / total) })
-    a.Row({ GetString(SI_FURYSDPSTOOLSET_BLOCKED), T.Num(rec.blocked) })
-    a.Row({ GetString(SI_FURYSDPSTOOLSET_SHIELDED), T.Num(rec.shielded) })
+    a.Row({ GetString(SI_LIBFURY_BLOCKED), T.Num(rec.blocked) })
+    a.Row({ GetString(SI_LIBFURY_SHIELDED), T.Num(rec.shielded) })
     a.Row({ GetString(SI_FURYSDPSTOOLSET_HITS_SPLIT), rec.hitsN .. " / " .. rec.hitsC })
     a.Title(GetString(SI_FURYSDPSTOOLSET_RESOURCES_EACH_SECOND), GetString(SI_FURYSDPSTOOLSET_NOTE_RESOURCES))
     a.Cols({ { 130 }, { 86, true }, { 86, true } })
-    a.Row({ "", GetString(SI_FURYSDPSTOOLSET_GAINED), GetString(SI_FURYSDPSTOOLSET_SPENT) }, nil, nil, true)
+    a.Row({ "", GetString(SI_FURYSDPSTOOLSET_GAINED), GetString(SI_LIBFURY_SPENT) }, nil, nil, true)
     local RES = { { "magicka", GetString("SI_ATTRIBUTES", ATTRIBUTE_MAGICKA) }, { "stamina", GetString("SI_ATTRIBUTES", ATTRIBUTE_STAMINA) },
-        { "ultimate", GetString(SI_FURYSDPSTOOLSET_ULTIMATE) } }
+        { "ultimate", GetString(SI_LIBFURY_ULTIMATE) } }
     for _, r in ipairs(RES) do
         local v = rec.res[r[1]]
         if v then
@@ -242,7 +242,7 @@ local function FillTwo()
     end
     a.Done()
 
-    b.Title(GetString(SI_FURYSDPSTOOLSET_YOUR_STATS), GetString(SI_FURYSDPSTOOLSET_NOTE_STATS))
+    b.Title(GetString(SI_LIBFURY_YOUR_STATS), GetString(SI_FURYSDPSTOOLSET_NOTE_STATS))
     b.Cols({ { 150 }, { 80, true }, { 74, true } })
     b.Row({ "", GetString(SI_FURYSDPSTOOLSET_IN_THE_FIGHT), GetString(SI_FURYSDPSTOOLSET_HIGHEST) }, nil, nil, true)
     for _, s in ipairs(rec.stats) do
@@ -275,24 +275,24 @@ local function FillTwo()
     end
     b.Done()
 
-    c.Cols({ { 200 }, { 40, true }, { 56, true } })
+    c.Cols({ { 186 }, { 40, true }, { 70, true } })
     local function Effects(title, list, mine)
         if #list == 0 then return end
         c.Title(title, GetString(SI_FURYSDPSTOOLSET_NOTE_BUFFS))
-        c.Row({ "", "#", GetString(SI_FURYSDPSTOOLSET_UP) }, nil, nil, true)
+        c.Row({ "", "#", GetString(SI_LIBFURY_TRK_H_UP) }, nil, nil, true)
         for _, e in ipairs(list) do
             c.Row({ e.name, e.n, Pct(e.pct) }, { [3] = mine and (e.pct < 0.75 and "bad" or (e.pct < 0.9 and "warn" or nil)) or nil })
         end
     end
     Effects(GetString(SI_FURYSDPSTOOLSET_BUFFS_ON_YOU), rec.buffs, false)
-    Effects(GetString(SI_FURYSDPSTOOLSET_DEBUFFS_ON_ENEMY), rec.debuffs, false)
+    Effects(GetString(SI_LIBFURY_BOX_DEBUFFS), rec.debuffs, false)
     c.Done()
 
     wide.Reset(88 + math.max(a.y, b.y, c.y) + 6)
     wide.Title(GetString(SI_FURYSDPSTOOLSET_DAMAGE_BY_SKILL), GetString(SI_FURYSDPSTOOLSET_NOTE_BY_SKILL))
     wide.Cols({ { 330 }, { 90, true }, { 120, true }, { 150, true }, { 90, true }, { 100, true } })
-    wide.Row({ GetString(SI_FURYSDPSTOOLSET_COL_SKILL), GetString(SI_FURYSDPSTOOLSET_COL_SHARE), "DPS", GetString(SI_FURYSDPSTOOLSET_DAMAGE),
-        GetString(SI_FURYSDPSTOOLSET_COL_HITS), GetString(SI_FURYSDPSTOOLSET_COL_CRITICAL) }, nil, nil, true)
+    wide.Row({ GetString(SI_FURYSDPSTOOLSET_COL_SKILL), GetString(SI_LIBFURY_SHARE), "DPS", GetString(SI_LIBFURY_DAMAGE),
+        GetString(SI_LIBFURY_HITS), GetString(SI_FURYSDPSTOOLSET_COL_CRITICAL) }, nil, nil, true)
     for _, ab in ipairs(rec.abil) do
         local name = ab.name
         if ab.rest then name = GetString(SI_FURYSDPSTOOLSET_EVERYTHING_ELSE) end
@@ -310,7 +310,7 @@ end
 local NOTES = {
     { { "#", SI_FURYSDPSTOOLSET_NOTE_COUNT }, { SI_FURYSDPSTOOLSET_COL_WEAVE, SI_FURYSDPSTOOLSET_NOTE_WEAVE },
         { SI_FURYSDPSTOOLSET_COL_MISS, SI_FURYSDPSTOOLSET_NOTE_MISS },
-      { SI_FURYSDPSTOOLSET_COL_TIME, SI_FURYSDPSTOOLSET_NOTE_TIME }, { SI_FURYSDPSTOOLSET_COL_LASTS, SI_FURYSDPSTOOLSET_NOTE_LASTS },
+      { SI_LIBFURY_TIME, SI_FURYSDPSTOOLSET_NOTE_TIME }, { SI_FURYSDPSTOOLSET_COL_LASTS, SI_FURYSDPSTOOLSET_NOTE_LASTS },
       { SI_FURYSDPSTOOLSET_NOTE_BAR_TITLE, SI_FURYSDPSTOOLSET_NOTE_BAR },
           { SI_FURYSDPSTOOLSET_WEAVING_AVERAGE, SI_FURYSDPSTOOLSET_NOTE_AVERAGE },
       { SI_FURYSDPSTOOLSET_TIME_LOST, SI_FURYSDPSTOOLSET_NOTE_LOST }, { SI_FURYSDPSTOOLSET_WEAPON_ATTACKS, SI_FURYSDPSTOOLSET_NOTE_ATTACKS },
@@ -318,7 +318,7 @@ local NOTES = {
     { { "DPS", SI_FURYSDPSTOOLSET_NOTE_DPS }, { SI_FURYSDPSTOOLSET_ACTIVE_TIME, SI_FURYSDPSTOOLSET_NOTE_ACTIVE },
         { SI_FURYSDPSTOOLSET_NORMAL, SI_FURYSDPSTOOLSET_NOTE_SPLIT },
       { SI_FURYSDPSTOOLSET_RESOURCES_EACH_SECOND, SI_FURYSDPSTOOLSET_NOTE_RESOURCES },
-          { SI_FURYSDPSTOOLSET_YOUR_STATS, SI_FURYSDPSTOOLSET_NOTE_STATS },
+          { SI_LIBFURY_YOUR_STATS, SI_FURYSDPSTOOLSET_NOTE_STATS },
       { SI_FURYSDPSTOOLSET_PENETRATION, SI_FURYSDPSTOOLSET_NOTE_PEN }, { SI_FURYSDPSTOOLSET_CRITICAL_DAMAGE, SI_FURYSDPSTOOLSET_NOTE_CRIT },
       { SI_FURYSDPSTOOLSET_FIRED, SI_FURYSDPSTOOLSET_NOTE_ENCHANT }, { SI_FURYSDPSTOOLSET_BUFFS_ON_YOU, SI_FURYSDPSTOOLSET_NOTE_BUFFS },
       { SI_FURYSDPSTOOLSET_DAMAGE_BY_SKILL, SI_FURYSDPSTOOLSET_NOTE_BY_SKILL } },
@@ -383,8 +383,8 @@ local function Build()
     end, GetString(SI_FURYSDPSTOOLSET_OTHER_SHEET_TIP))
     win.other:SetDimensions(120, 30)
     win.other:SetAnchor(LEFT, explain, RIGHT, 10, 0)
-    local copy = T.Button(NAME .. "Copy", win, GetString(SI_FURYSDPSTOOLSET_COPY_AS_TEXT), function()
-        DT.ShowText(GetString(SI_FURYSDPSTOOLSET_COPY_AS_TEXT), GetString(SI_FURYSDPSTOOLSET_COPY_HINT), DT.Report.Text(rec), true)
+    local copy = T.Button(NAME .. "Copy", win, GetString(SI_LIBFURY_COPY_AS_TEXT), function()
+        DT.ShowText(GetString(SI_LIBFURY_COPY_AS_TEXT), GetString(SI_LIBFURY_COPY_HINT), DT.Report.Text(rec), true)
     end, GetString(SI_FURYSDPSTOOLSET_COPY_AS_TEXT_TIP))
     copy:SetDimensions(150, 30)
     copy:SetAnchor(LEFT, win.other, RIGHT, 10, 0)
