@@ -7,7 +7,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.23.08"
+DT.version = "2026.12.23.09"
 
 local defaults = {
     welcomed = false,
@@ -91,11 +91,7 @@ function DT.Sec(ms) return DT.Theme.Fmt("%.2f", (ms or 0) / 1000) end
 -- top-level window with the shared floating look (LibFury T.Hud), placed from the middle of the
 -- screen, dragged while "Move my windows" is on, only on the game screen (never in menus).
 function DT.Label(name, parent, size, color, align)
-    local label = WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
-    label:SetFont(DT.Theme.Font("$(ANTIQUE_FONT)|" .. (size or 16) .. "|soft-shadow-thin"))
-    label:SetColor((color or DT.Theme.TEXT):UnpackRGBA())
-    label:SetHorizontalAlignment(align or TEXT_ALIGN_LEFT)
-    return label
+    return LibFury.RoleBox.Label(DT.Theme, name, parent, size, color, align)
 end
 
 -- A bar: a dim back, a fill and an aim tick. bar.Set(share, color, aim)
@@ -126,70 +122,13 @@ function DT.Bar(name, parent, w, h)
 end
 
 function DT.MakeBox(name, xKey, yKey, scaleKey)
-    local T = DT.Theme
-    local b = {}
-    local win = WINDOW_MANAGER:CreateTopLevelWindow(name)
-    win:SetClampedToScreen(true)
-    win:SetDimensions(200, 40)
-    win:SetHandler("OnMoveStop", function(self)
-        local x, y = self:GetCenter()
-        local cx, cy = GuiRoot:GetCenter()
-        sv[xKey], sv[yKey] = zo_round(x - cx), zo_round(y - cy)
-    end)
-    local box = WINDOW_MANAGER:CreateControl(name .. "Box", win, CT_CONTROL)
-    box:SetAnchorFill(win)
-    b.win, b.box = win, box
-    b.hud = T.Hud(name, box)
-    local fragment = ZO_HUDFadeSceneFragment:New(win)
-    HUD_SCENE:AddFragment(fragment)
-    HUD_UI_SCENE:AddFragment(fragment)
-    function b.Place()
-        win:SetScale((sv[scaleKey] or 100) / 100)
-        win:ClearAnchors()
-        win:SetAnchor(CENTER, GuiRoot, CENTER, sv[xKey], sv[yKey])
-    end
-    function b.Show(shown)
-        local moving = sv.moving == true
-        win:SetMouseEnabled(moving)
-        win:SetMovable(moving)
-        b.hud.Set(true, moving)
-        box:SetHidden(not (shown or moving))
-    end
-    b.Place()
-    return b
+    return LibFury.RoleBox.Frame(DT.Theme, name, DT.SV, xKey, yKey, scaleKey)
 end
 
 -- Windows: the Fury window look (LibFury T.Window), a title, a close button, Esc closes it.
 -- DT.Lines(win) fills a scrolling body with lines of text.
 function DT.NewWindow(name, w, h, title, scroll)
-    local T = DT.Theme
-    local win = WINDOW_MANAGER:CreateTopLevelWindow(name)
-    win:SetDimensions(w, h)
-    win:SetAnchor(CENTER, GuiRoot, CENTER, 0, 0)
-    win:SetMouseEnabled(true)
-    win:SetMovable(true)
-    win:SetClampedToScreen(true)
-    win:SetHidden(true)
-    local bg = WINDOW_MANAGER:CreateControl(name .. "Bg", win, CT_BACKDROP)
-    bg:SetAnchorFill(win)
-    local label = DT.Label(name .. "Title", win, 26, T.TEXT)
-    label:SetFont(T.Font(T.FONT_TITLE))
-    label:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 14)
-    label:SetText(title)
-    local close = WINDOW_MANAGER:CreateControlFromVirtual(name .. "Close", win, "ZO_CloseButton")
-    close:SetAnchor(TOPRIGHT, win, TOPRIGHT, -12, 12)
-    close:SetHandler("OnClicked", function() SCENE_MANAGER:HideTopLevel(win) end)
-    T.Window(win)
-    SCENE_MANAGER:RegisterTopLevel(win, false)
-    if scroll then
-        local body = WINDOW_MANAGER:CreateControlFromVirtual(name .. "Body", win, "ZO_ScrollContainer")
-        body:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 62)
-        body:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -(scroll or 20))
-        win.child = body:GetNamedChild("ScrollChild")
-        win.lineWidth = w - 64
-        win.lineCount = 0
-    end
-    return win
+    return LibFury.RoleBox.Window(DT.Theme, name, w, h, title, scroll)
 end
 
 function DT.ShowWindow(win)
