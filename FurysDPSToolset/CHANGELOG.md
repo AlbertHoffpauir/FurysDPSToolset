@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.25.03
+- The title bar, new test cards and saved fights show the right version again. They said 2026.12.24.05.
+
 ## 2026.12.25.02
 - **New Start here guide.** Seven short steps in plain words, about 2 minutes: where you play, the boxes that tell you when to act, the boxes for a quick look, your fights, the test, and a list of what you turned on. It was 14 steps long.
 - Every switch and button has a small line under it that says what it does. **See them and place them** shows your boxes right from the step where you turned them on, and brings you back to that step. So does the Fights tab, the test and My cards.
