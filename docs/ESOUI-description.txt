@@ -35,8 +35,8 @@ New damage dealers get handed two sheets of numbers and are told to work on them
 [LIST=1]
 [*]Install the addon and the three libraries, then start the game.
 [*]Type [FONT="Courier New"][B]/fdps[/B][/FONT] in chat and press Enter. The DPS Toolset window opens, and the first time the [B]Start here[/B] guide opens over it.
-[*]On [B]Where are you?[/B], pick Starting out, Dungeons or Trials. Nothing turns on: the switches for your step say (suggested), and you click the ones you want.
-[*]On [B]Place your boxes[/B], click [B]Move my boxes[/B] and drag each box where you like it. Then go hit something.
+[*]On [B]Where do you fight?[/B], pick Starting out, Dungeons or Trials. Nothing turns on: the switches for your step say (suggested), and you click the ones you want.
+[*]On [B]Hit hard, hit on time[/B], click [B]See them and place them[/B] and drag each box where you like it. Then go hit something.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]

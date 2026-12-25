@@ -28,8 +28,8 @@ El addon está hecho para teclado y ratón. No está hecho ni probado para el mo
 
 1. Instala el addon y las bibliotecas, y luego inicia el juego.
 2. Escribe `/fdps` en el chat y pulsa Intro. Se abre la ventana de DPS Toolset y, la primera vez, **Empieza aquí** se abre encima: una guía en su propia ventana, una parte por paso, con los interruptores reales dentro.
-3. En **¿En qué punto estás?**, elige **Primeros pasos**, **Mazmorras** o **Pruebas**. Tu elección no activa nada. Marca como (recomendado) los interruptores de ese nivel en los pasos siguientes, y tú activas los que quieras.
-4. En **Coloca tus cuadros**, haz clic en **Mover mis cuadros** y arrastra cada cuadro adonde te guste.
+3. En **¿Dónde luchas?**, elige **Primeros pasos**, **Mazmorras** o **Pruebas**. Tu elección no activa nada. Marca como (recomendado) los interruptores de ese nivel en los pasos siguientes, y tú activas los que quieras.
+4. En **Pega fuerte y a tiempo**, haz clic en **Verlos y colocarlos** y arrastra cada cuadro adonde te guste.
 5. Ve a golpear algo.
 
 ## Las seis líneas de juego

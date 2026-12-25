@@ -28,8 +28,8 @@ L'addon est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour
 
 1. Installez l'addon et les bibliothèques, puis lancez le jeu.
 2. Tapez `/fdps` dans le chat et appuyez sur Entrée. La fenêtre DPS Toolset s'ouvre et, la première fois, **Commencer ici** s'ouvre par-dessus : un guide dans sa propre fenêtre, une partie par étape, avec les vraies options dedans.
-3. À **Où en êtes-vous ?**, choisissez **Débuts**, **Donjons** ou **Épreuves**. Votre choix n'active rien. Il marque (conseillé) les options qui vont avec cette étape dans les étapes suivantes, et vous activez celles que vous voulez.
-4. À **Placez vos cadres**, cliquez sur **Déplacer mes cadres** et faites glisser chaque cadre où vous le voulez.
+3. À **Où combattez-vous ?**, choisissez **Débuts**, **Donjons** ou **Épreuves**. Votre choix n'active rien. Il marque (conseillé) les options qui vont avec cette étape dans les étapes suivantes, et vous activez celles que vous voulez.
+4. À **Frappez fort, au bon moment**, cliquez sur **Les voir et les placer** et faites glisser chaque cadre où vous le voulez.
 5. Allez frapper quelque chose.
 
 ## Les six lignes de jeu

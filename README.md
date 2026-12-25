@@ -26,8 +26,8 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 
 1. Install the addon and the libraries, then start the game.
 2. Type `/fdps` in chat and press Enter. The DPS Toolset window opens, and the first time **Start here** opens over it: a walkthrough in its own window, one part per step, with the real switches in it.
-3. On **Where are you?**, pick **Starting out**, **Dungeons** or **Trials**. Your pick turns nothing on. It marks the switches that fit that step as (suggested) in the steps after it, and you turn on the ones you want.
-4. On **Place your boxes**, click **Move my boxes** and drag each box where you like it.
+3. On **Where do you fight?**, pick **Starting out**, **Dungeons** or **Trials**. Your pick turns nothing on. It marks the switches that fit that step as (suggested) in the steps after it, and you turn on the ones you want.
+4. On **Hit hard, hit on time**, click **See them and place them** and drag each box where you like it.
 5. Go hit something.
 
 ## The six play lines

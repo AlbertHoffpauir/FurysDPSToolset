@@ -28,8 +28,8 @@ Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es wede
 
 1. Installiere das Addon und die Bibliotheken, dann starte das Spiel.
 2. Gib `/fdps` im Chat ein und drücke Enter. Das DPS-Toolset-Fenster öffnet sich, und beim ersten Mal öffnet sich **Hier starten** darüber: eine Anleitung in einem eigenen Fenster, ein Teil pro Schritt, mit den echten Schaltern darin.
-3. Wähle bei **Wo stehst du?** **Einstieg**, **Verliese** oder **Prüfungen**. Deine Wahl schaltet nichts ein. Sie markiert in den folgenden Schritten die Schalter, die zu dieser Stufe passen, als (empfohlen), und du schaltest ein, was du möchtest.
-4. Klicke bei **Platziere deine Boxen** auf **Meine Boxen verschieben** und ziehe jede Box dorthin, wo du sie haben willst.
+3. Wähle bei **Wo kämpfst du?** **Einstieg**, **Verliese** oder **Prüfungen**. Deine Wahl schaltet nichts ein. Sie markiert in den folgenden Schritten die Schalter, die zu dieser Stufe passen, als (empfohlen), und du schaltest ein, was du möchtest.
+4. Klicke bei **Schlag hart zu, und zur rechten Zeit** auf **Ansehen und platzieren** und ziehe jede Box dorthin, wo du sie haben willst.
 5. Geh und triff etwas.
 
 ## Die sechs Spielzeilen
