@@ -232,7 +232,8 @@ end
 local function LeftOut(onBoss) return F.bosses and not onBoss and DT.SV().bossDmgOnly end
 
 local function OnStatus(_, isError, abilityName, _, _, _, _, targetName, targetType)
-    if isError or not F or targetType == COMBAT_UNIT_TYPE_PLAYER or LeftOut(OnBoss(targetName)) then return end
+    if isError or not F or targetType == COMBAT_UNIT_TYPE_PLAYER then return end
+    if LeftOut(OnBoss(targetName)) then return end
     local s = StatusOf(NameOf(abilityName))
     s.given = s.given + 1
 end
@@ -463,14 +464,16 @@ local function SetFired(set, could)
     return could and math.min(n, could) or n
 end
 
--- "Fired by themselves": { set = true or nil, name, n, could }. could is nil when there is no cooldown to count with.
+-- "Fired by themselves": { name, n, could }, worn sets first. could is nil when there is no cooldown to count with.
 local function ProcRows(sk, ms, bars)
     local rows, status = {}, {}
     for _, set in ipairs(sk.procSets) do
         local share = set.bar and bars[set.bar == "back" and 2 or 1].time or 1
         local could = set.every and math.floor(ms * share / (set.every * 1000)) or nil
         local n = SetFired(set, could)
-        if n > 0 then rows[#rows + 1] = { set = true, name = set.name, n = n, could = could and math.max(could, n) } end
+        if n > 0 then
+            rows[#rows + 1] = { name = set.name, n = n, could = could and math.max(could, n) }
+        end
     end
     for name, s in pairs(F.statusN) do
         local n = math.max(s.given, s.hits)

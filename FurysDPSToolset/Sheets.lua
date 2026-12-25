@@ -277,7 +277,7 @@ local function FillTwo()
             b.Row({ string.format(GetString(SI_FURYSDPSTOOLSET_ENCHANT_ROW), e.bar, e.name), e.n, e.poison and "·" or e.could },
                 { [2] = (e.poison or e.n < e.could * 0.6) and "warn" or nil })
         end
-        for _, p in ipairs(procs) do b.Row({ DT.Report.ProcName(p), p.n, p.could or "·" }) end
+        for _, e in ipairs(procs) do b.Row({ e.name, e.n, e.could or "·" }) end
     end
     b.Done()
 
