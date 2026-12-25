@@ -19,7 +19,7 @@ Nunca te dice qué habilidad o conjunto usar. Muestra lo que hiciste con tus pro
 Necesitas estas bibliotecas gratuitas. En Minion, busca cada una e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o posterior). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.13 o más reciente). Contiene el aspecto, las ventanas emergentes, las ventanas de ajustes y el lector de combates que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.25.01 o más reciente). Contiene el aspecto, las ventanas emergentes, las ventanas de ajustes y el lector de combates que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o posterior), de votan, Sharlikran y Dack. LibFury la necesita.
 
 El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando.
