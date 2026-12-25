@@ -34,13 +34,13 @@ function DT.Sec(ms) return DT.Theme.Fmt("%.2f", (ms or 0) / 1000) end
 -- "Where are you as a damage dealer?"
 local STEPS = {
     { key = "start",   name = GetString(SI_LIBFURY_STEP_STARTING_OUT),
-      text = GetString(SI_FURYSDPSTOOLSET_STEP_STARTING_OUT_TEXT),
+      text = GetString(SI_FURYSDPSTOOLSET_SH2_1_1),
       on = { "rhythmOn", "fightsOn", "fightsOpen" } },
     { key = "dungeon", name = GetString(SI_LIBFURY_STEP_DUNGEONS),
-      text = GetString(SI_FURYSDPSTOOLSET_STEP_DUNGEONS_TEXT),
+      text = GetString(SI_FURYSDPSTOOLSET_SH2_1_2),
       on = { "keepOn", "alertsOn", "liveOn" } },
     { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS),
-      text = GetString(SI_FURYSDPSTOOLSET_STEP_TRIALS_TEXT),
+      text = GetString(SI_FURYSDPSTOOLSET_SH2_1_3),
       on = { "debOn", "setsOn", "trkOn" } },
 }
 
