@@ -91,7 +91,7 @@ Every box is off until you turn it on. The same 13 boxes are in Fury's Tank, Hea
 
 **Sheet 1: Skill timings.** For every skill on each bar: how many times you cast it, the dead time after it (Weave), how many times it had no light attack before it (Miss), the average time between casts (Time) and how long its effect lasts (Lasts). Below: weaving average, total time lost, weapon attacks against skills, and how often each weapon enchant fired next to how often its cooldown allowed.
 
-**Sheet 2: Damage and stats.** DPS and active time, where the damage went, resources gained and spent each second, your stats in the fight against their highest, penetration against the enemy's armor, critical damage against the cap, buffs on you and your effects on the enemy with their uptime, and damage by skill.
+**Sheet 2: Damage and stats.** DPS and active time, where the damage went, resources gained and spent each second, your stats in the fight against their highest, penetration against the enemy's armor, critical damage against the cap, how often your weapon enchants, sets and status effects fired by themselves, buffs on you and your effects on the enemy with their uptime, and damage by skill.
 
 Every heading has a **?** that explains it. **Explain this sheet** says what your own numbers mean. **Copy as text** gives you the numbers with tabs between the columns.
 
