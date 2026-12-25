@@ -93,7 +93,7 @@ Jede Box ist aus, bis du sie einschaltest. Dieselben 13 Boxen sind in Furys Tank
 
 **Blatt 1: Zeiten der Fähigkeiten.** Für jede Fähigkeit auf jeder Leiste: wie oft du sie gewirkt hast, die tote Zeit danach (Weave), wie oft kein leichter Angriff davor war (Aussetzer), die durchschnittliche Zeit zwischen den Einsätzen (Zeit) und wie lange ihr Effekt hält (Hält). Darunter: Weave-Durchschnitt, insgesamt verlorene Zeit, Waffenangriffe gegenüber Fähigkeiten und wie oft jede Waffenverzauberung ausgelöst hat neben dem, was ihre Abklingzeit erlaubt hätte.
 
-**Blatt 2: Schaden und Werte.** DPS und aktive Zeit, wohin der Schaden ging, gewonnene und ausgegebene Ressourcen pro Sekunde, deine Werte im Kampf gegenüber ihrem Höchstwert, Durchdringung gegen die Rüstung des Gegners, kritischer Schaden gegen die Obergrenze, Verbesserungen auf dir und deine Effekte auf dem Gegner mit ihrer aktiven Zeit sowie Schaden nach Fähigkeit.
+**Blatt 2: Schaden und Werte.** DPS und aktive Zeit, wohin der Schaden ging, gewonnene und ausgegebene Ressourcen pro Sekunde, deine Werte im Kampf gegenüber ihrem Höchstwert, Durchdringung gegen die Rüstung des Gegners, kritischer Schaden gegen die Obergrenze, wie oft deine Waffenverzauberungen, Sets und Statuseffekte von selbst ausgelöst haben, Verbesserungen auf dir und deine Effekte auf dem Gegner mit ihrer aktiven Zeit sowie Schaden nach Fähigkeit.
 
 Jede Überschrift hat ein **?**, das sie erklärt. **Dieses Blatt erklären** sagt, was deine eigenen Zahlen bedeuten. **Als Text kopieren** gibt dir die Zahlen mit Tabulatoren zwischen den Spalten.
 

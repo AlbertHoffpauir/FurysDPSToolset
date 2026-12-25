@@ -93,7 +93,7 @@ Chaque cadre est désactivé jusqu'à ce que vous l'activiez. Les mêmes 13 cadr
 
 **Feuille 1 : Rythme des compétences.** Pour chaque compétence de chaque barre : combien de fois vous l'avez lancée, le temps mort après elle (Enchaîn.), combien de fois elle n'avait pas d'attaque légère avant elle (Oublis), le temps moyen entre deux lancements (Temps) et combien de temps dure son effet (Dure). En dessous : moyenne d'enchaînement, temps total perdu, attaques d'arme face aux compétences, et combien de fois chaque enchantement d'arme s'est déclenché à côté de ce que son temps de recharge permettait.
 
-**Feuille 2 : Dégâts et statistiques.** DPS et temps actif, où sont allés les dégâts, ressources gagnées et dépensées par seconde, vos statistiques en combat face à leur maximum, pénétration face à l'armure de l'ennemi, dégâts critiques face au plafond, améliorations sur vous et vos effets sur l'ennemi avec leur temps actif, et dégâts par compétence.
+**Feuille 2 : Dégâts et statistiques.** DPS et temps actif, où sont allés les dégâts, ressources gagnées et dépensées par seconde, vos statistiques en combat face à leur maximum, pénétration face à l'armure de l'ennemi, dégâts critiques face au plafond, combien de fois vos enchantements d'arme, ensembles et effets de statut se sont déclenchés tout seuls, améliorations sur vous et vos effets sur l'ennemi avec leur temps actif, et dégâts par compétence.
 
 Chaque titre a un **?** qui l'explique. **Expliquer cette feuille** dit ce que vos propres chiffres veulent dire. **Copier en texte** vous donne les chiffres avec des tabulations entre les colonnes.
 

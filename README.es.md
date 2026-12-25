@@ -93,7 +93,7 @@ Cada cuadro está desactivado hasta que lo actives. Los mismos 13 cuadros están
 
 **Hoja 1: Tiempos de las habilidades.** Para cada habilidad de cada barra: cuántas veces la lanzaste, el tiempo muerto tras ella (Entrelaz.), cuántas veces no tuvo un ataque ligero antes (Fallos), el tiempo medio entre lanzamientos (Tiempo) y cuánto dura su efecto (Dura). Debajo: media de entrelazado, tiempo total perdido, ataques de arma frente a habilidades, y cuántas veces se activó cada encantamiento de arma junto a cuántas permitía su tiempo de recarga.
 
-**Hoja 2: Daño y estadísticas.** DPS y tiempo activo, adónde fue el daño, recursos ganados y gastados por segundo, tus estadísticas en el combate frente a su máximo, penetración frente a la armadura del enemigo, daño crítico frente al tope, mejoras sobre ti y tus efectos sobre el enemigo con su tiempo activo, y daño por habilidad.
+**Hoja 2: Daño y estadísticas.** DPS y tiempo activo, adónde fue el daño, recursos ganados y gastados por segundo, tus estadísticas en el combate frente a su máximo, penetración frente a la armadura del enemigo, daño crítico frente al tope, cuántas veces se activaron por sí solos tus encantamientos de arma, conjuntos y efectos de estado, mejoras sobre ti y tus efectos sobre el enemigo con su tiempo activo, y daño por habilidad.
 
 Cada encabezado tiene un **?** que lo explica. **Explicar esta hoja** dice qué significan tus propios números. **Copiar como texto** te da los números con tabuladores entre las columnas.
 
