@@ -4,7 +4,7 @@
 
 *Traducción automática del README en inglés. Si hay diferencias, vale el original en inglés. El addon muestra sus textos en el idioma de tu cliente de juego.*
 
-**Aviso sobre IA:** El código de este addon se escribió con la ayuda de un asistente de programación de IA (Claude de Anthropic), a partir de mis diseños e instrucciones. Pruebo cada versión en el juego con mis propios personajes antes de publicarla, y la mantengo. Por favor, informa de cualquier problema en los comentarios.
+**Aviso sobre IA:** El código de este addon se escribió con la ayuda de IA, a partir de mis diseños y mi dirección. Pruebo cada versión en el juego con mis propios personajes antes de publicarla, y yo la mantengo.
 
 **Tus ataques ligeros, tus pausas, lo que se cayó y qué corregir. En palabras sencillas.**
 
@@ -19,7 +19,7 @@ Nunca te dice qué habilidad o conjunto usar. Muestra lo que hiciste con tus pro
 Necesitas estas bibliotecas gratuitas. En Minion, busca cada una e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o posterior). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.24 o posterior). Contiene el aspecto, las ventanas emergentes, las ventanas de ajustes y el lector de combate que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.13 o más reciente). Contiene el aspecto, las ventanas emergentes, las ventanas de ajustes y el lector de combates que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o posterior), de votan, Sharlikran y Dack. LibFury la necesita.
 
 El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando.
@@ -47,27 +47,47 @@ Una línea que no se aplica a tus barras se omite y nunca cuenta en tu contra: s
 
 ## La ventana de DPS Toolset
 
-Cinco pestañas.
+Seis pestañas.
 
 - **Resumen**: tu rol, lo que tienen tus barras, qué partes están activadas, tu último combate y tu última tarjeta.
 - **Revisión de la configuración**: tu penetración frente a la armadura del enemigo, tu daño crítico frente al tope, lo que el addon leyó de tus barras y armas, líneas generales de equipo (piezas que aún pueden mejorarse a oro, piezas por debajo de tu nivel, encantamientos o rasgos que faltan) y si estás listo (comida, piedra de Mundus, carga del arma, espacios vacíos, puntos sin gastar).
-- **Combates**: los 10 combates más recientes, cada uno con una gráfica de su daño, sus seis líneas, qué corregir y sus dos hojas. **Conservar** guarda un combate más allá de los 10 más recientes (hasta 20), **Nombrar** le pone nombre, **Publicar** pone una línea en el chat, **Borrar** lo quita.
+- **Combates**: los 10 combates más recientes, cada uno con un gráfico de su daño, sus seis líneas, qué corregir y sus dos hojas. **Conservar** guarda un combate más allá de los 10 más recientes (hasta 50), **Nombrar** le da un nombre, **Publicar** pone una línea en el chat, **Borrar** lo quita.
 - **Examen**: el examen de DPS y tus tarjetas.
+- **Rastreadores**: tus propios rastreadores, elegidos entre los efectos que el juego mostró en tu último combate. Marca un efecto para seguirlo (hasta 12).
 - **Aprender**: en qué coinciden las guías de daño, el camino de progreso y tarjetas cortas de Por qué detrás de los números.
 
 ## Los cuadros
 
-- **Ritmo.** Para el combate en curso: la parte de tus habilidades con un ataque ligero antes, habilidades por minuto y la parte del tiempo que estuviste lanzando. La marca de cada barra es la meta.
-- **Lo que mantienes.** Cada efecto de tus barras que dura 8 segundos o más, con los segundos que quedan desde tu último lanzamiento. Se pone rojo cuando el efecto se ha caído.
-- **Alertas.** Remate ahora, un efecto se cayó, habilidad máxima lista, te quedas sin recursos, poción lista. Cada una tiene su propio interruptor.
-- **Perjuicios del enemigo.** El jefe y tu objetivo, con los segundos que quedan de cada perjuicio mayor y menor y de los tuyos.
-- **Temporizadores de conjuntos.** Una línea por cada conjunto que llevas cuyo bono tiene reutilización: listo, o los segundos hasta que pueda activarse otra vez.
+Cada cuadro está desactivado hasta que lo actives. Los mismos 13 cuadros están en los Tank, Healer y DPS Toolset de Fury, y todos funcionan en cualquier rol, también si solo tienes uno de los tres.
 
-Todos los cuadros tienen los mismos interruptores: solo en combate, solo cuando mi rol de grupo es Daño, después de un combate (ocultar enseguida, dejar visible de 1 a 10 minutos o hasta que lo cierres), y tamaño. Los ajustes también tienen un cuadro **Personajes**: todos tus personajes comparten los ajustes, o este personaje tiene los suyos. Las tarjetas siguen compartidas. **Comparar equipo** en la pestaña Revisión: guarda tus números, cambia de equipo y mira qué subió o bajó. **Contar solo el daño a jefes** (ajustes > Combates): en un combate con jefe, cada número cuenta solo tu daño a jefes. La prueba de DPS solo cuenta el maniquí de práctica de prueba (Target Iron Atronach, Trial, 21 millones de salud). Con tarjetas en más de un rol, la pestaña Prueba da un solo código de comprobación para todas.
+- **Caja de combate**: tus números del combate en curso. Para un tanque: duración del combate, tiempo activo de provocación y bloqueo, daño recibido, golpe más grande, curación recibida, escudos, golpes bloqueados, bloqueos fallados, tu media de salud, aguante y magia, **Solo con la base** (el daño solo con tus resistencias), y Breach, Minor Vulnerability y Off Balance en tu objetivo. Para un sanador: curación por segundo, lo mismo con sobrecuración, y la proporción de sobrecuración. Para un DPS: DPS y DPS a jefes.
+- **Alertas**: líneas cortas que aparecen cuando algo te necesita y se van solas: salud baja, un miembro del grupo muerto, una ventaja a punto de caer, un efecto que falta, habilidad máxima lista, recursos casi agotados, poción lista, golpes fuertes contra ti o tu grupo, un objetivo que nadie ha provocado, tu provocación a punto de acabarse, algo que purgar, quién está fuera de tu alcance de curación, y tu rematador.
+- **Aviso de objetivo**: un icono junto a la retícula mientras se cumpla una de las alertas que elijas. Para un tanque, es un enemigo que nadie ha provocado. Un enemigo provocado por otro tanque no muestra nada.
+- **Aviso de combate**: una palabra grande en el centro de la pantalla: los consejos de combate del propio juego (bloquear, esquivar, interrumpir, liberarse) o cualquiera de las alertas. Los consejos necesitan el ajuste del juego: Ajustes > Combate > **Consejos de combate activos** en **Siempre**.
+- **Lo que mantienes**: una fila para todo lo que dura en tus barras, con los segundos restantes. Curaciones en el tiempo, ventajas de grupo, desventajas en el jefe, efectos de conjunto, las sinergias que das y las que tomas, y cuatro rastreadores de sobrecuración (Ink-Scribe's Verve, Spell Power Cure, Maligalig's Maelstrom, Enlivening Overflow).
+- **Desventajas en enemigos**: el jefe y tu objetivo actual, con los segundos restantes de cada desventaja Major y Minor y de las tuyas. Un «caído» rojo es una desventaja tuya que no está puesta. El juego oculta algunos efectos que aplican otros jugadores, así que algunas filas pueden mostrar solo los tuyos.
+- **Temporizadores de conjunto**: una línea por cada conjunto que llevas cuya bonificación tiene tiempo de recarga: listo, o los segundos hasta que pueda activarse de nuevo. Fuera del juego en inglés no se puede leer el tiempo de recarga, así que la línea muestra cuánto hace que se activó el conjunto.
+- **Ventajas de grupo**: una fila por miembro del grupo, una columna por ventaja. Un número verde es tuyo, azul de otra persona, una x roja falta, un - gris está fuera de tu alcance de curación. **Solo a quien le falta algo** oculta a todos los que están cubiertos.
+- **Medidor**: tus resistencias frente al límite, salud máxima, resistencia crítica, mitigación y coste de bloqueo, qué parte de un golpe detienes, en qué se queda un golpe de 100.000, y tu regeneración. Verde es en el límite; amarillo y rojo son puntos desperdiciados.
+- **Recursos y cuerno**: magia, aguante, habilidad máxima, si tu Cuerno de guerra está listo, y Major Force en ti.
+- **Ritmo**: habilidades por minuto, cuántas tuvieron un ataque ligero antes, y la parte del tiempo que estuviste lanzando, cada una con su meta.
+- **Lista de provocaciones**: una fila por enemigo con el tiempo restante de su provocación, el contador de provocaciones y la inmunidad. Parpadea en rojo cuando pierdes tu provocación y en naranja cuando tu provocación no surtió efecto. También puede parpadear en azul cuando otro tanque se quedó con el enemigo, mostrar las provocaciones de otros tanques, cuántos enemigos tomaría ahora una provocación de área, y reproducir un sonido cuando a una provocación le quedan 5 segundos.
+- **Tus rastreadores**: los efectos que elegiste en la pestaña Rastreadores, con los segundos restantes.
 
-## Con Tank Toolset o Healer Toolset
+**Elige qué muestra un cuadro.** En los ajustes de un cuadro, **Líneas para Daño** es una lista para marcar. Primero van las líneas hechas para tu rol y después las de los otros roles. Así, un sanador que también hace daño puede poner el DPS en la Caja de combate, y un DPS que sujeta adds puede tener la lista de provocaciones.
 
-Cada toolset funciona solo. Cuando hay dos o más instalados, una fila de pestañas de rol se coloca encima de cada ventana de toolset, así que un clic te lleva de la ventana de DPS a la de tanque o sanador. Al lado está **Seguir mi rol de grupo**: activado, los cuadros de cada toolset solo se muestran mientras tu rol de grupo sea ese rol. Todos leen el combate una sola vez, a través de LibFury. La pestaña Combates también muestra lo que los otros toolsets guardaron del mismo combate, así que un jugador de daño que muere ve el repaso de muertes del sanador. Un combate y una tarjeta recuerdan qué configuración de Armory Toolset estaba cargada.
+**Cuándo se muestra un cuadro.** Todos los cuadros tienen las mismas opciones: **Solo en combate**, solo cuando tu rol de grupo es Daño, y **Después de un combate**: ocultarse enseguida, quedarse de 1 a 10 minutos, o quedarse hasta que lo cierres con la pequeña X de encima (o `/fdps close`).
+
+**Mover y cambiar el tamaño.** Haz clic en **Mover mis cuadros** (o escribe `/fdps move`), arrastra un cuadro para moverlo y arrastra su esquina para cambiar el tamaño. Haz clic en **Hecho** o pulsa Esc. **Restablecer posiciones** los devuelve todos a su sitio.
+
+**Contorno del color de tu rol.** Un brillo suave alrededor de tus cuadros: azul para Tanque, verde para Sanador, rojo para DPS. Puedes cambiar cada color. Está desactivado hasta que lo actives.
+
+## Bueno saber
+
+- **Comparar equipo** en la pestaña Revisión de la configuración: guarda tus números, cambia de equipo y mira qué subió o bajó.
+- **Contar solo el daño a jefes** (ajustes > Combates): en un combate con un jefe, cada número cuenta solo tu daño a jefes. El examen de DPS cuenta solo el muñeco de práctica de prueba (Target Iron Atronach, Trial, 21 millones de salud).
+- Los ajustes tienen un cuadro **Personajes**: todos tus personajes comparten los ajustes, o este personaje tiene los suyos. Las tarjetas siguen compartidas.
+- Un combate y una tarjeta recuerdan qué configuración de Armory Toolset estaba cargada.
 
 ## Las dos hojas
 
@@ -91,17 +111,18 @@ Aprobar te da una **Tarjeta de Cualificación de DPS** con un código de comprob
 
 ## Igual en todos los roles
 
-Fury's Tank, Healer y DPS Toolset tienen la misma ventana, las mismas pestañas, los mismos nombres y los mismos ajustes, así que sabes dónde mirar juegues lo que juegues.
-
-- **Caja de combate**: tus números del combate en curso. Tanque: tiempo de provocación y de bloqueo, daño recibido, curación recibida. Sanador: curación por segundo y sobrecuración. DPS: daño por segundo y daño al jefe.
-- **Tus rastreadores**: elige efectos de tu último combate en la pestaña **Rastreadores**: en ti, en el grupo o en el enemigo. Cada uno tiene su línea en un cuadro propio con los segundos que quedan, y su tiempo activo sale en la pestaña **Combates**. Hasta 12 por rol. Puedes copiar la lista de otro rol.
+Los Tank, Healer y DPS Toolset de Fury tienen la misma ventana, las mismas pestañas, los mismos cuadros, los mismos nombres, los mismos ajustes y las mismas cinco teclas, así que sabes dónde mirar juegues lo que juegues.
 
 Con dos o más de los tres instalados:
 
 - Cada toolset muestra sus cuadros solo mientras juegas su rol. **Seguir mi rol de grupo** lo desactiva.
+- Una fila de pestañas de rol (Tanque, Sanador, DPS) está encima de la ventana y cambia entre ellos.
 - `/frole` abre el toolset del rol que tienes elegido. Las demás palabras también valen: `/frole fights`, `/frole setup`, etc.
-- **Todos los toolsets de rol** es la primera sección de los ajustes. Cada cuadro e interruptor compartido tiene ahí una lista: marca Tanque, Sanador o DPS.
-- **Mismas posiciones en estos roles**: los cuadros que tienen todos los roles están en el mismo sitio en los roles marcados. Mueve uno y se mueve también en los demás.
+- En los ajustes de un cuadro, **Mostrar en** elige los roles en los que está activado, y hay una lista **Líneas para** por cada rol.
+- **Todos los toolsets de rol** es la primera sección de la página de ajustes. Tiene todos los cuadros e interruptores compartidos en un solo sitio.
+- **Mismas posiciones en estos roles**: un cuadro ocupa el mismo sitio y tamaño en los roles que marques. Mueve uno y se mueve en los demás.
+- Cada pestaña **Combates** también muestra lo que los otros guardaron del mismo combate. Con **Partes de un combate** puedes añadir a las tuyas las partes de los otros roles, como las hojas de DPS en un sanador.
+- Los rastreadores se pueden copiar de otro rol. Las tarjetas obtenidas en más de un rol comparten un código de verificación.
 
 ## Comandos
 
@@ -112,14 +133,16 @@ Con dos o más de los tres instalados:
 - `/fdps close`: guarda los cuadros que se quedan visibles tras un combate
 - `/fdps settings`: la página de ajustes
 - `/fdps fights`: combates guardados
+- `/fdps overview`, `/fdps setup`, `/fdps trackers`, `/fdps learn`: las otras pestañas
+- `/frole`: el toolset del rol que tienes elegido
 - `/fdps test`: el examen de DPS
-- `/fdps card`: tu tarjeta más reciente
+- `/fdps card`: tu tarjeta más reciente, `/fdps cards`: todas tus tarjetas
 - `/fdps verify CODE @account`: comprobar una tarjeta
 - `/fdps move`: mover los cuadros
 - `/fdps skills`: lo que el addon leyó de tus barras
 - `/fdps help`: esta lista
 
-Las teclas para la ventana, mover los cuadros y el examen están en Controles > Asignación de teclas > Fury's DPS Toolset.
+Las teclas para la ventana, la página sobre lo que hace cada parte, Mover mis cuadros, el examen y apartar los cuadros están en Controles > Fury's Addons > Fury's DPS Toolset.
 
 ## Idiomas
 

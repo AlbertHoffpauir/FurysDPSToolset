@@ -4,7 +4,7 @@
 
 *Maschinelle Übersetzung des englischen README. Bei Abweichungen gilt das englische Original. Das Addon zeigt seine Texte in der Sprache deines Spielclients.*
 
-**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe eines KI-Programmierassistenten (Claude von Anthropic) nach meinen Entwürfen und Anweisungen geschrieben. Ich teste jede Version im Spiel mit meinen eigenen Charakteren, bevor sie erscheint, und ich pflege sie. Bitte melde jedes Problem in den Kommentaren.
+**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe von KI nach meinen Entwürfen und Vorgaben geschrieben. Ich teste jede Version im Spiel mit meinen eigenen Charakteren, bevor sie erscheint, und ich pflege sie.
 
 **Deine leichten Angriffe, deine Pausen, was ausgelaufen ist und was zu verbessern ist. In einfachen Worten.**
 
@@ -19,7 +19,7 @@ Es sagt dir nie, welche Fähigkeit oder welches Set du nutzen sollst. Es zeigt, 
 Du brauchst diese kostenlosen Bibliotheken. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.24 oder neuer). Sie enthält den Look, die Pop-ups, die Einstellungsfenster und den Kampfleser, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.13 oder neuer). Sie enthält den Look, die Pop-ups, die Einstellungsfenster und den Kampfleser, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 
 Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
@@ -47,27 +47,47 @@ Eine Zeile, die auf deine Leisten nicht zutrifft, wird weggelassen und zählt ni
 
 ## Das DPS-Toolset-Fenster
 
-Fünf Reiter.
+Sechs Reiter.
 
 - **Übersicht**: deine Rolle, was deine Leisten enthalten, welche Teile an sind, dein letzter Kampf und deine letzte Karte.
 - **Aufbau-Check**: deine Durchdringung gegen die Rüstung des Gegners, dein kritischer Schaden gegen die Obergrenze, was das Addon von deinen Leisten und Waffen gelesen hat, allgemeine Ausrüstungszeilen (Teile, die noch auf Gold verbessert werden können, Teile unter deiner Stufe, fehlende Verzauberungen oder Eigenschaften) und ob du bereit bist (Essen, Mundusstein, Waffenladung, leere Plätze, nicht ausgegebene Punkte).
-- **Kämpfe**: die neuesten 10 Kämpfe, jeder mit einem Diagramm seines Schadens, seinen sechs Zeilen, was zu verbessern ist und seinen zwei Blättern. **Behalten** hält einen Kampf über die neuesten 10 hinaus (bis zu 20), **Name** gibt ihm einen Namen, **Posten** schreibt eine Zeile in den Chat, **Löschen** entfernt ihn.
+- **Kämpfe**: die neuesten 10 Kämpfe, jeder mit einem Diagramm seines Schadens, seinen sechs Zeilen, was zu verbessern ist, und seinen zwei Blättern. **Behalten** hebt einen Kampf über die neuesten 10 hinaus auf (bis zu 50), **Name** gibt ihm einen Namen, **Posten** setzt eine Zeile in den Chat, **Löschen** entfernt ihn.
 - **Test**: der DPS-Test und deine Karten.
+- **Tracker**: deine eigenen Tracker, gewählt aus den Effekten, die das Spiel in deinem letzten Kampf gezeigt hat. Hake einen Effekt an, um ihn zu verfolgen (bis zu 12).
 - **Lernen**: worin sich Schadensleitfäden einig sind, der Wachstumsweg und kurze Warum-Karten hinter den Zahlen.
 
 ## Die Boxen
 
-- **Rhythmus.** Für den laufenden Kampf: der Anteil deiner Fähigkeiten mit einem leichten Angriff davor, Fähigkeiten pro Minute und der Anteil der Zeit, in der du gewirkt hast. Der Strich auf jedem Balken ist das Ziel.
-- **Was du aufrechterhältst.** Jeder Effekt auf deinen Leisten, der 8 Sekunden oder länger hält, mit den verbleibenden Sekunden seit deinem letzten Wirken. Er wird rot, wenn der Effekt aus ist.
-- **Alarme.** Finisher jetzt, ein Effekt ist aus, ultimative Fähigkeit bereit, Ressourcen gehen aus, Trank bereit. Jeder hat seinen eigenen Schalter.
-- **Gegnerische Schwächungen.** Der Boss und dein Ziel, mit den übrigen Sekunden jedes größeren und kleineren Schwächungseffekts und deiner eigenen.
-- **Set-Timer.** Eine Zeile für jedes getragene Set, dessen Bonus eine Abklingzeit hat: bereit, oder die Sekunden, bis es wieder auslösen kann.
+Jede Box ist aus, bis du sie einschaltest. Dieselben 13 Boxen sind in Furys Tank, Healer und DPS Toolset, und alle funktionieren in jeder Rolle, auch wenn du nur eines der drei hast.
 
-Jede Box hat dieselben Schalter: nur im Kampf, nur wenn meine Gruppenrolle Schaden ist, nach einem Kampf (sofort ausblenden, 1 bis 10 Minuten offen lassen oder bis du sie schließt) und Größe. In den Einstellungen gibt es außerdem eine Box **Charaktere**: Alle deine Charaktere teilen die Einstellungen, oder dieser Charakter bekommt eigene. Karten bleiben geteilt. **Ausrüstung vergleichen** im Tab Setup-Check: Werte speichern, Ausrüstung wechseln, sehen, was gestiegen oder gefallen ist. **Nur Schaden an Bossen zählen** (Einstellungen > Kämpfe): In einem Kampf mit Boss zählt jede Zahl nur deinen Schaden an Bossen. Der DPS-Test zählt nur die Übungspuppe für Prüfungen (Target Iron Atronach, Trial, 21 Millionen Leben). Mit Karten in mehr als einer Rolle gibt der Test-Tab einen Prüfcode für alle.
+- **Battle Box**: deine Zahlen für den laufenden Kampf. Für einen Tank: Kampfzeit, Spott- und Block-Uptime, erlittener Schaden, größter Treffer, erhaltene Heilung, Schilde, geblockte Treffer, verpasste Blocks, dein durchschnittliches Leben, deine Ausdauer und Magicka, **Nur Resistenzen** (der Schaden nur mit deinen Resistenzen) sowie Breach, Minor Vulnerability und Off Balance auf deinem Ziel. Für einen Heiler: Heilung pro Sekunde, dasselbe mit Überheilung, und der Anteil der Überheilung. Für einen Schadensausteiler: DPS und Boss-DPS.
+- **Alarme**: kurze Zeilen, die erscheinen, wenn dich etwas braucht, und von selbst verschwinden: wenig Leben, ein totes Gruppenmitglied, eine Verbesserung, die gleich ausläuft, ein Effekt, der fehlt, ultimative Fähigkeit bereit, Ressourcen fast leer, Trank bereit, schwere Treffer auf dich oder deine Gruppe, ein Ziel, das niemand verspottet hat, dein Spott, der ausläuft, etwas zum Reinigen, wer außerhalb deiner Heilreichweite ist, und dein Finisher.
+- **Zielwarnung**: ein Symbol am Fadenkreuz, solange einer der von dir gewählten Alarme zutrifft. Für einen Tank ist das ein Gegner, den niemand verspottet hat. Ein Gegner, den ein anderer Tank verspottet hat, zeigt nichts.
+- **Kampfwarnung**: ein großes Wort in der Bildschirmmitte: die eigenen Kampftipps des Spiels (Blocken, Ausweichen, Unterbrechen, Befreien) oder einer der Alarme. Die Tipps brauchen die Einstellung des Spiels: Einstellungen > Kampf > **Aktive Kampftipps** auf **Immer**.
+- **Was du aufrechterhältst**: eine Zeile für alles auf deinen Leisten, das anhält, mit den verbleibenden Sekunden. Heilung über Zeit, Gruppen-Verbesserungen, Beeinträchtigungen auf dem Boss, Set-Effekte, die Synergien, die du gibst und nimmst, und vier Überheilungs-Tracker (Ink-Scribe's Verve, Spell Power Cure, Maligalig's Maelstrom, Enlivening Overflow).
+- **Beeinträchtigungen auf Gegnern**: der Boss und dein aktuelles Ziel, mit den verbleibenden Sekunden jeder Major- und Minor-Beeinträchtigung und deiner eigenen. Ein rotes „aus“ ist eine Beeinträchtigung von dir, die nicht darauf liegt. Das Spiel verbirgt einige Effekte anderer Spieler, daher zeigen ein paar Zeilen vielleicht nur deine eigenen.
+- **Set-Timer**: eine Zeile für jedes Set, das du trägst und dessen Bonus eine Abklingzeit hat: bereit, oder die Sekunden, bis es wieder auslösen kann. Außerhalb des englischen Spiels lässt sich die Abklingzeit nicht lesen, daher zeigt die Zeile, wie lange das letzte Auslösen her ist.
+- **Gruppen-Verbesserungen**: eine Zeile pro Gruppenmitglied, eine Spalte pro Verbesserung. Eine grüne Zahl kommt von dir, blau von jemand anderem, ein rotes x fehlt, ein graues - ist außerhalb deiner Heilreichweite. **Nur wem etwas fehlt** blendet alle aus, die versorgt sind.
+- **Meter**: deine Resistenzen im Vergleich zum Cap, maximales Leben, kritische Resistenz, Block-Minderung und Blockkosten, wie viel eines Treffers du abfängst, was aus einem 100.000er-Treffer wird, und deine Regeneration. Grün ist am Cap, Gelb und Rot sind verschwendete Punkte.
+- **Ressourcen und Horn**: Magicka, Ausdauer, ultimative Fähigkeit, ob dein Kriegshorn bereit ist, und Major Force auf dir.
+- **Rhythmus**: Fertigkeiten pro Minute, vor wie vielen ein leichter Angriff kam, und der Anteil der Zeit, in der du gewirkt hast, jeweils mit dem Ziel.
+- **Spottliste**: eine Zeile pro Gegner mit der Restzeit seines Spotts, dem Spottzähler und der Immunität. Sie blinkt rot, wenn dein Spott verloren ist, und orange, wenn dein Spott nicht gewirkt hat. Sie kann auch blau blinken, wenn ein anderer Tank den Gegner übernommen hat, die Spotts anderer Tanks zeigen, wie viele Gegner ein Flächenspott jetzt nehmen würde, und einen Ton abspielen, wenn ein Spott noch 5 Sekunden hat.
+- **Deine Tracker**: die Effekte, die du im Reiter Tracker gewählt hast, mit den verbleibenden Sekunden.
 
-## Mit Tank Toolset oder Healer Toolset
+**Wähle, was eine Box zeigt.** In den Einstellungen einer Box ist **Zeilen für Schaden** eine Liste zum Anhaken. Zuerst kommen die Zeilen für deine Rolle, dann die der anderen Rollen. So kann ein Heiler, der auch Schaden macht, DPS in die Battle Box legen, und ein Schadensausteiler, der Adds hält, kann die Spottliste haben.
 
-Jedes Toolset arbeitet allein. Sind zwei oder mehr installiert, sitzt über jedem Toolset-Fenster eine Reihe von Rollenreitern, sodass ein Klick dich vom DPS-Fenster zum Tank- oder Heilerfenster bringt. Daneben steht **Meiner Gruppenrolle folgen**: Ist es an, zeigen sich die Boxen jedes Toolsets nur, solange deine Gruppenrolle diese Rolle ist. Alle lesen den Kampf einmal, über LibFury. Der Reiter Kämpfe zeigt außerdem, was die anderen Toolsets zum selben Kampf gespeichert haben, sodass ein Schadensausteiler, der stirbt, den Todesrückblick des Heilers sieht. Ein Kampf und eine Karte merken sich, welcher Armory-Toolset-Build geladen war.
+**Wann eine Box erscheint.** Jede Box hat dieselben Möglichkeiten: **Nur im Kampf**, nur wenn deine Gruppenrolle Schaden ist, und **Nach einem Kampf**: sofort ausblenden, 1 bis 10 Minuten offen bleiben oder bleiben, bis du sie mit dem kleinen X darüber (oder `/fdps close`) schließt.
+
+**Verschieben und Größe.** Klicke auf **Meine Boxen verschieben** (oder gib `/fdps move` ein), ziehe eine Box, um sie zu verschieben, und ziehe an ihrer Ecke, um die Größe zu ändern. Klicke auf **Fertig** oder drücke Esc. **Positionen zurücksetzen** stellt alle zurück.
+
+**Umriss in der Farbe deiner Rolle.** Ein sanftes Leuchten um deine Boxen: Blau für Tank, Grün für Heiler, Rot für DPS. Du kannst jede Farbe ändern. Es ist aus, bis du es einschaltest.
+
+## Gut zu wissen
+
+- **Ausrüstung vergleichen** im Reiter Aufbau-Check: Speichere deine Werte, wechsle die Ausrüstung und sieh, was gestiegen oder gesunken ist.
+- **Nur Schaden an Bossen zählen** (Einstellungen > Kämpfe): In einem Kampf mit einem Boss zählt jede Zahl nur deinen Schaden an Bossen. Der DPS-Test zählt nur die Prüfungs-Übungspuppe (Target Iron Atronach, Trial, 21 Millionen Leben).
+- Die Einstellungen haben eine Box **Charaktere**: Alle deine Charaktere teilen die Einstellungen, oder dieser Charakter bekommt eigene. Karten bleiben geteilt.
+- Ein Kampf und eine Karte merken sich, welcher Armory-Toolset-Build geladen war.
 
 ## Die zwei Blätter
 
@@ -91,17 +111,18 @@ Wer besteht, bekommt eine **DPS-Qualifikationskarte** mit einem Prüfcode. **Fü
 
 ## In jeder Rolle gleich
 
-Fury's Tank, Healer und DPS Toolset haben dasselbe Fenster, dieselben Reiter, dieselben Namen und dieselben Einstellungen. So weißt du immer, wo du nachsehen musst, egal was du spielst.
-
-- **Battle Box**: deine Zahlen für den laufenden Kampf. Tank: Spott- und Block-Zeit, erlittener Schaden, erhaltene Heilung. Heiler: Heilung pro Sekunde und Überheilung. DPS: Schaden pro Sekunde und Boss-Schaden.
-- **Deine Tracker**: Wähle im Reiter **Tracker** Effekte aus deinem letzten Kampf: auf dir, auf der Gruppe oder auf dem Gegner. Jeder bekommt eine Zeile in einer eigenen Box mit den Restsekunden, und wie lange er aktiv war, steht im Reiter **Kämpfe**. Bis zu 12 pro Rolle. Du kannst die Liste einer anderen Rolle kopieren.
+Furys Tank, Healer und DPS Toolset haben dasselbe Fenster, dieselben Reiter, dieselben Boxen, dieselben Namen, dieselben Einstellungen und dieselben fünf Tasten. So weißt du immer, wo du hinschauen musst, egal was du spielst.
 
 Wenn zwei oder mehr der drei installiert sind:
 
 - Jedes Toolset zeigt seine Boxen nur, solange du seine Rolle spielst. **Meiner Gruppenrolle folgen** schaltet das ab.
+- Eine Reihe von Rollen-Reitern (Tank, Heiler, DPS) sitzt über dem Fenster und wechselt zwischen ihnen.
 - `/frole` öffnet das Toolset der Rolle, die du gewählt hast. Die anderen Wörter gehen auch: `/frole fights`, `/frole setup` und so weiter.
-- **Alle Rollen-Toolsets** ist die erste Box auf der Einstellungsseite. Jede gemeinsame Box und jeder gemeinsame Schalter hat dort eine Liste: Hake Tank, Heiler oder DPS an.
-- **Gleiche Positionen in diesen Rollen**: Die Boxen, die jede Rolle hat, stehen in den angehakten Rollen am selben Platz. Verschiebst du eine, verschiebt sie sich auch in den anderen.
+- In den Einstellungen einer Box wählt **Anzeigen bei** die Rollen, in denen sie an ist, und für jede Rolle gibt es eine Liste **Zeilen für**.
+- **Alle Rollen-Toolsets** ist die erste Box auf der Einstellungsseite. Sie enthält alle gemeinsamen Boxen und Schalter an einem Ort.
+- **Gleiche Positionen in diesen Rollen**: Eine Box hat in den angehakten Rollen denselben Platz und dieselbe Größe. Verschiebst du eine, verschiebt sie sich auch in den anderen.
+- Jeder Reiter **Kämpfe** zeigt auch, was die anderen zum selben Kampf gespeichert haben. Mit **Teile eines Kampfes** kannst du die Teile der anderen Rollen zu deinen hinzufügen, zum Beispiel die DPS-Blätter bei einem Heiler.
+- Tracker lassen sich von einer anderen Rolle kopieren. Karten, die in mehr als einer Rolle verdient wurden, teilen sich einen Prüfcode.
 
 ## Befehle
 
@@ -112,14 +133,16 @@ Wenn zwei oder mehr der drei installiert sind:
 - `/fdps close`: räumt die Boxen weg, die nach einem Kampf offen bleiben
 - `/fdps settings`: die Einstellungsseite
 - `/fdps fights`: gespeicherte Kämpfe
+- `/fdps overview`, `/fdps setup`, `/fdps trackers`, `/fdps learn`: die anderen Reiter
+- `/frole`: das Toolset der Rolle, die du gewählt hast
 - `/fdps test`: der DPS-Test
-- `/fdps card`: deine neueste Karte
+- `/fdps card`: deine neueste Karte, `/fdps cards`: alle deine Karten
 - `/fdps verify CODE @account`: eine Karte prüfen
 - `/fdps move`: die Boxen verschieben
 - `/fdps skills`: was das Addon von deinen Leisten gelesen hat
 - `/fdps help`: diese Liste
 
-Tasten für das Fenster, das Verschieben der Boxen und den Test findest du unter Steuerung > Tastenbelegung > Fury's DPS Toolset.
+Tasten für das Fenster, die Seite dazu, was jeder Teil macht, Meine Boxen verschieben, den Test und das Wegräumen der Boxen findest du unter Steuerung > Fury's Addons > Fury's DPS Toolset.
 
 ## Sprachen
 
