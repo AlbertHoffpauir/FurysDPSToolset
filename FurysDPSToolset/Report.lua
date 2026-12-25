@@ -201,6 +201,11 @@ function R.Head(rec)
         string.format(GetString(SI_FURYSDPSTOOLSET_N_DPS), T.Num(zo_round(rec.dps))), T.DateTime(rec.time))
 end
 
+-- The name of a row in "Fired by themselves".
+function R.ProcName(p)
+    return string.format(GetString(p.set and SI_FURYSDPSTOOLSET_SET_ROW or SI_FURYSDPSTOOLSET_STATUS_ROW), p.name)
+end
+
 -- Copy as text: tabs between columns, one line per row.
 local function Row(...) return table.concat({ ... }, "\t") end
 
@@ -229,6 +234,7 @@ function R.Text(rec)
     for _, e in ipairs(rec.ench or {}) do
         Put(string.format(GetString(SI_FURYSDPSTOOLSET_ENCHANT_ROW), e.bar, e.name), e.n .. " / " .. e.could)
     end
+    for _, p in ipairs(rec.procs or {}) do Put(R.ProcName(p), p.could and p.n .. " / " .. p.could or p.n) end
     out[#out + 1] = ""
     Put(GetString(SI_FURYSDPSTOOLSET_ACTIVE_TIME), DT.Clock(rec.ms))
     Put(GetString(SI_LIBFURY_DAMAGE), T.Num(rec.dmg))

@@ -1,5 +1,13 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.25.01
+- **Fired by themselves** (Sheet 2 and Copy as text) now lists your sets and status effects too, not only weapon enchants. A set with a cooldown in its text also shows how often it could have fired.
+- The Poisoned status effect is no longer counted or marked as a weapon enchant.
+- **Finisher**: found in every game language, and a heal or shield for someone under half health is no longer taken for one. That line, the alert and the test go by the right skill now.
+- **Compare gear**: penetration past the enemy's armor no longer turns green.
+- Sheet 2 grows when its lists are long, so the last rows no longer slide under the buttons.
+- Size: the set and status effect counts are new.
+
 ## 2026.12.24.05
 - Tidier code, nothing you see changes: long lines are wrapped.
 

@@ -8,6 +8,7 @@ DT.Sheets = SH
 local NAME = "FurysDPSToolset_Sheet"
 local W, H = 1040, 820
 local ROW = 20
+local BUTTONS_H = 56    -- the row of buttons under the numbers
 local HELP = " |t16:16:/esoui/art/miscellaneous/help_icon.dds|t"
 local WEAVE_WARN, WEAVE_BAD = 200, 300
 local MISS_WARN, MISS_BAD = 3, 8
@@ -267,14 +268,16 @@ local function FillTwo()
         b.Row({ GetString(SI_FURYSDPSTOOLSET_OVER_ARMOR), T.Num(math.max(0, zo_round(rec.pen.avg - armor))), Pct(rec.pen.overShare) },
             { [2] = rec.pen.avg > armor + 1500 and "warn" or nil })
     end
-    if #(rec.ench or {}) > 0 then
-        b.Title(GetString(SI_FURYSDPSTOOLSET_FIRED), GetString(SI_FURYSDPSTOOLSET_NOTE_ENCHANT))
+    local enchants, procs = rec.ench or {}, rec.procs or {}
+    if #enchants + #procs > 0 then
+        b.Title(GetString(SI_FURYSDPSTOOLSET_FIRED), GetString(SI_FURYSDPSTOOLSET_NOTE_FIRED))
         b.Cols({ { 170 }, { 60, true }, { 74, true } })
         b.Row({ "", GetString(SI_FURYSDPSTOOLSET_FIRED_N), GetString(SI_FURYSDPSTOOLSET_COULD_HAVE) }, nil, nil, true)
-        for _, e in ipairs(rec.ench) do
+        for _, e in ipairs(enchants) do
             b.Row({ string.format(GetString(SI_FURYSDPSTOOLSET_ENCHANT_ROW), e.bar, e.name), e.n, e.poison and "·" or e.could },
                 { [2] = (e.poison or e.n < e.could * 0.6) and "warn" or nil })
         end
+        for _, p in ipairs(procs) do b.Row({ DT.Report.ProcName(p), p.n, p.could or "·" }) end
     end
     b.Done()
 
@@ -291,7 +294,8 @@ local function FillTwo()
     Effects(GetString(SI_LIBFURY_BOX_DEBUFFS), rec.debuffs, false)
     c.Done()
 
-    wide.Reset(88 + math.max(a.y, b.y, c.y) + 6)
+    wide.top = 88 + math.max(a.y, b.y, c.y) + 6
+    wide.Reset(wide.top)
     wide.Title(GetString(SI_FURYSDPSTOOLSET_DAMAGE_BY_SKILL), GetString(SI_FURYSDPSTOOLSET_NOTE_BY_SKILL))
     wide.Cols({ { 330 }, { 90, true }, { 120, true }, { 150, true }, { 90, true }, { 100, true } })
     wide.Row({ GetString(SI_FURYSDPSTOOLSET_COL_SKILL), GetString(SI_LIBFURY_SHARE), "DPS", GetString(SI_LIBFURY_DAMAGE),
@@ -324,7 +328,7 @@ local NOTES = {
       { SI_FURYSDPSTOOLSET_RESOURCES_EACH_SECOND, SI_FURYSDPSTOOLSET_NOTE_RESOURCES },
           { SI_LIBFURY_YOUR_STATS, SI_FURYSDPSTOOLSET_NOTE_STATS },
       { SI_FURYSDPSTOOLSET_PENETRATION, SI_FURYSDPSTOOLSET_NOTE_PEN }, { SI_FURYSDPSTOOLSET_CRITICAL_DAMAGE, SI_FURYSDPSTOOLSET_NOTE_CRIT },
-      { SI_FURYSDPSTOOLSET_FIRED, SI_FURYSDPSTOOLSET_NOTE_ENCHANT }, { SI_FURYSDPSTOOLSET_BUFFS_ON_YOU, SI_FURYSDPSTOOLSET_NOTE_BUFFS },
+      { SI_FURYSDPSTOOLSET_FIRED, SI_FURYSDPSTOOLSET_NOTE_FIRED }, { SI_FURYSDPSTOOLSET_BUFFS_ON_YOU, SI_FURYSDPSTOOLSET_NOTE_BUFFS },
       { SI_FURYSDPSTOOLSET_DAMAGE_BY_SKILL, SI_FURYSDPSTOOLSET_NOTE_BY_SKILL } },
 }
 -- "What this run says" as lines: the fixes, worst first.
@@ -354,6 +358,8 @@ local function Fill()
     win.head:SetText(DT.Report.Head(rec) .. (rec.code and (" · " .. rec.code) or ""))
     win.other:SetText(GetString(page == 1 and SI_FURYSDPSTOOLSET_SHEET_2_SHORT or SI_FURYSDPSTOOLSET_SHEET_1_SHORT))
     if page == 1 then FillOne() else FillTwo() end
+    local wide = panels.wide
+    win:SetHeight(page == 1 and H or math.max(H, wide.top + wide.y + BUTTONS_H))
 end
 
 local function Build()
