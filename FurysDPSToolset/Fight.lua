@@ -95,11 +95,13 @@ local function OnSlotUsed(slot)
             F.heavies = F.heavies + 1
         end
         F.weaponSince = true
-        return
     end
-    if slot < LibFury.FIRST_SKILL_SLOT or slot > LibFury.ULT_SLOT then return end
-    local id = LibFury.Loadout.Slot(slot, bar)
-    if not id or id == 0 then return end
+end
+
+-- A skill of yours that went off
+local function OnCast(slot, bar, id)
+    if not F then return end
+    local now = GetFrameTimeMilliseconds()
     local sk = F.sk
     local info = DT.Skills.Info(sk, id, slot)
     -- the dead time since the skill before this one
@@ -618,6 +620,7 @@ end
 local FEEDS = {
     fight = OnFight,
     slotUsed = OnSlotUsed,
+    cast = OnCast,
     statusGiven = OnStatus,
     playerDamage = function(...) OnDamage(false, ...) end,
     petDamage = function(...) OnDamage(true, ...) end,

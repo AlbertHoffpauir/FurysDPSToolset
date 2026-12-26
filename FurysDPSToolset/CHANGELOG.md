@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.25.04
+- **Skills count when they go off,** not with every press. Pressing a skill again while it waited for the one before it added casts. Skills a minute, missed light attacks, time between skills, early recasts and what you keep up now go by real casts.
+- Fights and cards saved before this version keep their old numbers.
+
 ## 2026.12.25.03
 - The title bar, new test cards and saved fights show the right version again. They said 2026.12.24.05.
 
