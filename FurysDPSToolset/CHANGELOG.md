@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.26.01
+- **The numbers stop when the boss dies.** Adds that keep you in combat after that are no longer part of the boss's fight: not its length, not your damage, casts or uptimes. When the boss comes back or another boss joins, the same fight goes on. Needs LibFury 2026.12.26.06 or newer; with an older one everything counts as before.
+- Fights saved before this version keep their old numbers.
+
 ## 2026.12.25.04
 - **Skills count when they go off,** not with every press. Pressing a skill again while it waited for the one before it added casts. Skills a minute, missed light attacks, time between skills, early recasts and what you keep up now go by real casts.
 - Fights and cards saved before this version keep their old numbers.

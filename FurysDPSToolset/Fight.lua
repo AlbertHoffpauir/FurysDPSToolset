@@ -28,6 +28,7 @@ local IS_CRIT_STAT = { [STAT_CRITICAL_STRIKE] = true, [STAT_SPELL_CRITICAL] = tr
 
 local listening = false
 local F             -- the fight now (nil out of a fight)
+local waiting       -- the fight while its bosses are dead and adds keep you in combat
 local last          -- the last finished fight's record (not saved)
 local endListeners = {}
 local breachNames, statusNames
@@ -603,6 +604,7 @@ local Loop = LibFury.Fight.Every(TICK, Tick)
 
 -- Listening: only while a part needs the fight.
 local function OnFight(what, startMs, endMs)
+    F, waiting = F or waiting, nil
     if what == "start" then
         NewFight(startMs)
         Loop(true)
@@ -617,8 +619,19 @@ local function OnFight(what, startMs, endMs)
     end
 end
 
+-- The last boss died, or one came back: until then nothing is counted (every reader above needs F).
+local function OnBreak(out, _, byBoss)
+    if not byBoss then return end
+    if out then
+        F, waiting = nil, F
+    else
+        F, waiting = F or waiting, nil
+    end
+end
+
 local FEEDS = {
     fight = OnFight,
+    fightBreak = OnBreak,
     slotUsed = OnSlotUsed,
     cast = OnCast,
     statusGiven = OnStatus,
@@ -642,7 +655,7 @@ function FI.Refresh()
     end
     if not need then
         Loop(false)
-        F = nil
+        F, waiting = nil, nil
     end
 end
 
