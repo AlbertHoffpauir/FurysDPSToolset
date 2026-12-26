@@ -14,6 +14,8 @@ On donne aux nouveaux joueurs de dégâts deux feuilles de chiffres en leur disa
 
 Il ne vous dit jamais quelle compétence ou quel ensemble utiliser. Il montre ce que vous avez fait avec vos propres barres. La façon d'y arriver, c'est vous qui la choisissez.
 
+**Vidéo tutoriel :** voyez comment tout fonctionne dans ma vidéo. [La regarder sur YouTube](https://youtube.com/live/m20mnkrKvmY) (en anglais).
+
 ## Ce qu'il vous faut
 
 Il vous faut ces bibliothèques gratuites. Dans Minion, cherchez chacune et installez-la.

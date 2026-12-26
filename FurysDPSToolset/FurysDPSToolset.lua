@@ -7,7 +7,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.26.01"
+DT.version = "2026.12.26.02"
 
 DT.defaults = {
     welcomed = false,
@@ -73,6 +73,7 @@ end
 -- the same in Fury's Tank, Healer and DPS Toolset: LibFury.Roles.Toolset adds them to DT.
 LibFury.Roles.Toolset(DT, {
     key = "dps", role = LFG_ROLE_DPS, short = "DPS Toolset",
+    video = "https://youtube.com/live/m20mnkrKvmY",   -- the intro video in Start here
     slash = "/fdps", longSlash = "/furydps", saved = "FurysDPSToolset_SV", cards = "cards",
     only = "DpsOnly", test = SI_FURYSDPSTOOLSET_DPS_TEST, testTip = SI_FURYSDPSTOOLSET_DPS_TEST_TIP,
     fightsTip = SI_FURYSDPSTOOLSET_FIGHTS_TIP,

@@ -14,6 +14,8 @@ Neue Schadensausteiler bekommen zwei Blätter voller Zahlen in die Hand und soll
 
 Es sagt dir nie, welche Fähigkeit oder welches Set du nutzen sollst. Es zeigt, was du mit deinen eigenen Leisten gemacht hast. Wie du ans Ziel kommst, entscheidest du.
 
+**Video-Anleitung:** Sieh in meinem Video, wie alles funktioniert. [Auf YouTube ansehen](https://youtube.com/live/m20mnkrKvmY) (Englisch).
+
 ## Was du brauchst
 
 Du brauchst diese kostenlosen Bibliotheken. Suche in Minion nach jeder einzelnen und installiere sie.

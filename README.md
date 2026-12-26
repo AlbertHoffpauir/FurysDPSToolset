@@ -12,6 +12,8 @@ New damage dealers get handed two sheets of numbers and are told to work on them
 
 It never tells you which skill or set to use. It shows what you did with your own bars. How you get there is your call.
 
+**Video tutorial:** see how everything works in my video. [Watch it on YouTube](https://youtube.com/live/m20mnkrKvmY).
+
 ## What you need
 
 You need these free libraries. In Minion, search for each one and install it.

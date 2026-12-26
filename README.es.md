@@ -14,6 +14,8 @@ A los nuevos jugadores de daño les dan dos hojas de números y les dicen que tr
 
 Nunca te dice qué habilidad o conjunto usar. Muestra lo que hiciste con tus propias barras. Cómo llegar es decisión tuya.
 
+**Tutorial en vídeo:** mira cómo funciona todo en mi vídeo. [Verlo en YouTube](https://youtube.com/live/m20mnkrKvmY) (en inglés).
+
 ## Lo que necesitas
 
 Necesitas estas bibliotecas gratuitas. En Minion, busca cada una e instálala.
