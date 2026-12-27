@@ -10,6 +10,7 @@ local W, H = 1040, 820
 local ROW = 20
 local BUTTONS_H = 56    -- the row of buttons under the numbers
 local HELP = " |t16:16:/esoui/art/miscellaneous/help_icon.dds|t"
+local FIRST_MIN = 120   -- the names column never gets narrower than this
 local WEAVE_WARN, WEAVE_BAD = 200, 300
 local MISS_WARN, MISS_BAD = 3, 8
 
@@ -56,6 +57,58 @@ local function Striped(p, key)
     return p
 end
 
+-- The hover of a cell: the whole text when it is cut off, then the cell's own tip.
+local function CellTip(label)
+    return function()
+        local whole = label:WasTruncated() and label.whole or nil
+        if whole and label.tip then return whole .. "\n\n" .. label.tip end
+        return whole or label.tip
+    end
+end
+
+-- A new one-line cell: cut with "..." when its column is too narrow, whole on hover.
+local function NewCell(name, host, T)
+    local label = WINDOW_MANAGER:CreateControl(name, host, CT_LABEL)
+    label:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
+    label:SetMaxLineCount(1)
+    label:SetMouseEnabled(true)
+    T.Tip(label, CellTip(label))
+    return label
+end
+
+-- A cell's colour: headings blue, else by its look ("bad", "warn", "good", "sub").
+local function Color(T, look, head)
+    return head and T.BLUE or (look == "bad" and T.BAD) or (look == "warn" and T.WARN)
+        or (look == "good" and T.GOOD) or (look == "sub" and T.SUB) or T.TEXT
+end
+
+-- A heading row sets the widths for the rows under it: a column grows to show its heading whole,
+-- and the first column (names, cut with "..." and whole on hover) gives up that room.
+local function Fit(cols, made)
+    local fit, spare = {}, 0
+    for i, col in ipairs(cols) do
+        local need = made[i] and i > 1 and zo_ceil(made[i]:GetTextWidth()) or 0
+        fit[i] = zo_max(col[1], need)
+        spare = spare + fit[i] - col[1]
+    end
+    fit[1] = zo_max(FIRST_MIN, fit[1] - spare)
+    return fit
+end
+
+-- Puts a row's cells side by side at the panel's current line.
+local function Place(p, made)
+    local cx = 0
+    for i, col in ipairs(p.cols) do
+        local cw = p.fit and p.fit[i] or col[1]
+        if made[i] then
+            made[i]:SetWidth(cw)
+            made[i]:ClearAnchors()
+            made[i]:SetAnchor(TOPLEFT, p.host, TOPLEFT, cx, p.y)
+        end
+        cx = cx + cw + 8
+    end
+end
+
 -- A panel: rows of cells in columns, titles, and wrapped lines, flowing down.
 local function NewPanel(key, x, w)
     local T = DT.Theme
@@ -64,15 +117,14 @@ local function NewPanel(key, x, w)
     host:SetDimensions(w, 10)
     p.host, p.x = host, x
 
-    local function Cell(text, cx, cw, right, color, font, tip)
+    local function Cell(text, cx, cw, right, color, font, tip, plain)
         p.n = p.n + 1
         local label = p.cells[p.n]
         if not label then
-            label = WINDOW_MANAGER:CreateControl(NAME .. key .. "C" .. p.n, host, CT_LABEL)
-            label:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
-            label:SetMaxLineCount(1)
+            label = NewCell(NAME .. key .. "C" .. p.n, host, T)
             p.cells[p.n] = label
         end
+        label.whole, label.tip = plain or text, tip
         label:SetFont(T.Font(font or LibFury.FONT_16))
         label:SetDimensions(cw, ROW)
         label:SetHorizontalAlignment(right and TEXT_ALIGN_RIGHT or TEXT_ALIGN_LEFT)
@@ -81,8 +133,6 @@ local function NewPanel(key, x, w)
         label:ClearAnchors()
         label:SetAnchor(TOPLEFT, host, TOPLEFT, cx, p.y)
         label:SetHidden(false)
-        label:SetMouseEnabled(tip ~= nil)
-        if tip then T.Tip(label, tip) end
         return label
     end
 
@@ -92,27 +142,26 @@ local function NewPanel(key, x, w)
         host:SetAnchor(TOPLEFT, win, TOPLEFT, p.x, y)
     end
     -- cols: { { width, right-aligned }, ... }
-    function p.Cols(cols) p.cols = cols end
+    function p.Cols(cols) p.cols, p.fit = cols, nil end
     -- cells: one text per column (nil leaves it empty); looks: column -> "bad", "warn", "good", "sub";
     -- tips: column -> tip (the cell then shows a ?)
     function p.Row(cells, looks, tips, head)
-        local cx = 0
+        local made = {}
         for i, col in ipairs(p.cols) do
-            local text = cells[i]
-            if text ~= nil then
-                local look = looks and looks[i]
-                local color = head and T.BLUE or (look == "bad" and T.BAD) or (look == "warn" and T.WARN)
-                    or (look == "good" and T.GOOD) or (look == "sub" and T.SUB) or T.TEXT
+            local text = cells[i] ~= nil and tostring(cells[i])
+            if text then
                 local tip = tips and tips[i]
-                Cell(tostring(text) .. (tip and HELP or ""), cx, col[1], col[2], color, nil, tip)
+                local color = Color(T, looks and looks[i], head)
+                made[i] = Cell(text .. (tip and HELP or ""), 0, head and 0 or col[1], col[2], color, nil, tip, text)
             end
-            cx = cx + col[1] + 8
         end
+        if head then p.fit = Fit(p.cols, made) end
+        Place(p, made)
         p.y = p.y + ROW + 2
     end
     function p.Title(text, tip, color)
         p.y = p.y + (p.y > 0 and 8 or 0)
-        Cell(text .. (tip and HELP or ""), 0, w, false, color or T.BLUE, LibFury.FONT_18, tip)
+        Cell(text .. (tip and HELP or ""), 0, w, false, color or T.BLUE, LibFury.FONT_18, tip, text)
         p.y = p.y + ROW + 6
     end
     function p.Big(text, sub)

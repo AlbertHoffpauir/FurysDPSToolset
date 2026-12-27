@@ -1,5 +1,11 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.27.05
+- The skill that starts a fight now counts. A skill pressed just before combat began (your opener) was left out of the skill counts, the charges lines and the fight sheet. It is not held against you as a missed weave. Needs LibFury 2026.12.27.06 or newer.
+- Fixed: **What to fix** listed "casting 90%, aim 90%" as a fault. A share that rounds to the aim now meets it.
+- Fixed: with two weapon enchants on one bar (dual wield), **What to fix** named both lines only by the bar. Each line now names its enchant.
+- Fight sheet: a column is now as wide as its heading in every language, and a name that is cut off with "..." shows whole when you hover over it.
+
 ## 2026.12.27.04
 - A cast the game stopped before it went off (a stagger, a stun, an interrupt) is no longer counted as a skill. The fight sheet shows these on their own line, "Skills interrupted", and its hover text names the skills. Needs LibFury 2026.12.27.05 or newer.
 
