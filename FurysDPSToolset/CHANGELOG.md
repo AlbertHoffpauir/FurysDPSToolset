@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.27.03
+- Fixed: the "Explain" button on the fight sheet gave an error instead of opening its window.
+
 ## 2026.12.27.02
 - The two fight sheets (Skill timings, Damage and stats) now have every second row shaded, so a skill's name is easy to follow across to its numbers.
 

@@ -370,7 +370,8 @@ function SH.FixLines(L, record) LibFury.Roles.FixLines(L, DT.Report.Fixes(record
 
 local function Explain()
     if not explainWin then
-        explainWin = DT.NewWindow(NAME .. "Explain", 620, 720, GetString(SI_FURYSDPSTOOLSET_EXPLAIN), 20)
+        -- "ExplainWindow": the button that opens it is NAME .. "Explain", and the game refuses a second control of one name
+        explainWin = DT.NewWindow(NAME .. "ExplainWindow", 620, 720, GetString(SI_FURYSDPSTOOLSET_EXPLAIN), 20)
         DT.Theme.KeepSize(explainWin, { sides = "height" })
     end
     local L = DT.Lines(explainWin)
