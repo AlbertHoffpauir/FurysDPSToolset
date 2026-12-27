@@ -99,8 +99,9 @@ local function OnSlotUsed(slot)
     end
 end
 
--- A skill of yours that went off
-local function OnCast(slot, bar, id)
+-- A skill of yours that went off. pressedAt = set for the cast that started the fight (LibFury tells it right after
+-- the fight's start): it went off back then, and no light attack could come before it.
+local function OnCast(slot, bar, id, _, pressedAt)
     if not F then return end
     local now = GetFrameTimeMilliseconds()
     local sk = F.sk
@@ -130,7 +131,7 @@ local function OnCast(slot, bar, id)
             local la = F.la[F.lightBar]
             la.waitMs, la.waitN = la.waitMs + (now - F.lightAt), la.waitN + 1
         end
-    else
+    elseif not pressedAt then
         e.miss = e.miss + 1
         F.misses = F.misses + 1
         if F.castBar and F.castBar ~= bar then F.swapMisses = F.swapMisses + 1 end
@@ -138,7 +139,7 @@ local function OnCast(slot, bar, id)
     F.weaponSince = false
     F.firstCast = F.firstCast or now
     F.casts, F.castAt, F.castBar, F.prev = F.casts + 1, now, bar, e
-    F.readyAt = now + (info.busyMs or 1000)
+    F.readyAt = (pressedAt or now) + (info.busyMs or 1000)
     -- what you keep up
     local k = F.keep[info.name]
     if k then

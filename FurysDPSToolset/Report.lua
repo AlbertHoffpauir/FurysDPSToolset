@@ -16,6 +16,8 @@ local CRIT_CAP = 125
 local function Pct(share) return DT.Pct(share) end
 local function Sec(ms) return DT.Sec(ms) end
 local function S1(ms) return DT.Theme.Fmt("%.1f", (ms or 0) / 1000) end
+-- A share meets its aim when the percent shown does: 89.6% reads "90%", and 90% of 90% is no fault.
+local function Meets(share, aim) return zo_round(share * 100) >= zo_round(aim * 100) end
 
 -- What you wore and ran, kept with the record for Sheet 1.
 function R.Snapshot()
@@ -36,7 +38,7 @@ function R.Lines(rec)
         Add("light", rec.casts > 0 and rec.misses <= rec.casts * (1 - AIM.light),
             string.format(GetString(SI_FURYSDPSTOOLSET_LINE_LIGHT), rec.misses, rec.casts, Sec(rec.weave)))
     end
-    Add("casting", rec.casting >= AIM.casting,
+    Add("casting", Meets(rec.casting, AIM.casting),
         string.format(GetString(SI_FURYSDPSTOOLSET_LINE_CASTING), Pct(rec.casting), Sec(rec.longGap)))
     if #rec.keep > 0 then
         local good = 0
@@ -72,7 +74,7 @@ function R.Level(rec, killed)
     end
     local need = math.max(1, math.min(AIM.lines, #lines - 2))
     local tier = 0
-    if killed and rec.dps >= AIM.dps[1] and rec.casting >= AIM.castingBasic then
+    if killed and rec.dps >= AIM.dps[1] and Meets(rec.casting, AIM.castingBasic) then
         tier = 1
         if rec.dps >= AIM.dps[2] and ok >= need then
             tier = 2
@@ -100,9 +102,9 @@ function R.Fixes(rec)
     end
     -- time casting
     local castDetail = string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING_DETAIL), S1(rec.lostMs), rec.breaks, Sec(rec.longGap))
-    if rec.casting < AIM.castingBasic then
+    if not Meets(rec.casting, AIM.castingBasic) then
         Add("bad", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING), Pct(rec.casting), Pct(AIM.casting)), castDetail)
-    elseif rec.casting < AIM.casting then
+    elseif not Meets(rec.casting, AIM.casting) then
         Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING), Pct(rec.casting), Pct(AIM.casting)), castDetail)
     else
         Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING_GOOD), Pct(rec.casting)),
@@ -174,12 +176,16 @@ function R.Fixes(rec)
     end
     LibFury.Roles.Charges.Fixes(Add, T, rec.charges, "dps")
     -- weapon enchants
+    -- two weapons on one bar (dual wield): each line names its enchant, so the two can be told apart
+    local onBar = {}
+    for _, e in ipairs(rec.ench or {}) do onBar[e.bar] = (onBar[e.bar] or 0) + 1 end
     for _, e in ipairs(rec.ench or {}) do
+        local which = onBar[e.bar] > 1 and (" (" .. e.name .. ")") or ""
         if e.poison then
-            Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_POISON), e.bar),
+            Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_POISON), e.bar) .. which,
                 string.format(GetString(SI_FURYSDPSTOOLSET_FIX_POISON_DETAIL), e.name))
         elseif e.could >= 5 and e.n < e.could * 0.6 then
-            Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_ENCHANT), e.bar, e.n, e.could),
+            Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_ENCHANT), e.bar, e.n, e.could) .. which,
                 GetString(SI_FURYSDPSTOOLSET_FIX_ENCHANT_DETAIL))
         end
     end
