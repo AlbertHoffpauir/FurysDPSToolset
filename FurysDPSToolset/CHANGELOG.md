@@ -1,5 +1,10 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.27.01
+- **What to fix** now covers charges: how often Fatecarver, Tentacular Dread or Molten Whip went off below full Crux or Seething Fury, with how many each time and about how much damage that cost. Also Bound Armaments and Grim Focus: charges that ran out, and time spent full. Only shows when one of these skills is on your bars.
+- **What you keep up** has a new line, **Charges** ("Crux 2 / 3"). It starts unticked.
+- Needs LibFury 2026.12.27.01.
+
 ## 2026.12.26.02
 - **Watch the intro video** is on the first and the last step of Start here. It opens the video in your browser, and the game asks first.
 

@@ -172,6 +172,7 @@ function R.Fixes(rec)
     else
         Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_LINE_RESOURCES), Pct(rec.low)), GetString(SI_LIBFURY_NOTHING_TO_FIX))
     end
+    LibFury.Roles.Charges.Fixes(Add, T, rec.charges, "dps")
     -- weapon enchants
     for _, e in ipairs(rec.ench or {}) do
         if e.poison then
