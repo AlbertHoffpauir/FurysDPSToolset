@@ -8,7 +8,7 @@
 
 **Tus ataques ligeros, tus pausas, lo que se cayó y qué corregir. En palabras sencillas.**
 
-> **Prueba alfa.** Este addon sigue en desarrollo. Necesita opiniones reales de jugadores de daño para afinarse.
+> **Prueba beta.** Este addon sigue en desarrollo. Necesita opiniones reales de jugadores de daño para afinarse.
 
 A los nuevos jugadores de daño les dan dos hojas de números y les dicen que trabajen en ellas. Nadie explica qué significan los números. Este addon registra lo mismo, muestra las mismas dos hojas, explica cada encabezado y luego te dice qué corregir, lo peor primero.
 

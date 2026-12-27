@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.27.07
+- DPS Toolset is now in beta. It is still being worked on, and feedback from damage dealers is still welcome in the comments.
+
 ## 2026.12.27.06
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
 

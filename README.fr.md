@@ -8,7 +8,7 @@
 
 **Vos attaques légères, vos pauses, ce qui est tombé et quoi corriger. En mots simples.**
 
-> **Test alpha.** Cet addon est encore en développement. Il a besoin de vrais retours de joueurs de dégâts pour mûrir.
+> **Test bêta.** Cet addon est encore en développement. Il a besoin de vrais retours de joueurs de dégâts pour mûrir.
 
 On donne aux nouveaux joueurs de dégâts deux feuilles de chiffres en leur disant de les travailler. Personne ne dit ce que ces chiffres veulent dire. Cet addon enregistre les mêmes choses, montre les mêmes deux feuilles, explique chaque titre, puis vous dit quoi corriger, le pire d'abord.
 

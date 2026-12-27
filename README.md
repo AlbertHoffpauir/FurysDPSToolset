@@ -6,7 +6,7 @@
 
 **Your light attacks, your pauses, what dropped, and what to fix. In plain words.**
 
-> **Alpha test.** This addon is still under development. It needs real feedback from damage dealers to firm it up.
+> **Beta test.** This addon is still under development. It needs real feedback from damage dealers to firm it up.
 
 New damage dealers get handed two sheets of numbers and are told to work on them. Nobody says what the numbers mean. This addon records the same things, shows the same two sheets, explains every heading on them, and then tells you what to fix, worst first.
 

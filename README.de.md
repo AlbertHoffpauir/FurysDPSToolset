@@ -8,7 +8,7 @@
 
 **Deine leichten Angriffe, deine Pausen, was ausgelaufen ist und was zu verbessern ist. In einfachen Worten.**
 
-> **Alphatest.** Dieses Addon ist noch in Entwicklung. Es braucht echte Rückmeldungen von Schadensausteilern, um ausgereift zu werden.
+> **Betatest.** Dieses Addon ist noch in Entwicklung. Es braucht echte Rückmeldungen von Schadensausteilern, um ausgereift zu werden.
 
 Neue Schadensausteiler bekommen zwei Blätter voller Zahlen in die Hand und sollen daran arbeiten. Niemand sagt, was die Zahlen bedeuten. Dieses Addon zeichnet dieselben Dinge auf, zeigt dieselben zwei Blätter, erklärt jede Überschrift darauf und sagt dir dann, was zu verbessern ist, das Schlimmste zuerst.
 
