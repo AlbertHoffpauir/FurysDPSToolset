@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.27.06
+- Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
+
 ## 2026.12.27.05
 - The skill that starts a fight now counts. A skill pressed just before combat began (your opener) was left out of the skill counts, the charges lines and the fight sheet. It is not held against you as a missed weave. Needs LibFury 2026.12.27.06 or newer.
 - Fixed: **What to fix** listed "casting 90%, aim 90%" as a fault. A share that rounds to the aim now meets it.

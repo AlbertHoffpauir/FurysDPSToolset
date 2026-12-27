@@ -84,12 +84,8 @@ function R.Level(rec, killed)
     return tier, ok, #lines, need, lines
 end
 
--- What to fix, worst first.
-function R.Fixes(rec)
-    local T = DT.Theme
-    local fixes = {}
-    local function Add(level, title, detail) fixes[#fixes + 1] = { level = level, title = title, detail = detail } end
-    -- light attacks
+-- What to fix, one job each: Add(level, title, detail) puts a line on the list.
+local function FixLight(Add, rec)
     if not rec.heavyBuild and rec.casts > 0 then
         local detail = string.format(GetString(SI_FURYSDPSTOOLSET_FIX_LIGHT_DETAIL), rec.swapMisses, rec.misses, Sec(rec.weave))
         if rec.misses > rec.casts * (1 - AIM.light) then
@@ -100,7 +96,10 @@ function R.Fixes(rec)
             Add("good", GetString(SI_FURYSDPSTOOLSET_FIX_LIGHT_GOOD), GetString(SI_LIBFURY_NOTHING_TO_FIX))
         end
     end
-    -- time casting
+end
+
+-- Time casting
+local function FixCasting(Add, rec)
     local castDetail = string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING_DETAIL), S1(rec.lostMs), rec.breaks, Sec(rec.longGap))
     if not Meets(rec.casting, AIM.castingBasic) then
         Add("bad", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING), Pct(rec.casting), Pct(AIM.casting)), castDetail)
@@ -110,7 +109,10 @@ function R.Fixes(rec)
         Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CASTING_GOOD), Pct(rec.casting)),
             GetString(SI_LIBFURY_NOTHING_TO_FIX))
     end
-    -- the back bar is where the time goes
+end
+
+-- The back bar is where the time goes
+local function FixBackBar(Add, rec)
     local b1, b2 = rec.bars[1], rec.bars[2]
     if b2 and b2.time > 0.05 and #b2.rows > 0 and #b1.rows > 0 then
         local function BarWeave(bar)
@@ -124,7 +126,10 @@ function R.Fixes(rec)
                 string.format(GetString(SI_FURYSDPSTOOLSET_FIX_BACK_BAR_DETAIL), Sec(w2), Sec(w1)))
         end
     end
-    -- effects
+end
+
+-- Effects
+local function FixEffects(Add, rec)
     local kept = 0
     for _, k in ipairs(rec.keep) do
         if k.n == 0 then
@@ -145,7 +150,10 @@ function R.Fixes(rec)
         Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_KEEP_GOOD), kept, Pct(AIM.keep)),
             GetString(SI_LIBFURY_NOTHING_TO_FIX))
     end
-    -- finisher
+end
+
+-- Finisher
+local function FixFinisher(Add, rec)
     local fin = rec.fin
     if fin and fin.reached then
         if not fin.delay then
@@ -159,7 +167,10 @@ function R.Fixes(rec)
                 string.format(GetString(SI_FURYSDPSTOOLSET_FIX_FINISHER_GOOD), fin.casts))
         end
     end
-    -- ultimate
+end
+
+-- Ultimate
+local function FixUltimate(Add, rec)
     if rec.ult then
         local text = string.format(GetString(SI_FURYSDPSTOOLSET_LINE_ULTIMATE), S1(rec.ult.long), rec.ult.casts)
         if rec.ult.long > AIM.ultMs then
@@ -168,15 +179,19 @@ function R.Fixes(rec)
             Add("good", text, GetString(SI_LIBFURY_NOTHING_TO_FIX))
         end
     end
-    -- resources
+end
+
+-- Resources
+local function FixResources(Add, rec)
     if rec.low <= AIM.dry then
         Add("bad", GetString(SI_LIBFURY_FIX_DRY), GetString(SI_LIBFURY_FIX_DRY_DETAIL))
     else
         Add("good", string.format(GetString(SI_FURYSDPSTOOLSET_LINE_RESOURCES), Pct(rec.low)), GetString(SI_LIBFURY_NOTHING_TO_FIX))
     end
-    LibFury.Roles.Charges.Fixes(Add, T, rec.charges, "dps")
-    -- weapon enchants
-    -- two weapons on one bar (dual wield): each line names its enchant, so the two can be told apart
+end
+
+-- Weapon enchants. Two weapons on one bar (dual wield): each line names its enchant, so the two can be told apart
+local function FixEnchants(Add, rec)
     local onBar = {}
     for _, e in ipairs(rec.ench or {}) do onBar[e.bar] = (onBar[e.bar] or 0) + 1 end
     for _, e in ipairs(rec.ench or {}) do
@@ -189,7 +204,11 @@ function R.Fixes(rec)
                 GetString(SI_FURYSDPSTOOLSET_FIX_ENCHANT_DETAIL))
         end
     end
-    -- numbers past their cap
+end
+
+-- Numbers past their cap
+local function FixCaps(Add, rec)
+    local T = DT.Theme
     if rec.pen and rec.pen.avg > DT.Fight.ENEMY_ARMOR + 1500 then
         Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_PEN), T.Num(zo_round(rec.pen.avg)), T.Num(DT.Fight.ENEMY_ARMOR)),
             GetString(SI_FURYSDPSTOOLSET_FIX_PEN_DETAIL))
@@ -198,6 +217,23 @@ function R.Fixes(rec)
         Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CRIT), zo_round(rec.critDamage.avg), CRIT_CAP),
             GetString(SI_FURYSDPSTOOLSET_FIX_CRIT_DETAIL))
     end
+end
+
+-- What to fix, worst first.
+function R.Fixes(rec)
+    local T = DT.Theme
+    local fixes = {}
+    local function Add(level, title, detail) fixes[#fixes + 1] = { level = level, title = title, detail = detail } end
+    FixLight(Add, rec)
+    FixCasting(Add, rec)
+    FixBackBar(Add, rec)
+    FixEffects(Add, rec)
+    FixFinisher(Add, rec)
+    FixUltimate(Add, rec)
+    FixResources(Add, rec)
+    LibFury.Roles.Charges.Fixes(Add, T, rec.charges, "dps")
+    FixEnchants(Add, rec)
+    FixCaps(Add, rec)
     return LibFury.Roles.SortFixes(fixes)
 end
 
