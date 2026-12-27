@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.27.04
+- A cast the game stopped before it went off (a stagger, a stun, an interrupt) is no longer counted as a skill. The fight sheet shows these on their own line, "Skills interrupted", and its hover text names the skills. Needs LibFury 2026.12.27.05 or newer.
+
 ## 2026.12.27.03
 - Fixed: the "Explain" button on the fight sheet gave an error instead of opening its window.
 

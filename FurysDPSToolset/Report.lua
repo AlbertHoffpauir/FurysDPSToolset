@@ -226,6 +226,7 @@ function R.Text(rec)
     Put(GetString(SI_FURYSDPSTOOLSET_TIME_LOST), S1(rec.lostMs))
     Put(GetString(SI_FURYSDPSTOOLSET_WEAPON_ATTACKS), rec.lights + rec.heavies)
     Put(GetString(SI_FURYSDPSTOOLSET_SKILLS), rec.casts)
+    for _, e in ipairs(rec.stopped or {}) do Put(GetString(SI_FURYSDPSTOOLSET_INTERRUPTED) .. ": " .. e.name, e.n) end
     Put(GetString(SI_FURYSDPSTOOLSET_MISSES), rec.misses)
     for _, e in ipairs(rec.ench or {}) do
         Put(string.format(GetString(SI_FURYSDPSTOOLSET_ENCHANT_ROW), e.bar, e.name), e.n .. " / " .. e.could)

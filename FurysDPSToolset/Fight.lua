@@ -56,7 +56,7 @@ local function NewFight(startMs)
     local _, stamMax = GetUnitPower("player", COMBAT_MECHANIC_FLAGS_STAMINA)
     F = {
         startMs = startMs, sk = sk, bar = GetActiveHotbarCategory(),
-        casts = 0, lights = 0, heavies = 0, misses = 0, swapMisses = 0,
+        casts = 0, stopped = 0, lights = 0, heavies = 0, misses = 0, swapMisses = 0,
         lostMs = 0, weaveMs = 0, weaveN = 0, longGap = 0, breaks = 0,
         weaponSince = false, by = {}, la = {},
         ticks = 0, barTicks = {}, barDmg = {},
@@ -165,6 +165,19 @@ local function OnCast(slot, bar, id)
         F.ultCasts = F.ultCasts + 1
         F.readySince = nil
     end
+end
+
+-- The skill just counted did not go off after all (a stagger, a stun, an interrupt): it leaves the cast counts and
+-- is told apart. Its weave and what it would have kept up stay as read.
+local function OnCastStopped(slot, bar, id)
+    if not F then return end
+    local info = DT.Skills.Info(F.sk, id, slot)
+    local e = F.by[bar .. ":" .. info.name]
+    if not e or e.n == 0 then return end
+    e.n, e.stopped = e.n - 1, (e.stopped or 0) + 1
+    F.casts, F.stopped = F.casts - 1, F.stopped + 1
+    if info.line then F.finCasts = F.finCasts - 1 end
+    if info.ult then F.ultCasts = F.ultCasts - 1 end
 end
 
 -- What fires by itself: worn sets, status effects, weapon enchants
@@ -426,10 +439,23 @@ end
 -- The record of a finished fight: plain numbers only, small enough to save.
 local function Avg(sum, n) return n > 0 and sum / n or 0 end
 
+-- The skills the game stopped, by name: { { name, n } }, nil with none.
+local function Stopped()
+    if F.stopped == 0 then return nil end
+    local by = {}
+    for _, e in pairs(F.by) do
+        if e.stopped then by[e.name] = (by[e.name] or 0) + e.stopped end
+    end
+    local list = {}
+    for name, n in pairs(by) do list[#list + 1] = { name = name, n = n } end
+    table.sort(list, function(a, b) return a.name < b.name end)
+    return list
+end
+
 local function BarRows(bar)
     local rows = {}
     for _, e in pairs(F.by) do
-        if e.bar == bar then
+        if e.bar == bar and e.n > 0 then
             rows[#rows + 1] = { name = e.name, n = e.n, weave = Avg(e.weaveMs, e.weaveN), miss = e.miss,
                 time = e.n > 1 and (e.last - e.first) / (e.n - 1) or 0, dur = e.dur, ult = e.ult or nil, fin = e.line }
         end
@@ -499,7 +525,7 @@ function FI.Record(endMs)
         account = GetDisplayName(), character = zo_strformat("<<1>>", GetUnitName("player")),
         dmg = F.dmg, dps = F.dmg * 1000 / active, bossDps = F.bossSum * 1000 / active,
         normal = F.normal, crit = F.crit, blocked = F.blocked, shielded = F.shielded, hitsN = F.hitsN, hitsC = F.hitsC,
-        casts = F.casts, lights = F.lights, heavies = F.heavies, misses = F.misses, swapMisses = F.swapMisses,
+        casts = F.casts, stopped = Stopped(), lights = F.lights, heavies = F.heavies, misses = F.misses, swapMisses = F.swapMisses,
         weave = Avg(F.weaveMs, F.weaveN), longGap = F.longGap, breaks = F.breaks, lostMs = F.lostMs,
         bossDmg = F.bosses and DT.SV().bossDmgOnly or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax,
         version = DT.version,
@@ -634,6 +660,7 @@ local FEEDS = {
     fightBreak = OnBreak,
     slotUsed = OnSlotUsed,
     cast = OnCast,
+    castStopped = OnCastStopped,
     statusGiven = OnStatus,
     playerDamage = function(...) OnDamage(false, ...) end,
     petDamage = function(...) OnDamage(true, ...) end,

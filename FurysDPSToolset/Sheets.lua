@@ -218,6 +218,12 @@ local function FillOne()
     right.Row({ GetString(SI_FURYSDPSTOOLSET_WEAPON_ATTACKS), rec.lights + rec.heavies }, nil,
         { GetString(SI_FURYSDPSTOOLSET_NOTE_ATTACKS) })
     right.Row({ GetString(SI_FURYSDPSTOOLSET_SKILLS), rec.casts })
+    if rec.stopped then
+        local n, names = 0, {}
+        for i, e in ipairs(rec.stopped) do n, names[i] = n + e.n, e.name .. " " .. e.n end
+        right.Row({ GetString(SI_FURYSDPSTOOLSET_INTERRUPTED), n }, nil,
+            { string.format(GetString(SI_FURYSDPSTOOLSET_NOTE_INTERRUPTED), table.concat(names, ", ")) })
+    end
     if not rec.heavyBuild then
         right.Row({ GetString(SI_FURYSDPSTOOLSET_MISSES), rec.misses },
             { [2] = rec.misses > rec.casts * 0.1 and "bad" or (rec.misses > 0 and "warn" or "good") },
