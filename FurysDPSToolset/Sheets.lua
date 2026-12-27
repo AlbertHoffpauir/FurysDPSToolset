@@ -22,10 +22,44 @@ local function Pct1(share) return DT.Theme.Fmt("%.1f%%", (share or 0) * 100) end
 local function Sec(ms) return DT.Sec(ms) end
 local function S1(ms) return DT.Theme.Fmt("%.1f", (ms or 0) / 1000) end
 
+-- Every second row of a run of rows is shaded, so the eye can follow a line across. p = the panel.
+local function Stripe(p, key)
+    p.s = p.s + 1
+    local stripe = p.stripes[p.s] or DT.Theme.Rect(NAME .. key .. "S" .. p.s, p.host, DT.Theme.STRIPE)
+    p.stripes[p.s] = stripe
+    stripe:SetDimensions(p.w, ROW + 2)
+    stripe:ClearAnchors()
+    stripe:SetAnchor(TOPLEFT, p.host, TOPLEFT, 0, p.y - 1)
+    stripe:SetHidden(false)
+end
+
+-- Gives a panel its shading: rows count up, anything else between them starts the count again.
+local function Striped(p, key)
+    local Row, Done = p.Row, p.Done
+    function p.Row(cells, looks, tips, head)
+        p.run = head and 0 or p.run + 1
+        if p.run > 0 and p.run % 2 == 0 then Stripe(p, key) end
+        Row(cells, looks, tips, head)
+    end
+    for _, name in ipairs({ "Title", "Text", "Big", "Reset", "Hide" }) do
+        local Plain = p[name]
+        p[name] = function(...)
+            p.run = 0
+            if name == "Reset" or name == "Hide" then p.s = 0 end
+            return Plain(...)
+        end
+    end
+    function p.Done()
+        Done()
+        for i = p.s + 1, #p.stripes do p.stripes[i]:SetHidden(true) end
+    end
+    return p
+end
+
 -- A panel: rows of cells in columns, titles, and wrapped lines, flowing down.
 local function NewPanel(key, x, w)
     local T = DT.Theme
-    local p = { n = 0, t = 0, y = 0, w = w, cells = {}, texts = {} }
+    local p = { n = 0, t = 0, y = 0, s = 0, run = 0, w = w, cells = {}, texts = {}, stripes = {} }
     local host = WINDOW_MANAGER:CreateControl(NAME .. key, win, CT_CONTROL)
     host:SetDimensions(w, 10)
     p.host, p.x = host, x
@@ -111,7 +145,7 @@ local function NewPanel(key, x, w)
         p.n, p.t = 0, 0
         p.Done()
     end
-    panels[key] = p
+    panels[key] = Striped(p, key)
     return p
 end
 

@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.27.02
+- The two fight sheets (Skill timings, Damage and stats) now have every second row shaded, so a skill's name is easy to follow across to its numbers.
+
 ## 2026.12.27.01
 - **What to fix** now covers charges: how often Fatecarver, Tentacular Dread or Molten Whip went off below full Crux or Seething Fury, with how many each time and about how much damage that cost. Also Bound Armaments and Grim Focus: charges that ran out, and time spent full. Only shows when one of these skills is on your bars.
 - **What you keep up** has a new line, **Charges** ("Crux 2 / 3"). It starts unticked.
