@@ -685,6 +685,13 @@ function FI.Refresh()
         Loop(false)
         F, waiting = nil, nil
     end
+    LibFury.Roles.Now.Refresh()
 end
+
+-- A kept fight has its charges only while LibFury's fight counter runs: its clock is asked for, also with no box on.
+LibFury.Roles.Now.User(function(Want)
+    if listening then Want("time") end
+    return listening
+end)
 
 DT.OnRefresh(FI.Refresh)

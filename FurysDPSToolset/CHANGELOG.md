@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.28.01
+- Fixed: with "Keep fights" on and no box shown, a kept fight had no charges part (Crux, Molten Whip and the like). It has it now.
+
 ## 2026.12.27.07
 - DPS Toolset is now in beta. It is still being worked on, and feedback from damage dealers is still welcome in the comments.
 
