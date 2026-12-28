@@ -2,6 +2,8 @@
 
 [CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [COLOR="#A08CFF"][B]DPS Toolset[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5265.html"]Healer Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134.html"]Tank Toolset[/URL][/SIZE][/CENTER]
 
+[CENTER][SIZE="2"][COLOR="#A08CFF"][B]Website:[/B][/COLOR] [URL="https://toolset.furyous.me/addons/dps.html"]toolset.furyous.me[/URL] &#183; guides, videos and what's new[/SIZE][/CENTER]
+
 [CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/banner2.png[/IMG][/CENTER]
 
 

@@ -2,6 +2,8 @@
 
 [English](README.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | **日本語** | [简体中文](README.zh.md)
 
+**ウェブサイト:** ガイド、動画、更新情報。[toolset.furyous.me](https://toolset.furyous.me/addons/dps.html) (英語)
+
 *英語版 README の機械翻訳です。違いがある場合は英語の原文が正です。アドオンはゲームクライアントの言語で表示されます。*
 
 **AI の利用について:** このアドオンのコードは、私の設計と指示に基づき、AI の支援を受けて書かれました。どのバージョンも公開前に自分のキャラクターでゲーム内でテストし、私が保守しています。
