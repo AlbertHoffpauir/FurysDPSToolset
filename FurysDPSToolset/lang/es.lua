@@ -234,5 +234,11 @@ SI_FURYSDPSTOOLSET_SH7_OPEN = "Escribe /fdps para abrir la ventana de DPS Toolse
 SI_FURYSDPSTOOLSET_SH7_AGAIN = "Escribe /fdps start para volver a abrir esta guía. Empieza aquí en la ventana hace lo mismo.",
 SI_FURYSDPSTOOLSET_SH7_SETTINGS = "Abre los ajustes de DPS Toolset.",
 SI_FURYSDPSTOOLSET_SH4_MORE = "Más cuadros: Aviso de combate, Aviso de objetivo, Lista de provocaciones, Medidor, Recursos y cuerno, Ventajas de grupo. Cada cuadro funciona en todos los roles. Están en los ajustes de DPS Toolset.",
+SI_FURYSDPSTOOLSET_DID_TITLE = "Lo que hicieron tus habilidades",
+SI_FURYSDPSTOOLSET_DID_NOTE = "Daño de cada uso. Solo cuentan los golpes que llevan el nombre de la habilidad.",
+SI_FURYSDPSTOOLSET_DID_ROW = "%s: %s por uso, usos: %d, parte de tu daño: %s",
+SI_FURYSDPSTOOLSET_DID_CUT = "El combate acabó %s s después del último uso. Dura %d s.",
+SI_FURYSDPSTOOLSET_FIX_LIGHT_LOST = "Ataques ligeros que pulsaste y no dieron a nada: %d",
+SI_FURYSDPSTOOLSET_FIX_LIGHT_LOST_DETAIL = "Anuladas por la habilidad que llegó demasiado pronto: %d. Esquivados, fallados o enemigo inmune: %d.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

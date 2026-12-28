@@ -14,7 +14,7 @@
 
 Neue Schadensausteiler bekommen zwei Blätter voller Zahlen in die Hand und sollen daran arbeiten. Niemand sagt, was die Zahlen bedeuten. Dieses Addon zeichnet dieselben Dinge auf, zeigt dieselben zwei Blätter, erklärt jede Überschrift darauf und sagt dir dann, was zu verbessern ist, das Schlimmste zuerst.
 
-Es sagt dir nie, welche Fähigkeit oder welches Set du nutzen sollst. Es zeigt, was du mit deinen eigenen Leisten gemacht hast. Wie du ans Ziel kommst, entscheidest du.
+Es sucht nie Fähigkeiten oder Sets für dich aus. Es zeigt, was du mit deinen eigenen Leisten gemacht hast. Wie du ans Ziel kommst, entscheidest du.
 
 **Video-Anleitung:** Sieh in meinem Video, wie alles funktioniert. [Auf YouTube ansehen](https://youtube.com/live/m20mnkrKvmY) (Englisch).
 
@@ -62,7 +62,7 @@ Sechs Reiter.
 
 ## Die Boxen
 
-Jede Box ist aus, bis du sie einschaltest. Dieselben 13 Boxen sind in Furys Tank, Healer und DPS Toolset, und alle funktionieren in jeder Rolle, auch wenn du nur eines der drei hast.
+Jede Box ist aus, bis du sie einschaltest. Dieselben 14 Boxen sind in Furys Tank, Healer und DPS Toolset, und alle funktionieren in jeder Rolle, auch wenn du nur eines der drei hast.
 
 - **Battle Box**: deine Zahlen für den laufenden Kampf. Für einen Tank: Kampfzeit, Spott- und Block-Uptime, erlittener Schaden, größter Treffer, erhaltene Heilung, Schilde, geblockte Treffer, verpasste Blocks, dein durchschnittliches Leben, deine Ausdauer und Magicka, **Nur Resistenzen** (der Schaden nur mit deinen Resistenzen) sowie Breach, Minor Vulnerability und Off Balance auf deinem Ziel. Für einen Heiler: Heilung pro Sekunde, dasselbe mit Überheilung, und der Anteil der Überheilung. Für einen Schadensausteiler: DPS und Boss-DPS.
 - **Alarme**: kurze Zeilen, die erscheinen, wenn dich etwas braucht, und von selbst verschwinden: wenig Leben, ein totes Gruppenmitglied, eine Verbesserung, die gleich ausläuft, ein Effekt, der fehlt, ultimative Fähigkeit bereit, Ressourcen fast leer, Trank bereit, schwere Treffer auf dich oder deine Gruppe, ein Ziel, das niemand verspottet hat, dein Spott, der ausläuft, etwas zum Reinigen, wer außerhalb deiner Heilreichweite ist, und dein Finisher.
@@ -74,6 +74,7 @@ Jede Box ist aus, bis du sie einschaltest. Dieselben 13 Boxen sind in Furys Tank
 - **Gruppen-Verbesserungen**: eine Zeile pro Gruppenmitglied, eine Spalte pro Verbesserung. Eine grüne Zahl kommt von dir, blau von jemand anderem, ein rotes x fehlt, ein graues - ist außerhalb deiner Heilreichweite. **Nur wem etwas fehlt** blendet alle aus, die versorgt sind.
 - **Meter**: deine Resistenzen im Vergleich zum Cap, maximales Leben, kritische Resistenz, Block-Minderung und Blockkosten, wie viel eines Treffers du abfängst, was aus einem 100.000er-Treffer wird, und deine Regeneration. Grün ist am Cap, Gelb und Rot sind verschwendete Punkte.
 - **Ressourcen und Horn**: Magicka, Ausdauer, ultimative Fähigkeit, ob dein Kriegshorn bereit ist, und Major Force auf dir.
+- **Rotationsleiste**: deine eigenen Fähigkeiten auf einer Leiste, die mit der Zeit läuft: was du gewirkt hast, was jetzt dran ist samt Taste und was als Nächstes kommt. Du sagst, wofür jede Fähigkeit da ist, und die Leiste ordnet sie danach, wann sie auslaufen. Zeichen zeigen, wann der leichte Angriff kommt. Dein eigener Auftakt, eine Vorschau, ein Zeichen für immune Gegner und drei Schalter, die eine Taste zurückhalten, sind auch dabei. Einstellung: `/fdps rotation`.
 - **Rhythmus**: Fertigkeiten pro Minute, vor wie vielen ein leichter Angriff kam, und der Anteil der Zeit, in der du gewirkt hast, jeweils mit dem Ziel.
 - **Spottliste**: eine Zeile pro Gegner mit der Restzeit seines Spotts, dem Spottzähler und der Immunität. Sie blinkt rot, wenn dein Spott verloren ist, und orange, wenn dein Spott nicht gewirkt hat. Sie kann auch blau blinken, wenn ein anderer Tank den Gegner übernommen hat, die Spotts anderer Tanks zeigen, wie viele Gegner ein Flächenspott jetzt nehmen würde, und einen Ton abspielen, wenn ein Spott noch 5 Sekunden hat.
 - **Deine Tracker**: die Effekte, die du im Reiter Tracker gewählt hast, mit den verbleibenden Sekunden.

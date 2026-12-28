@@ -14,7 +14,7 @@
 
 [CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-six-play-lines"]Play lines[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-dps-toolset-window"]The window[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-boxes"]The boxes[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-two-sheets"]The two sheets[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-dps-test"]DPS test[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#commands"]Commands[/URL][/CENTER]
 
-New damage dealers get handed two sheets of numbers and are told to work on them. Nobody says what the numbers mean. This addon records the same things, shows the same two sheets, explains every heading on them, and then tells you what to fix, worst first. It never tells you which skill or set to use: it shows what you did with your own bars.
+New damage dealers get handed two sheets of numbers and are told to work on them. Nobody says what the numbers mean. This addon records the same things, shows the same two sheets, explains every heading on them, and then tells you what to fix, worst first. It never picks skills or sets for you: it shows what you did with your own bars.
 
 [CENTER][YOUTUBE]m20mnkrKvmY[/YOUTUBE]
 [SIZE="1"][URL="https://youtube.com/live/m20mnkrKvmY"]Watch it on YouTube[/URL][/SIZE][/CENTER]
@@ -101,7 +101,7 @@ A line that does not apply to your bars is left out and never counts against you
 [*]A fight and a card remember which Armory Toolset build was loaded.
 [/LIST][/SPOILER]
 [B]The boxes[/B]
-[SPOILER]Every box is off until you turn it on. The same 13 boxes are in Fury's Tank, Healer and DPS Toolset, and all of them work in every role, also when you have only one of the three.
+[SPOILER]Every box is off until you turn it on. The same 14 boxes are in Fury's Tank, Healer and DPS Toolset, and all of them work in every role, also when you have only one of the three.
 [LIST]
 [*][B]Battle Box[/B]: your numbers for the fight you are in. For a tank: fight time, taunt and block uptime, damage taken, biggest hit, healing in, shields, hits blocked, missed blocks, your average health, stamina and magicka, [B]If base only[/B] (the damage with only your resistances), and Breach, Minor Vulnerability and Off Balance on your target. For a healer: healing per second, the same with overheal, and the overheal share. For a damage dealer: DPS and boss DPS.
 [*][B]Alerts[/B]: short lines that come up when something needs you and go away by themselves: low health, a dead group member, a buff about to drop, an effect that is off, ultimate ready, running dry, potion ready, heavy hits on you or your group, a target nobody has taunted, your taunt running out, something to cleanse, who is out of your heal range, and your finisher.
@@ -113,6 +113,7 @@ A line that does not apply to your bars is left out and never counts against you
 [*][B]Group buffs[/B]: one row per group member, one column per buff. A green number is from you, blue is from someone else, a red x is missing, a grey - is out of your heal range. [B]Only who is missing something[/B] hides everyone who is covered.
 [*][B]Meter[/B]: your resistances against the cap, max health, critical resistance, block mitigation and cost, how much of a hit you stop, what a 100,000 hit becomes, and your regen. Green is at the cap, yellow and red are wasted points.
 [*][B]Resources and horn[/B]: magicka, stamina, ultimate, whether your War Horn is ready, and Major Force on you.
+[*][B]Rotation bar[/B]: your own skills on a bar that slides with the time: what you cast, what is due now with its key, and what comes next. You say what each skill is for, and the bar puts them in the order they run out, with marks for the light attacks. Your own opener, a preview, a sign while the enemy is immune, and three switches that hold a key back are in it too.
 [*][B]Rhythm[/B]: skills a minute, how many had a light attack before them, and the share of the time you were casting, each with its aim.
 [*][B]Taunt list[/B]: one row per enemy with the time left on its taunt, the taunt counter and immunity. It flashes red when your taunt is lost and orange when your taunt did not land. It can also flash blue when another tank took it, show the taunts of other tanks, how many enemies an area taunt would take now, and play a sound when a taunt has 5 seconds left.
 [*][B]Your trackers[/B]: the effects you picked on the Trackers tab, with the seconds left.

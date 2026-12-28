@@ -623,6 +623,7 @@ function FI.Record(endMs)
         local could = math.floor(rec.ms * rec.bars[barIndex].time / e.cd)
         rec.ench[#rec.ench + 1] = { name = e.name, bar = barIndex, n = n, could = math.max(could, n), poison = e.poison or nil }
     end
+    DT.Did.Collect(F, rec, lastHit)
     rec.procs = ProcRows(sk, rec.ms, rec.bars)
     return rec
 end

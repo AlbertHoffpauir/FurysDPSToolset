@@ -14,7 +14,7 @@
 
 A los nuevos jugadores de daño les dan dos hojas de números y les dicen que trabajen en ellas. Nadie explica qué significan los números. Este addon registra lo mismo, muestra las mismas dos hojas, explica cada encabezado y luego te dice qué corregir, lo peor primero.
 
-Nunca te dice qué habilidad o conjunto usar. Muestra lo que hiciste con tus propias barras. Cómo llegar es decisión tuya.
+Nunca elige habilidades ni conjuntos por ti. Muestra lo que hiciste con tus propias barras. Cómo llegar es decisión tuya.
 
 **Tutorial en vídeo:** mira cómo funciona todo en mi vídeo. [Verlo en YouTube](https://youtube.com/live/m20mnkrKvmY) (en inglés).
 
@@ -62,7 +62,7 @@ Seis pestañas.
 
 ## Los cuadros
 
-Cada cuadro está desactivado hasta que lo actives. Los mismos 13 cuadros están en los Tank, Healer y DPS Toolset de Fury, y todos funcionan en cualquier rol, también si solo tienes uno de los tres.
+Cada cuadro está desactivado hasta que lo actives. Los mismos 14 cuadros están en los Tank, Healer y DPS Toolset de Fury, y todos funcionan en cualquier rol, también si solo tienes uno de los tres.
 
 - **Caja de combate**: tus números del combate en curso. Para un tanque: duración del combate, tiempo activo de provocación y bloqueo, daño recibido, golpe más grande, curación recibida, escudos, golpes bloqueados, bloqueos fallados, tu media de salud, aguante y magia, **Solo con la base** (el daño solo con tus resistencias), y Breach, Minor Vulnerability y Off Balance en tu objetivo. Para un sanador: curación por segundo, lo mismo con sobrecuración, y la proporción de sobrecuración. Para un DPS: DPS y DPS a jefes.
 - **Alertas**: líneas cortas que aparecen cuando algo te necesita y se van solas: salud baja, un miembro del grupo muerto, una ventaja a punto de caer, un efecto que falta, habilidad máxima lista, recursos casi agotados, poción lista, golpes fuertes contra ti o tu grupo, un objetivo que nadie ha provocado, tu provocación a punto de acabarse, algo que purgar, quién está fuera de tu alcance de curación, y tu rematador.
@@ -74,6 +74,7 @@ Cada cuadro está desactivado hasta que lo actives. Los mismos 13 cuadros están
 - **Ventajas de grupo**: una fila por miembro del grupo, una columna por ventaja. Un número verde es tuyo, azul de otra persona, una x roja falta, un - gris está fuera de tu alcance de curación. **Solo a quien le falta algo** oculta a todos los que están cubiertos.
 - **Medidor**: tus resistencias frente al límite, salud máxima, resistencia crítica, mitigación y coste de bloqueo, qué parte de un golpe detienes, en qué se queda un golpe de 100.000, y tu regeneración. Verde es en el límite; amarillo y rojo son puntos desperdiciados.
 - **Recursos y cuerno**: magia, aguante, habilidad máxima, si tu Cuerno de guerra está listo, y Major Force en ti.
+- **Barra de rotación**: tus propias habilidades en una barra que avanza con el tiempo: lo que lanzaste, lo que toca ahora con su tecla y lo que viene después. Tú dices para qué sirve cada habilidad y la barra las ordena según cuándo se acaban. Unas marcas muestran cuándo hacer el ataque ligero. También incluye tu apertura, una vista previa, una señal de enemigo inmune y tres opciones que retienen una tecla. Ajustes: `/fdps rotation`.
 - **Ritmo**: habilidades por minuto, cuántas tuvieron un ataque ligero antes, y la parte del tiempo que estuviste lanzando, cada una con su meta.
 - **Lista de provocaciones**: una fila por enemigo con el tiempo restante de su provocación, el contador de provocaciones y la inmunidad. Parpadea en rojo cuando pierdes tu provocación y en naranja cuando tu provocación no surtió efecto. También puede parpadear en azul cuando otro tanque se quedó con el enemigo, mostrar las provocaciones de otros tanques, cuántos enemigos tomaría ahora una provocación de área, y reproducir un sonido cuando a una provocación le quedan 5 segundos.
 - **Tus rastreadores**: los efectos que elegiste en la pestaña Rastreadores, con los segundos restantes.

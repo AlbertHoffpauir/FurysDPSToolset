@@ -1,5 +1,12 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.28.02
+- **Restart the game once after this update** (a reload of the UI is not enough): there is a new file.
+- New: the **Rotation bar**, your own skills in the order they are due, with the key on each. Turn it on in the settings or in Battle HUD, and open My skills with /fdps rotation.
+- **What to fix** has a new part, "What your skills did": damage per cast, casts and share for each of your skills, and the light attacks that hit nothing and why. My skills shows the same damage per cast.
+- Size: the rotation bar's settings are saved with yours, and a kept fight also keeps the damage per skill. While fights are kept, five more of the fight's events are read.
+- Needs LibFury 2026.12.28.04 or newer.
+
 ## 2026.12.28.01
 - Fixed: with "Keep fights" on and no box shown, a kept fight had no charges part (Crux, Molten Whip and the like). It has it now.
 

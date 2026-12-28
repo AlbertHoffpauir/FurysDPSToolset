@@ -234,5 +234,11 @@ SI_FURYSDPSTOOLSET_SH7_OPEN = "Введите /fdps, чтобы открыть �
 SI_FURYSDPSTOOLSET_SH7_AGAIN = "Введите /fdps start, чтобы снова открыть это руководство. Кнопка «Начать здесь» в окне делает то же самое.",
 SI_FURYSDPSTOOLSET_SH7_SETTINGS = "Открывает настройки DPS Toolset.",
 SI_FURYSDPSTOOLSET_SH4_MORE = "Другие окна: Боевое предупреждение, Групповые положительные эффекты, Показатели, Предупреждение о цели, Ресурсы и рог, Список провокаций. Каждое окно работает в любой роли. Они в настройках DPS Toolset.",
+SI_FURYSDPSTOOLSET_DID_TITLE = "Что сделали ваши способности",
+SI_FURYSDPSTOOLSET_DID_NOTE = "Урон каждого применения. Считаются только удары с названием самой способности.",
+SI_FURYSDPSTOOLSET_DID_ROW = "%s: %s за применение, применений: %d, доля вашего урона: %s",
+SI_FURYSDPSTOOLSET_DID_CUT = "Бой закончился через %s с после последнего применения. Оно длится %d с.",
+SI_FURYSDPSTOOLSET_FIX_LIGHT_LOST = "Лёгкие атаки, которые вы нажали, но они никуда не попали: %d",
+SI_FURYSDPSTOOLSET_FIX_LIGHT_LOST_DETAIL = "Вытеснены слишком ранней способностью: %d. Уклонение, промах или враг неуязвим: %d.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

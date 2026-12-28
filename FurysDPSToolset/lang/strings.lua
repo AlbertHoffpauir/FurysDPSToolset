@@ -235,5 +235,11 @@ SI_FURYSDPSTOOLSET_SH7_OPEN = "Type /fdps to open the DPS Toolset window.",
 SI_FURYSDPSTOOLSET_SH7_AGAIN = "Type /fdps start to open this guide again. Start here in the window does the same.",
 SI_FURYSDPSTOOLSET_SH7_SETTINGS = "Opens DPS Toolset settings.",
 SI_FURYSDPSTOOLSET_SH4_MORE = "More boxes: Combat warning, Group buffs, Meter, Resources and horn, Target warning, Taunt list. Every box works in every role. Find them in DPS Toolset settings.",
+SI_FURYSDPSTOOLSET_DID_TITLE = "What your skills did",
+SI_FURYSDPSTOOLSET_DID_NOTE = "Damage of each cast. Only hits that carry the skill's own name are counted.",
+SI_FURYSDPSTOOLSET_DID_ROW = "%s: %s per cast, casts: %d, share of your damage: %s",
+SI_FURYSDPSTOOLSET_DID_CUT = "The fight ended %s s into the last one. It lasts %d s.",
+SI_FURYSDPSTOOLSET_FIX_LIGHT_LOST = "Light attacks you pressed that hit nothing: %d",
+SI_FURYSDPSTOOLSET_FIX_LIGHT_LOST_DETAIL = "Pushed out by the skill that came too soon after: %d. Dodged, missed or the enemy was immune: %d.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

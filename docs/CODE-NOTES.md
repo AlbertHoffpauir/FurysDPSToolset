@@ -25,6 +25,13 @@ the test. What the words mean, everywhere in this addon:
   active time  from your first hit to your last
 ```
 
+## Did.lua
+
+"What your skills did", under What to fix. `rec.did` = { { name, n, dmg, cut, dur } }: casts of both bars added together and
+the damage of the hits that carry the skill's own name (a set or a second effect with another name is not in it). cut = how
+many ms the last cast had run when the fight ended with time left. `rec.lightLost` = { dropped, noHit }, nil when none.
+Fights kept before 2026.12.28.02 have neither. `DT.DamagePerCast()` is what LibFury's rotation bar shows beside a skill.
+
 ## Fights.lua
 
 Above `local DT = FurysDPSToolset`:

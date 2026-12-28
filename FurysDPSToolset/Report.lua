@@ -225,6 +225,7 @@ function R.Fixes(rec)
     local fixes = {}
     local function Add(level, title, detail) fixes[#fixes + 1] = { level = level, title = title, detail = detail } end
     FixLight(Add, rec)
+    DT.Did.LightFix(Add, rec)
     FixCasting(Add, rec)
     FixBackBar(Add, rec)
     FixEffects(Add, rec)
@@ -287,6 +288,7 @@ function R.Text(rec)
         Put(name, Pct(rec.dmg > 0 and a.dmg / rec.dmg or 0),
             T.Num(zo_round(a.dmg * 1000 / rec.ms)), T.Num(a.dmg), a.hits, Pct(a.hits > 0 and a.crits / a.hits or 0))
     end
+    DT.Did.Text(out, rec)
     out[#out + 1] = ""
     out[#out + 1] = GetString(SI_LIBFURY_WHAT_TO_FIX)
     for _, fix in ipairs(R.Fixes(rec)) do

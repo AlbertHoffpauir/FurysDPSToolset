@@ -14,7 +14,7 @@
 
 On donne aux nouveaux joueurs de dégâts deux feuilles de chiffres en leur disant de les travailler. Personne ne dit ce que ces chiffres veulent dire. Cet addon enregistre les mêmes choses, montre les mêmes deux feuilles, explique chaque titre, puis vous dit quoi corriger, le pire d'abord.
 
-Il ne vous dit jamais quelle compétence ou quel ensemble utiliser. Il montre ce que vous avez fait avec vos propres barres. La façon d'y arriver, c'est vous qui la choisissez.
+Il ne choisit jamais de compétences ni d'ensembles à votre place. Il montre ce que vous avez fait avec vos propres barres. La façon d'y arriver, c'est vous qui la choisissez.
 
 **Vidéo tutoriel :** voyez comment tout fonctionne dans ma vidéo. [La regarder sur YouTube](https://youtube.com/live/m20mnkrKvmY) (en anglais).
 
@@ -62,7 +62,7 @@ Six onglets.
 
 ## Les cadres
 
-Chaque cadre est désactivé jusqu'à ce que vous l'activiez. Les mêmes 13 cadres sont dans les Tank, Healer et DPS Toolset de Fury, et tous fonctionnent dans chaque rôle, même si vous n'avez qu'un seul des trois.
+Chaque cadre est désactivé jusqu'à ce que vous l'activiez. Les mêmes 14 cadres sont dans les Tank, Healer et DPS Toolset de Fury, et tous fonctionnent dans chaque rôle, même si vous n'avez qu'un seul des trois.
 
 - **Battle Box** : vos chiffres pour le combat en cours. Pour un tank : durée du combat, durée active de la provocation et du blocage, dégâts subis, plus gros coup, soins reçus, boucliers, coups bloqués, blocages manqués, vos moyennes de santé, vigueur et magie, **Avec la base seule** (les dégâts avec vos seules résistances), et Breach, Minor Vulnerability et Off Balance sur votre cible. Pour un soigneur : soins par seconde, les mêmes avec le surplus, et la part du surplus. Pour un DPS : DPS et DPS sur boss.
 - **Alertes** : de courtes lignes qui apparaissent quand quelque chose a besoin de vous et disparaissent toutes seules : santé basse, un membre du groupe mort, un bonus sur le point de tomber, un effet absent, ultime prêt, ressources presque à sec, potion prête, coups lourds sur vous ou votre groupe, une cible que personne n'a provoquée, votre provocation qui se termine, quelque chose à purger, qui est hors de portée de vos soins, et votre finisher.
@@ -74,6 +74,7 @@ Chaque cadre est désactivé jusqu'à ce que vous l'activiez. Les mêmes 13 cadr
 - **Bonus de groupe** : une ligne par membre du groupe, une colonne par bonus. Un chiffre vert vient de vous, bleu de quelqu'un d'autre, un x rouge manque, un - gris est hors de portée de vos soins. **Seulement ceux à qui il manque quelque chose** masque tous ceux qui sont couverts.
 - **Compteur** : vos résistances par rapport au plafond, santé maximale, résistance critique, atténuation et coût du blocage, quelle part d'un coup vous arrêtez, ce que devient un coup de 100 000, et votre régénération. Vert : au plafond ; jaune et rouge : des points gaspillés.
 - **Ressources et cor** : magie, vigueur, ultime, si votre Cor de guerre est prêt, et Major Force sur vous.
+- **Barre de rotation** : vos propres compétences sur une barre qui défile avec le temps : ce que vous avez lancé, ce qui est à lancer maintenant avec sa touche, et la suite. Vous dites à quoi sert chaque compétence, et la barre les range selon le moment où elles expirent. Des marques montrent quand faire l'attaque légère. Votre ouverture, un aperçu, un signe d'ennemi immunisé et trois options qui bloquent une touche en font aussi partie. Réglages : `/fdps rotation`.
 - **Rythme** : compétences par minute, combien avaient une attaque légère avant elles, et la part du temps passée à lancer, chacun avec son objectif.
 - **Liste des provocations** : une ligne par ennemi avec le temps restant de sa provocation, le compteur de provocations et l'immunité. Elle clignote en rouge quand votre provocation est perdue et en orange quand elle n'a pas pris. Elle peut aussi clignoter en bleu quand un autre tank a pris l'ennemi, montrer les provocations des autres tanks, combien d'ennemis une provocation de zone prendrait maintenant, et jouer un son quand il reste 5 secondes à une provocation.
 - **Vos suivis** : les effets choisis dans l'onglet Suivis, avec les secondes restantes.
