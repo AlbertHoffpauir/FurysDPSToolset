@@ -1,5 +1,10 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.28.04
+- A kept fight now also holds every cast one by one: when, how much time was lost before it, the light attack before it and what the rotation bar asked for. It is for finding out where the time goes; the windows don't show it yet.
+- Size: about 40 letters more for each cast of a kept fight, 600 casts at most. Nothing new is read from the game.
+- Needs LibFury 2026.12.28.23 or newer.
+
 ## 2026.12.28.03
 - Fixed: critical damage read 50% too low in Setup check, the fight sheet and What to fix, because the game's own number leaves out the 50% every character has. So the warning for going over the 125% cap came far too late. Fights you kept before show the right number too.
 - New lines to pick in Battle HUD: penetration, crit damage and more in the Meter, and new ones in most other boxes.
