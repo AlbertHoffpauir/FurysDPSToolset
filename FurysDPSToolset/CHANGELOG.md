@@ -1,5 +1,10 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.28.03
+- Fixed: critical damage read 50% too low in Setup check, the fight sheet and What to fix, because the game's own number leaves out the 50% every character has. So the warning for going over the 125% cap came far too late. Fights you kept before show the right number too.
+- New lines to pick in Battle HUD: penetration, crit damage and more in the Meter, and new ones in most other boxes.
+- Needs LibFury 2026.12.28.21 or newer. **Restart the game once after this update.**
+
 ## 2026.12.28.02
 - **Restart the game once after this update** (a reload of the UI is not enough): there is a new file.
 - New: the **Rotation bar**, your own skills in the order they are due, with the key on each. Turn it on in the settings or in Battle HUD, and open My skills with /fdps rotation.

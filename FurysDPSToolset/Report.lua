@@ -11,7 +11,7 @@ R.AIM = {
 }
 local AIM = R.AIM
 DT.about.aims = AIM         -- the Rhythm box colors its lines by them
-local CRIT_CAP = 125
+local CRIT_CAP = LibFury.Roles.CRIT_CAP
 
 local function Pct(share) return DT.Pct(share) end
 local function Sec(ms) return DT.Sec(ms) end
@@ -213,8 +213,9 @@ local function FixCaps(Add, rec)
         Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_PEN), T.Num(zo_round(rec.pen.avg)), T.Num(DT.Fight.ENEMY_ARMOR)),
             GetString(SI_FURYSDPSTOOLSET_FIX_PEN_DETAIL))
     end
-    if rec.critDamage and rec.critDamage.avg > CRIT_CAP + 2 then
-        Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CRIT), zo_round(rec.critDamage.avg), CRIT_CAP),
+    local crit = rec.critDamage and LibFury.Roles.CritWithBase(rec.critDamage.avg)
+    if crit and crit > CRIT_CAP + 2 then
+        Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_CRIT), zo_round(crit), CRIT_CAP),
             GetString(SI_FURYSDPSTOOLSET_FIX_CRIT_DETAIL))
     end
 end

@@ -316,6 +316,7 @@ local function OnPower(key, value)
 end
 
 -- Samples
+-- The game's number, without the 50% everyone has: it is saved like that and shown with it (Roles.CritWithBase).
 local function CritDamage()
     local _, _, percent = GetAdvancedStatValue(ADVANCED_STAT_DISPLAY_TYPE_CRITICAL_DAMAGE)
     return percent or 0
