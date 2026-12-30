@@ -153,7 +153,7 @@ local function FixEffects(Add, rec)
             Add("warn", string.format(GetString(SI_FURYSDPSTOOLSET_FIX_NEVER_CAST), k.name),
                 string.format(GetString(SI_FURYSDPSTOOLSET_FIX_NEVER_CAST_DETAIL), zo_round(k.dur / 1000)))
         elseif k.pct < AIM.keep then
-            Add(k.pct < 0.75 and "bad" or "warn", string.format(GetString(SI_LIBFURY_FIX_DOWN), k.name, Pct(1 - k.pct)),
+            Add(k.pct < LibFury.Roles.UP_FAIR and "bad" or "warn", string.format(GetString(SI_LIBFURY_FIX_DOWN), k.name, Pct(1 - k.pct)),
                 string.format(GetString(SI_FURYSDPSTOOLSET_FIX_DOWN_DETAIL), k.drops, S1(k.longDrop), zo_round(k.dur / 1000)))
         else
             kept = kept + 1

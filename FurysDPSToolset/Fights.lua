@@ -8,7 +8,6 @@ local Mark = LibFury.RoleTest.Mark
 
 -- The graph: bars = damage per second in each stretch of the fight, line = your DPS so far. One per window.
 local GRAPH_H, PAD_L, PAD_B, MAX_BARS = 190, 56, 22, 130
-local KEPT_BAD = 0.75           -- an effect up less than this shows red (the same line as What to fix)
 local charts = {}
 
 local function NiceStep(top)
@@ -102,8 +101,7 @@ local function KeptUp(lines, rec)
     lines.Heads(GetString(SI_LIBFURY_H_CASTS), GetString(SI_FURYSDPSTOOLSET_COL_LASTS), GetString(SI_LIBFURY_TRK_H_UP))
     for _, k in ipairs(rec.keep) do
         local lasts = string.format(GetString(SI_LIBFURY_SECONDS_SHORT), zo_round(k.dur / 1000))
-        local kind = k.pct >= AIM.keep and "good" or k.pct < KEPT_BAD and "bad" or "warn"
-        lines.Row(k.name, { tostring(k.n), { lasts, "sub" }, { DT.Pct(k.pct), kind } }, k.n > 0 and k.drops
+        lines.Row(k.name, { tostring(k.n), { lasts, "sub" }, { DT.Pct(k.pct), LibFury.Roles.UpKind(k.pct) } }, k.n > 0 and k.drops
             and string.format(GetString(SI_FURYSDPSTOOLSET_FIX_DOWN_DETAIL), k.drops, DT.Theme.Fmt("%.1f", (k.longDrop or 0) / 1000),
                 zo_round(k.dur / 1000)) or nil)
     end
