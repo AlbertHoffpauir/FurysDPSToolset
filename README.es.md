@@ -112,6 +112,8 @@ Un nivel necesita tanto su daño como sus líneas de juego:
 - **Avanzado**: 110.000 DPS y 4 de las 6 líneas en su meta.
 - **Experto**: 150.000 DPS y todas las líneas en su meta.
 
+**¿Terminó antes?** Pulsa **Detener el examen**, o suspende, y la pestaña del examen muestra tus resultados hasta ahí y el nivel que darían. Un examen que termina antes no da tarjeta.
+
 Aprobar te da una **Tarjeta de Cualificación de DPS** con un código de comprobación. **Copiar para Discord** da un mensaje para pegar. Cualquiera con el addon puede comprobar una tarjeta con `/fdps verify CODE @account`. **Conservar** en una tarjeta la guarda: tus 10 tarjetas más recientes se quedan de todos modos, más hasta 5 que marques con Conservar. Con Tank Toolset o Healer Toolset instalado, la pestaña Examen también lista tu tarjeta más reciente en cada rol.
 
 ## Igual en todos los roles

@@ -110,6 +110,8 @@ A level needs both its damage and its play lines:
 - **Advanced**: 110,000 DPS and 4 of the 6 lines at their aim.
 - **Expert**: 150,000 DPS and every line at its aim.
 
+**Stopped early?** Press **Stop the test**, or fail it, and the Test tab shows your results so far and the level they would give. A test that ends early gives no card.
+
 Passing gives you a **DPS Qualification Card** with a check code. **Copy for Discord** gives one post to paste. Anyone with the addon can check a card with `/fdps verify CODE @account`. **Keep** on a card holds it: your 10 newest cards stay anyway, plus up to 5 you mark with Keep. With Tank Toolset or Healer Toolset installed, the Test tab also lists your newest card in every role.
 
 ## The same in every role

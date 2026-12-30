@@ -112,6 +112,8 @@ Un niveau demande à la fois ses dégâts et ses lignes de jeu :
 - **Avancé** : 110 000 DPS et 4 des 6 lignes à leur objectif.
 - **Expert** : 150 000 DPS et chaque ligne à son objectif.
 
+**Arrêté trop tôt ?** Cliquez sur **Arrêter le test**, ou échouez, et l'onglet Test montre vos résultats jusque-là et le niveau qu'ils donneraient. Un test terminé trop tôt ne donne pas de carte.
+
 Réussir vous donne une **Carte de qualification DPS** avec un code de vérification. **Copier pour Discord** donne un message à coller. Toute personne ayant l'addon peut vérifier une carte avec `/fdps verify CODE @account`. **Garder** sur une carte la conserve : vos 10 cartes les plus récentes restent de toute façon, plus jusqu'à 5 que vous marquez avec Garder. Avec Tank Toolset ou Healer Toolset installé, l'onglet Test liste aussi votre carte la plus récente dans chaque rôle.
 
 ## Pareil dans chaque rôle

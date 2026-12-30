@@ -112,6 +112,8 @@ Eine Stufe braucht sowohl ihren Schaden als auch ihre Spielzeilen:
 - **Fortgeschritten**: 110.000 DPS und 4 der 6 Zeilen am Ziel.
 - **Experte**: 150.000 DPS und jede Zeile am Ziel.
 
+**Vorzeitig beendet?** Klicke auf **Test stoppen** oder scheitere, und der Tab Test zeigt deine Ergebnisse bis dahin und die Stufe, die sie ergeben würden. Ein vorzeitig beendeter Test gibt keine Karte.
+
 Wer besteht, bekommt eine **DPS-Qualifikationskarte** mit einem Prüfcode. **Für Discord kopieren** gibt einen Beitrag zum Einfügen. Jeder mit dem Addon kann eine Karte mit `/fdps verify CODE @account` prüfen. **Behalten** auf einer Karte hält sie fest: Deine 10 neuesten Karten bleiben ohnehin, dazu bis zu 5, die du mit Behalten markierst. Ist Tank Toolset oder Healer Toolset installiert, listet der Reiter Test außerdem deine neueste Karte in jeder Rolle.
 
 ## In jeder Rolle gleich

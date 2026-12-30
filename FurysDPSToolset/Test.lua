@@ -61,10 +61,30 @@ local function Tick(run)
     end
 end
 
+-- The test ended early: your numbers up to now. The level is what this damage would give with the dummy killed; on
+-- another dummy there is none.
+local function SoFar(run)
+    local now = GetFrameTimeMilliseconds()
+    local rec = run.rec
+    if not rec then
+        local F = FirstHit(run) and DT.Fight.Current()
+        if not F or F.casts == 0 or F.dmg == 0 then return nil end
+        rec = DT.Fight.Record(now)
+    end
+    local right = rec.tgtMax >= DUMMY_LOW and rec.tgtMax <= DUMMY_HIGH
+    return { ms = rec.ms, tier = right and DT.Report.Level(rec, true) or nil, rec = rec, Draw = function(L)
+        L.Add(string.format(GetString(SI_FURYSDPSTOOLSET_CARD_DPS), DT.Theme.Num(zo_round(rec.dps)),
+            DT.Clock(rec.ms), rec.target or ""), "warn")
+        L.Add(GetString(SI_LIBFURY_YOUR_NUMBERS), "title")
+        DT.Report.Rows(L, rec)
+    end }
+end
+
 -- The fight ended: judge it.
 local function OnFightEnd(rec)
     local run = Q.Run()
     if not run or not run.started then return end
+    run.rec = rec
     if rec.tgtMax < DUMMY_LOW or rec.tgtMax > DUMMY_HIGH then
         return Q.Fail(GetString(SI_FURYSDPSTOOLSET_FAIL_NOT_DUMMY))
     end
@@ -121,7 +141,7 @@ Q = RoleTest.New(DT, {
     name = "FurysDPSToolset_Test", key = "FurysDPSToolset-Qualify-1", command = "/fdps",
     cards = "cards", count = "cardCount", kept = "kept", boxPos = "testBoxPos",
     checks = { RoleTest.House(SI_FURYSDPSTOOLSET_NOT_IN_A_HOUSE), RoleTest.ALONE },
-    tick = Tick,
+    tick = Tick, soFar = SoFar,
     elapsed = function(run)
         local hitAt = FirstHit(run)
         return hitAt and GetFrameTimeMilliseconds() - hitAt or 0

@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.30.03
+- **DPS test: results so far.** Stop the test, or fail it, and the Test tab shows your DPS up to then, each line with your number and the aim, what to fix, and the level those numbers would give with the dummy killed. A test that ends early still gives no card.
+- Needs LibFury 2026.12.30.05.
+
 ## 2026.12.30.02
 - **Same look as the Tank and Healer Toolset.** The Fights tab and the Setup check tab show rows with columns instead of sentences. Point at a row for the full sentence. No number changed.
 - A fight now comes in the same order in all three toolsets: What to fix, Your numbers, What you kept up, the graph, Your skills, the two sheets. "The lines" are in "Your numbers" with your number and the aim side by side. "What your skills did" is "Your skills" and has its own tick in Parts of a fight.
