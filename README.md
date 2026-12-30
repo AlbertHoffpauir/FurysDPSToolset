@@ -53,7 +53,7 @@ Six tabs.
 
 - **Overview**: your role, what your bars hold, which parts are on, your last fight and your last card.
 - **Setup check**: your penetration against the enemy's armor, your critical damage against the cap, what the addon read from your bars and weapons, generic gear lines (pieces that can still be upgraded to gold, pieces under your level, missing enchants or traits) and whether you are ready (food, mundus stone, weapon charge, empty slots, unspent points).
-- **Fights**: the newest 10 fights, each with a graph of its damage, its six lines, what to fix and its two sheets. **Keep** holds a fight past the newest 10 (up to 50), **Name** gives it a name, **Post** puts one line in chat, **Delete** removes it.
+- **Fights**: the newest 10 fights, each with a graph of its damage, its lines, what to fix and its two sheets. **Keep** holds a fight past the newest 10 (up to 50), **Name** gives it a name, **Post** puts one line in chat, **Delete** removes it.
 - **Test**: the DPS test and your cards.
 - **Trackers**: your own trackers, picked from the effects the game showed in your last fight. Tick an effect to track it (up to 12).
 - **Learn**: what damage guides agree on, the growth path, and short Why cards behind the numbers.

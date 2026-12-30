@@ -55,7 +55,7 @@ Seis pestañas.
 
 - **Resumen**: tu rol, lo que tienen tus barras, qué partes están activadas, tu último combate y tu última tarjeta.
 - **Revisión de la configuración**: tu penetración frente a la armadura del enemigo, tu daño crítico frente al tope, lo que el addon leyó de tus barras y armas, líneas generales de equipo (piezas que aún pueden mejorarse a oro, piezas por debajo de tu nivel, encantamientos o rasgos que faltan) y si estás listo (comida, piedra de Mundus, carga del arma, espacios vacíos, puntos sin gastar).
-- **Combates**: los 10 combates más recientes, cada uno con un gráfico de su daño, sus seis líneas, qué corregir y sus dos hojas. **Conservar** guarda un combate más allá de los 10 más recientes (hasta 50), **Nombrar** le da un nombre, **Publicar** pone una línea en el chat, **Borrar** lo quita.
+- **Combates**: los 10 combates más recientes, cada uno con un gráfico de su daño, sus líneas, qué corregir y sus dos hojas. **Conservar** guarda un combate más allá de los 10 más recientes (hasta 50), **Nombrar** le da un nombre, **Publicar** pone una línea en el chat, **Borrar** lo quita.
 - **Examen**: el examen de DPS y tus tarjetas.
 - **Rastreadores**: tus propios rastreadores, elegidos entre los efectos que el juego mostró en tu último combate. Marca un efecto para seguirlo (hasta 12).
 - **Aprender**: en qué coinciden las guías de daño, el camino de progreso y tarjetas cortas de Por qué detrás de los números.

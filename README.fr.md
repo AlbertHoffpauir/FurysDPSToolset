@@ -55,7 +55,7 @@ Six onglets.
 
 - **Aperçu** : votre rôle, ce que contiennent vos barres, quelles parties sont actives, votre dernier combat et votre dernière carte.
 - **Vérification du build** : votre pénétration face à l'armure de l'ennemi, vos dégâts critiques face au plafond, ce que l'addon a lu de vos barres et de vos armes, des lignes générales sur l'équipement (pièces qui peuvent encore être améliorées en or, pièces sous votre niveau, enchantements ou traits manquants) et si vous êtes prêt (nourriture, pierre de Mundus, charge de l'arme, emplacements vides, points non dépensés).
-- **Combats** : les 10 combats les plus récents, chacun avec un graphique de ses dégâts, ses six lignes, quoi corriger et ses deux feuilles. **Garder** conserve un combat au-delà des 10 plus récents (jusqu'à 50), **Nom** lui donne un nom, **Publier** met une ligne dans le chat, **Supprimer** le retire.
+- **Combats** : les 10 combats les plus récents, chacun avec un graphique de ses dégâts, ses lignes, quoi corriger et ses deux feuilles. **Garder** conserve un combat au-delà des 10 plus récents (jusqu'à 50), **Nom** lui donne un nom, **Publier** met une ligne dans le chat, **Supprimer** le retire.
 - **Test** : le test de DPS et vos cartes.
 - **Suivis** : vos propres suivis, choisis parmi les effets que le jeu a montrés dans votre dernier combat. Cochez un effet pour le suivre (jusqu'à 12).
 - **Apprendre** : ce sur quoi les guides de dégâts s'accordent, le chemin de progression et de courtes cartes Pourquoi derrière les chiffres.

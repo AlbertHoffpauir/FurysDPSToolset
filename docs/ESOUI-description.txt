@@ -87,7 +87,7 @@ A line that does not apply to your bars is left out and never counts against you
 [LIST]
 [*][B]Overview[/B]: your role, what your bars hold, which parts are on, your last fight and your last card.
 [*][B]Setup check[/B]: your penetration against the enemy's armor, your critical damage against the cap, what the addon read from your bars and weapons, generic gear lines (pieces that can still be upgraded to gold, pieces under your level, missing enchants or traits) and whether you are ready (food, mundus stone, weapon charge, empty slots, unspent points).
-[*][B]Fights[/B]: the newest 10 fights, each with a graph of its damage, its six lines, what to fix and its two sheets. [B]Keep[/B] holds a fight past the newest 10 (up to 50), [B]Name[/B] gives it a name, [B]Post[/B] puts one line in chat, [B]Delete[/B] removes it.
+[*][B]Fights[/B]: the newest 10 fights, each with a graph of its damage, its lines, what to fix and its two sheets. [B]Keep[/B] holds a fight past the newest 10 (up to 50), [B]Name[/B] gives it a name, [B]Post[/B] puts one line in chat, [B]Delete[/B] removes it.
 [*][B]Test[/B]: the DPS test and your cards.
 [*][B]Trackers[/B]: your own trackers, picked from the effects the game showed in your last fight. Tick an effect to track it (up to 12).
 [*][B]Learn[/B]: what damage guides agree on, the growth path, and short Why cards behind the numbers.

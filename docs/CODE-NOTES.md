@@ -40,7 +40,7 @@ Above `local DT = FurysDPSToolset`:
 Fury's DPS Toolset - saved fights (the Fights tab of the DPS Toolset window)
 With "Keep fights" on, a fight's record is kept when it ends: the newest 10. A fight you mark
 with Keep stays until you delete it (up to 20). The tab shows one fight at a time: its head line,
-a graph of your damage over the fight, the 6 lines and "What to fix", with buttons to its two
+a graph of your damage over the fight, the lines and "What to fix", with buttons to its two
 sheets. You can name a fight and put a short summary of it in your chat box.
 No card and no level: those are for the test.
 ```

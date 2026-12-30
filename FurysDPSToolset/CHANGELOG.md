@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.30.01
+- Fixed: the time your ultimate sat ready and unused kept counting after your last hit, until combat ended. So you could be blamed for time with nothing left to hit. It now stops at your last hit. Fights you kept before keep their old number.
+- The heading "The 6 lines" is now "The lines", because a line that doesn't fit your build is left out.
+
 ## 2026.12.28.04
 - A kept fight now also holds every cast one by one: when, how much time was lost before it, the light attack before it and what the rotation bar asked for. It is for finding out where the time goes; the windows don't show it yet.
 - Size: about 40 letters more for each cast of a kept fight, 600 casts at most. Nothing new is read from the game.

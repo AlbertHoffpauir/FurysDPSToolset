@@ -65,7 +65,7 @@ local function NewFight(startMs)
         series = {}, seriesN = 0,   -- damage per 2 seconds from your first hit, for the graph on Fights
         abil = {}, targets = {}, enchN = {}, setN = {}, statusN = {},
         keep = {}, early = 0, line = {},
-        finCasts = 0, ultCasts = 0, ultLong = 0,
+        finCasts = 0, ultCasts = 0, ultLong = 0, ultWait = 0,
         main = magMax >= stamMax and COMBAT_MECHANIC_FLAGS_MAGICKA or COMBAT_MECHANIC_FLAGS_STAMINA,
         low = 1, res = { magicka = { g = 0, s = 0 }, stamina = { g = 0, s = 0 }, ultimate = { g = 0, s = 0 } },
         stat = {}, statDmg = 0, pen = { sum = 0, w = 0, max = 0, overW = 0, base = 0 },
@@ -275,6 +275,7 @@ local function OnDamage(pet, result, isError, abilityName, _, _, _, _, targetNam
     local now = GetFrameTimeMilliseconds()
     F.firstHit = F.firstHit or now
     F.lastHit = now
+    F.ultLong = F.ultWait   -- a wait counts once you hit again: after your last hit there is nothing to use it on
     F.dmg = F.dmg + hitValue
     local bucket = math.floor((now - F.firstHit) / SERIES_MS) + 1
     if bucket <= SERIES_MAX then
@@ -423,7 +424,7 @@ local function Tick()
         F.ultNow = ult
         if ult >= F.sk.ultCost then
             F.readySince = F.readySince or now
-            if now - F.readySince > F.ultLong then F.ultLong = now - F.readySince end
+            if now - F.readySince > F.ultWait then F.ultWait = now - F.readySince end
         else
             F.readySince = nil
         end

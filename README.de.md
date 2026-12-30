@@ -55,7 +55,7 @@ Sechs Reiter.
 
 - **Übersicht**: deine Rolle, was deine Leisten enthalten, welche Teile an sind, dein letzter Kampf und deine letzte Karte.
 - **Aufbau-Check**: deine Durchdringung gegen die Rüstung des Gegners, dein kritischer Schaden gegen die Obergrenze, was das Addon von deinen Leisten und Waffen gelesen hat, allgemeine Ausrüstungszeilen (Teile, die noch auf Gold verbessert werden können, Teile unter deiner Stufe, fehlende Verzauberungen oder Eigenschaften) und ob du bereit bist (Essen, Mundusstein, Waffenladung, leere Plätze, nicht ausgegebene Punkte).
-- **Kämpfe**: die neuesten 10 Kämpfe, jeder mit einem Diagramm seines Schadens, seinen sechs Zeilen, was zu verbessern ist, und seinen zwei Blättern. **Behalten** hebt einen Kampf über die neuesten 10 hinaus auf (bis zu 50), **Name** gibt ihm einen Namen, **Posten** setzt eine Zeile in den Chat, **Löschen** entfernt ihn.
+- **Kämpfe**: die neuesten 10 Kämpfe, jeder mit einem Diagramm seines Schadens, seinen Zeilen, was zu verbessern ist, und seinen zwei Blättern. **Behalten** hebt einen Kampf über die neuesten 10 hinaus auf (bis zu 50), **Name** gibt ihm einen Namen, **Posten** setzt eine Zeile in den Chat, **Löschen** entfernt ihn.
 - **Test**: der DPS-Test und deine Karten.
 - **Tracker**: deine eigenen Tracker, gewählt aus den Effekten, die das Spiel in deinem letzten Kampf gezeigt hat. Hake einen Effekt an, um ihn zu verfolgen (bis zu 12).
 - **Lernen**: worin sich Schadensleitfäden einig sind, der Wachstumsweg und kurze Warum-Karten hinter den Zahlen.
