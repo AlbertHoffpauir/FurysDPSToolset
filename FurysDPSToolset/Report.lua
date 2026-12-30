@@ -294,7 +294,7 @@ function R.Text(rec)
     end
     for _, e in ipairs(rec.procs or {}) do Put(e.name, e.could and e.n .. " / " .. e.could or e.n) end
     out[#out + 1] = ""
-    Put(GetString(SI_FURYSDPSTOOLSET_ACTIVE_TIME), DT.Clock(rec.ms))
+    Put(GetString(SI_LIBFURY_ACTIVE_TIME), DT.Clock(rec.ms))
     Put(GetString(SI_LIBFURY_DAMAGE), T.Num(rec.dmg))
     Put("DPS", T.Num(zo_round(rec.dps)))
     out[#out + 1] = ""

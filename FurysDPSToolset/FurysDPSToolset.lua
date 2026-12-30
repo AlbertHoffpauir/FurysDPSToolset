@@ -57,7 +57,7 @@ DT.START_SECTIONS = {
         GetString(SI_FURYSDPSTOOLSET_GUIDE_5_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_5_B) } },
     { title = GetString(SI_FURYSDPSTOOLSET_DPS_TEST), lines = {
         GetString(SI_FURYSDPSTOOLSET_GUIDE_6_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_6_B), GetString(SI_FURYSDPSTOOLSET_GUIDE_6_C) } },
-    { title = GetString(SI_FURYSDPSTOOLSET_GUIDE_7_TITLE), lines = { GetString(SI_FURYSDPSTOOLSET_GUIDE_7_A) } },
+    { title = GetString(SI_LIBFURY_COMMANDS_AND_KEYS), lines = { GetString(SI_FURYSDPSTOOLSET_GUIDE_7_A) } },
 }
 
 -- Saved settings of older versions: the switches of a box are the ticked lines of it now.

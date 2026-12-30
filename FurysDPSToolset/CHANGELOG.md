@@ -7,7 +7,7 @@
 - The test card shows the lines the same way.
 - Learn: where each goal is shown is a small line under it. "What each part does" has a Video tutorial button at the top.
 - Size: 16 new short texts in each language file for the rows and headings. Nothing new is read from the game or saved.
-- Needs LibFury 2026.12.30.03.
+- Needs LibFury 2026.12.30.04.
 
 ## 2026.12.30.01
 - Fixed: the time your ultimate sat ready and unused kept counting after your last hit, until combat ended. So you could be blamed for time with nothing left to hit. It now stops at your last hit. Fights you kept before keep their old number.
