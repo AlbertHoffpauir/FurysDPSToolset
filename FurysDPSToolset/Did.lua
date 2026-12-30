@@ -103,15 +103,19 @@ local function RowText(row, rec)
         DT.Pct(rec.dmg > 0 and row.dmg / rec.dmg or 0))
 end
 
--- On the Fights tab, under "What to fix".
+-- On the Fights tab: a row for each skill.
 function Did.Draw(lines, rec)
     if not rec.did or #rec.did == 0 then return end
-    lines.Add(GetString(SI_FURYSDPSTOOLSET_DID_TITLE), "title")
+    lines.Add(GetString(SI_LIBFURY_YOUR_SKILLS), "title")
     lines.Add(GetString(SI_FURYSDPSTOOLSET_DID_NOTE), "sub")
+    lines.Heads(GetString(SI_LIBFURY_H_PER_CAST), GetString(SI_LIBFURY_H_CASTS), GetString(SI_LIBFURY_SHARE))
     for _, row in ipairs(rec.did) do
-        if row.dmg > 0 then lines.Add(RowText(row, rec)) end
+        if row.dmg > 0 then
+            lines.Row(row.name, { LibFury.Num(zo_round(row.dmg / row.n)), tostring(row.n),
+                { DT.Pct(rec.dmg > 0 and row.dmg / rec.dmg or 0), "sub" } }, RowText(row, rec))
+        end
         if row.cut then
-            lines.Add(Say(SI_FURYSDPSTOOLSET_DID_CUT, DT.Theme.Fmt("%.1f", row.cut / 1000), zo_round(row.dur / 1000)), "sub", 2)
+            lines.Add("    " .. Say(SI_FURYSDPSTOOLSET_DID_CUT, DT.Theme.Fmt("%.1f", row.cut / 1000), zo_round(row.dur / 1000)), "sub", 2)
         end
     end
 end
@@ -120,7 +124,7 @@ end
 function Did.Text(out, rec)
     if not rec.did or #rec.did == 0 then return end
     out[#out + 1] = ""
-    out[#out + 1] = GetString(SI_FURYSDPSTOOLSET_DID_TITLE)
+    out[#out + 1] = GetString(SI_LIBFURY_YOUR_SKILLS)
     for _, row in ipairs(rec.did) do
         if row.dmg > 0 then
             out[#out + 1] = table.concat({ row.name, DT.Theme.Num(zo_round(row.dmg / row.n)), row.n }, "\t")

@@ -7,7 +7,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.30.01"
+DT.version = "2026.12.30.02"
 
 DT.defaults = {
     welcomed = false,
@@ -67,6 +67,11 @@ local function Upgrade(sv)
         { alertFinisher = "finisher", alertOff = "off", alertUlt = "ult", alertDry = "dry", alertPotion = "potion" })
     Roles.FieldsToLines(sv, "live", { liveTime = "time", liveDps = "dps", liveBoss = "boss" })
     for _, rec in ipairs(sv.fights or {}) do rec.ended = rec.ended or rec.time end
+    -- Two parts of a fight came out of older ones: each shows when the part it was in did.
+    local shows = sv.fightsLines
+    for part, from in pairs(shows and { ["dps.kept"] = "dps.lines", ["dps.skills"] = "dps.fix" } or {}) do
+        if shows[part] == nil then shows[part] = shows[from] end
+    end
 end
 
 -- Boxes, windows, moving, when a box shows, steps, Start here, slash command, settings page and load are

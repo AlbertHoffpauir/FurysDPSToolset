@@ -1,5 +1,14 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.30.02
+- **Same look as the Tank and Healer Toolset.** The Fights tab and the Setup check tab show rows with columns instead of sentences. Point at a row for the full sentence. No number changed.
+- A fight now comes in the same order in all three toolsets: What to fix, Your numbers, What you kept up, the graph, Your skills, the two sheets. "The lines" are in "Your numbers" with your number and the aim side by side. "What your skills did" is "Your skills" and has its own tick in Parts of a fight.
+- New part "What you kept up": each long effect with its casts, how long it lasts and how much of the fight it was up. It shows when "Your numbers" was ticked.
+- The test card shows the lines the same way.
+- Learn: where each goal is shown is a small line under it. "What each part does" has a Video tutorial button at the top.
+- Size: 16 new short texts in each language file for the rows and headings. Nothing new is read from the game or saved.
+- Needs LibFury 2026.12.30.03.
+
 ## 2026.12.30.01
 - Fixed: the time your ultimate sat ready and unused kept counting after your last hit, until combat ended. So you could be blamed for time with nothing left to hit. It now stops at your last hit. Fights you kept before keep their old number.
 - The heading "The 6 lines" is now "The lines", because a line that doesn't fit your build is left out.

@@ -112,8 +112,8 @@ local function FillCard(L, card)
     L.Add(Mark(card.dps >= AIM.dps[3])
         .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_DPS_NEEDS), Num(zo_round(card.dps)), Num(AIM.dps[3])))
     L.Add(Mark(card.ok == card.lines) .. string.format(GetString(SI_FURYSDPSTOOLSET_CARD_LINES), card.ok, card.lines))
-    L.Add(GetString(SI_FURYSDPSTOOLSET_THE_LINES), "title")
-    for _, line in ipairs(DT.Report.Lines(rec)) do L.Add(Mark(line.ok) .. line.text) end
+    L.Add(GetString(SI_LIBFURY_YOUR_NUMBERS), "title")
+    DT.Report.Rows(L, rec)
     Q.AddCode(L, card)
 end
 
