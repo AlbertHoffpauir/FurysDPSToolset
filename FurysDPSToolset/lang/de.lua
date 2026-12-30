@@ -252,5 +252,7 @@ SI_FURYSDPSTOOLSET_R_LOWEST = "Niedrigste Ressource",
 SI_FURYSDPSTOOLSET_R_NEVER = "Nie",
 SI_FURYSDPSTOOLSET_AT_MOST = "höchstens %s",
 SI_FURYSDPSTOOLSET_OVER = "über %s",
+SI_FURYSDPSTOOLSET_TILE_KILL = "von voll bis tot",
+SI_FURYSDPSTOOLSET_CARD_PAGE_TIP = "Seite 2: die Karte als Liste: was jede Stufe verlangt, deine Zahlen und die Schaltflächen beider Blätter.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

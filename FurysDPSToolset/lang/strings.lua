@@ -253,5 +253,7 @@ SI_FURYSDPSTOOLSET_R_LOWEST = "Lowest resource",
 SI_FURYSDPSTOOLSET_R_NEVER = "Never",
 SI_FURYSDPSTOOLSET_AT_MOST = "%s at most",
 SI_FURYSDPSTOOLSET_OVER = "over %s",
+SI_FURYSDPSTOOLSET_TILE_KILL = "full to dead",
+SI_FURYSDPSTOOLSET_CARD_PAGE_TIP = "Page 2: the card as a list: what each level asks for, your numbers, and the buttons of both sheets.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

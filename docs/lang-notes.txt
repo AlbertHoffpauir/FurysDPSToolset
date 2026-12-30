@@ -59,3 +59,5 @@ SI_FURYSDPSTOOLSET_GOAL_5_WHERE	Learn tab, small line under a goal, after "Shown
 SI_FURYSDPSTOOLSET_GOAL_6_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
 SI_FURYSDPSTOOLSET_GOAL_7_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
 SI_FURYSDPSTOOLSET_GOAL_8_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSDPSTOOLSET_TILE_KILL	Qualification Card | 24 | small print under the Time number
+SI_FURYSDPSTOOLSET_CARD_PAGE_TIP	Qualification Card | none | hover text of the Page 2 button

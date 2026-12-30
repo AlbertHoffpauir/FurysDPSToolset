@@ -252,5 +252,7 @@ SI_FURYSDPSTOOLSET_R_LOWEST = "资源最低点",
 SI_FURYSDPSTOOLSET_R_NEVER = "从未",
 SI_FURYSDPSTOOLSET_AT_MOST = "最多 %s",
 SI_FURYSDPSTOOLSET_OVER = "高于 %s",
+SI_FURYSDPSTOOLSET_TILE_KILL = "从满血到击杀",
+SI_FURYSDPSTOOLSET_CARD_PAGE_TIP = "第 2 页：以列表显示卡片：每个等级的要求、你的数值，以及两张表的按钮。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

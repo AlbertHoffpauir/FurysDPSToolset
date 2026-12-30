@@ -252,5 +252,7 @@ SI_FURYSDPSTOOLSET_R_LOWEST = "Наименьший ресурс",
 SI_FURYSDPSTOOLSET_R_NEVER = "Ни разу",
 SI_FURYSDPSTOOLSET_AT_MOST = "не больше %s",
 SI_FURYSDPSTOOLSET_OVER = "больше %s",
+SI_FURYSDPSTOOLSET_TILE_KILL = "от полного до смерти",
+SI_FURYSDPSTOOLSET_CARD_PAGE_TIP = "Стр. 2: карточка списком: что требует каждый уровень, ваши числа и кнопки обоих листов.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

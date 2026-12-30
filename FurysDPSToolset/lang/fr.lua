@@ -252,5 +252,7 @@ SI_FURYSDPSTOOLSET_R_LOWEST = "Ressource la plus basse",
 SI_FURYSDPSTOOLSET_R_NEVER = "Jamais",
 SI_FURYSDPSTOOLSET_AT_MOST = "%s au plus",
 SI_FURYSDPSTOOLSET_OVER = "plus de %s",
+SI_FURYSDPSTOOLSET_TILE_KILL = "de plein à mort",
+SI_FURYSDPSTOOLSET_CARD_PAGE_TIP = "Page 2 : la carte en liste : ce que demande chaque niveau, vos chiffres et les boutons des deux feuilles.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

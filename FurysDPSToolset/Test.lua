@@ -115,6 +115,34 @@ local function AddDiscord(out, card)
     end
 end
 
+-- What LibFury draws on the card (RoleCard.lua there): three numbers, then the lines with a check or a cross.
+local OK_ICON, NO_ICON = "/esoui/art/cadwell/check.dds", "/esoui/art/buttons/decline_up.dds"
+local function Spec(card)
+    local AIM, Num, rec = DT.Report.AIM, DT.Theme.Num, card.rec
+    local rows = {}
+    for i, line in ipairs(DT.Report.Lines(rec)) do
+        rows[i] = { name = line.name, text = line.you, icon = line.ok and OK_ICON or NO_ICON, level = line.ok and 2 or 0 }
+    end
+    local why = ""   -- what the next level asks for
+    if card.tier == 1 then
+        why = string.format(GetString(SI_FURYSDPSTOOLSET_CARD_ADVANCED), Num(AIM.dps[2]), card.need, card.lines)
+    elseif card.tier == 2 then
+        why = string.format(GetString(SI_FURYSDPSTOOLSET_CARD_EXPERT), Num(AIM.dps[3]))
+    end
+    return {
+        where = DT.Theme.DateTime(card.time),
+        tiles = {
+            { "DPS", Num(zo_round(card.dps)), rec.target or "" },
+            { zo_strupper(GetString(SI_LIBFURY_TIME)), DT.Clock(card.ms), GetString(SI_FURYSDPSTOOLSET_TILE_KILL) },
+            { zo_strupper(GetString(SI_FURYSDPSTOOLSET_THE_LINES)), string.format("%d / %d", card.ok, card.lines),
+                string.format(GetString(SI_FURYSDPSTOOLSET_CARD_LINES), card.ok, card.lines) },
+        },
+        rowsHead = GetString(SI_LIBFURY_YOUR_NUMBERS), rows = rows, valueWidth = 110,
+        why = why,
+    }
+end
+
+-- Page 2 of the card: the card as a list, with the buttons of both sheets.
 local function FillCard(L, card)
     local AIM = DT.Report.AIM
     local Num = DT.Theme.Num
@@ -160,6 +188,7 @@ Q = RoleTest.New(DT, {
             string.format(GetString(SI_FURYSDPSTOOLSET_VERIFY_LINES), ok)
     end,
     width = 760,
+    drawn = { brand = "FURY'S DPS TOOLSET", spec = Spec, tips = { page2 = SI_FURYSDPSTOOLSET_CARD_PAGE_TIP } },
     buttons = {
         { key = "One", text = SI_FURYSDPSTOOLSET_SHEET_1_SHORT, width = 90, tip = SI_FURYSDPSTOOLSET_SHEET_1_TIP,
             click = function(card) DT.Sheets.Show(card.rec, 1) end },

@@ -252,5 +252,7 @@ SI_FURYSDPSTOOLSET_R_LOWEST = "リソースの最低値",
 SI_FURYSDPSTOOLSET_R_NEVER = "なし",
 SI_FURYSDPSTOOLSET_AT_MOST = "%s 以内",
 SI_FURYSDPSTOOLSET_OVER = "%s 超",
+SI_FURYSDPSTOOLSET_TILE_KILL = "満タンから撃破まで",
+SI_FURYSDPSTOOLSET_CARD_PAGE_TIP = "ページ2: カードの一覧表示。各レベルの条件、あなたの数値、2枚のシートのボタン。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
