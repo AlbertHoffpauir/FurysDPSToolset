@@ -4,7 +4,7 @@
 - **A drawn Qualification Card**, the same one the Tank Toolset has: the crest with your level, three big numbers (DPS, time, lines at their aim), each line with a check or a cross, the ladder of levels and the verify code. It is made for a screenshot. Cards you already have show this way too.
 - **Page 2** holds what the old card listed (what each level asks for and your numbers) and the buttons of both sheets. "Page 1" brings the card back.
 - No number and no aim changed.
-- Needs LibFury 2026.12.30.07.
+- Needs LibFury 2026.12.30.08.
 
 ## 2026.12.30.04
 - **One color rule for how long something was up**, the same on every page of the Tank, Healer and DPS Toolset: green from 90% of the time, yellow from 70%, red under that.
