@@ -1,5 +1,10 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.30.04
+- **One color rule for how long something was up**, the same on every page of the Tank, Healer and DPS Toolset: green from 90% of the time, yellow from 70%, red under that.
+- "What you kept up" and "What to fix": an effect turns red under 70% (it was 75%). The DPS test keeps its own aims.
+- Needs LibFury 2026.12.30.06.
+
 ## 2026.12.30.03
 - **DPS test: results so far.** Stop the test, or fail it, and the Test tab shows your DPS up to then, each line with your number and the aim, what to fix, and the level those numbers would give with the dummy killed. A test that ends early still gives no card.
 - Needs LibFury 2026.12.30.05.
