@@ -622,20 +622,7 @@ function FI.Record(endMs)
         abil[#abil + 1] = rest
     end
     rec.abil = abil
-    -- weapon enchants: fired, and how often the cooldown allowed while you stood on that bar
-    rec.ench = {}
-    for _, e in ipairs(sk.enchants) do
-        local barIndex = e.bar == HOTBAR_CATEGORY_BACKUP and 2 or 1
-        local n = F.enchN[e] or 0
-        for _, b in ipairs(rec.buffs) do   -- lean-ok: takes the highest count of several effects, searches for nothing
-            if EnchantOf(sk, b.name) == e then n = math.max(n, b.n) end
-        end
-        for _, b in ipairs(rec.debuffs) do   -- lean-ok: as above
-            if EnchantOf(sk, b.name) == e then n = math.max(n, b.n) end
-        end
-        local could = math.floor(rec.ms * rec.bars[barIndex].time / e.cd)
-        rec.ench[#rec.ench + 1] = { name = e.name, bar = barIndex, n = n, could = math.max(could, n), poison = e.poison or nil }
-    end
+    DT.Did.Enchants(F, rec, EnchantOf)
     DT.Did.Collect(F, rec, lastHit)
     rec.procs = ProcRows(sk, rec.ms, rec.bars)
     return rec

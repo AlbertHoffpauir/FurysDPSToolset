@@ -1,5 +1,6 @@
 -- Fury's DPS Toolset - what your skills did: the damage of each cast, how often you cast it and its share of the
--- fight, a last cast the end of the fight cut short, and light attacks that were pressed but hit nothing.
+-- fight, a last cast the end of the fight cut short, light attacks that were pressed but hit
+-- nothing, and how often your weapon enchants fired.
 -- Results only: it never says which skill to use.
 
 local DT = FurysDPSToolset
@@ -8,6 +9,7 @@ DT.Did = Did
 
 local NAME = "FurysDPSToolset_Did"
 local MOST = 14                 -- skills kept with a fight
+local BERSERKER = 21230         -- the buff of a Weapon Damage enchant: its name has nothing of the enchant's
 local CUT_MS = 1000             -- a last cast that lost less than this is not worth a line
 
 local function Say(id, ...) return string.format(GetString(id), ...) end
@@ -106,6 +108,39 @@ function Did.Collect(F, rec, lastHit)
     end)
     for i = #list, MOST + 1, -1 do list[i] = nil end
     rec.did = list
+end
+
+local function IsWeaponDamage(enchant)
+    for _, weapon in ipairs(LibFury.Loadout.Weapons()) do
+        if weapon.bar == enchant.bar and weapon.enchant == enchant.name then
+            return GetEnchantSearchCategoryType(GetItemLinkFinalEnchantId(weapon.link)) == ENCHANTMENT_SEARCH_CATEGORY_BERSERKER
+        end
+    end
+    return false
+end
+
+-- Times a weapon enchant fired: by its hits, or by its effect on you or the enemy, whichever saw more.
+local function Fired(F, enchant, EnchantOf)
+    local n = F.enchN[enchant] or 0
+    local buff = IsWeaponDamage(enchant) and F.buffs[zo_strformat(SI_ABILITY_NAME, GetAbilityName(BERSERKER))]
+    if buff then n = math.max(n, buff.n) end
+    for _, effects in ipairs({ F.buffs, F.debuffs }) do
+        for name, effect in pairs(effects) do   -- lean-ok: takes the highest count of several effects, searches for nothing
+            if EnchantOf(F.sk, name) == enchant then n = math.max(n, effect.n) end
+        end
+    end
+    return n
+end
+
+-- rec.ench: how often each weapon enchant fired, and how often its cooldown allowed while you stood on that bar.
+function Did.Enchants(F, rec, EnchantOf)
+    rec.ench = {}
+    for _, e in ipairs(F.sk.enchants) do
+        local bar = e.bar == HOTBAR_CATEGORY_BACKUP and 2 or 1
+        local n = Fired(F, e, EnchantOf)
+        local could = math.floor(rec.ms * rec.bars[bar].time / e.cd)
+        rec.ench[#rec.ench + 1] = { name = e.name, bar = bar, n = n, could = math.max(could, n), poison = e.poison or nil }
+    end
 end
 
 local function RowText(row, rec)

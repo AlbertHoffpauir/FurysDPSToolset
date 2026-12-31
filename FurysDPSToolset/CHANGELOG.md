@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.31.01
+- **A Weapon Damage enchant is counted now.** "What to fix" said it fired 0 times, because its effect has another name (Berserker). Fights you already have keep their numbers.
+- "Your rotation": the tip says how a lost light attack looks (a small X between two skills), and that a letter or number on an icon is its key.
+
 ## 2026.12.30.09
 - **"Your rotation" shows by itself.** If you already had the DPS Toolset, its tick in Parts of a fight was off, so you never saw it. It is on now when "Your numbers" is on, and you can still untick it. A reload of the UI is enough.
 - Fixed: the small icon of what the bar asked for, and the name of a skill without a picture, could stay behind or stretch when the strip moved.
