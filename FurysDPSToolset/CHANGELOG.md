@@ -2,6 +2,7 @@
 
 ## 2026.12.30.09
 - **"Your rotation" shows by itself.** If you already had the DPS Toolset, its tick in Parts of a fight was off, so you never saw it. It is on now when "Your numbers" is on, and you can still untick it. A reload of the UI is enough.
+- Fixed: the small icon of what the bar asked for, and the name of a skill without a picture, could stay behind or stretch when the strip moved.
 
 ## 2026.12.30.08
 - **A bash no longer counts as a light or heavy attack.** The game reports both the same way, so "Weapon attacks" was too high and a missed light attack could hide behind a bash. Fights you already have keep their numbers.
