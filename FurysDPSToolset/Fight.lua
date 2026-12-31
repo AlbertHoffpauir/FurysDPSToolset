@@ -100,13 +100,12 @@ local function OnSlotUsed(slot)
     end
 end
 
--- Every cast is kept as a line of its own, to see later where the time went: ms since the first cast, bar, skill, ms
--- lost before it, ms since the light attack before it, and what the rotation bar asked for ("-" = none).
-local function KeepLine(now, bar, name, light)
+-- Every cast is kept on its own, to see later where the time went (Replay.lua writes them down): when, bar, skill, ms
+-- lost before it, ms since the light attack before it, what the rotation bar asked for, and a bash before it.
+local function KeepLine(now, bar, slot, id, name, light)
     if #F.line >= MAX_LINE then return end
-    local lost = F.readyAt and math.max(0, now - F.readyAt) or 0
-    local asked = DT.Rotation and DT.Rotation.Asked()
-    F.line[#F.line + 1] = table.concat({ now - (F.firstCast or now), bar, name, lost, light, asked or "-" }, "|")
+    F.line[#F.line + 1] = { at = now, bar = bar, slot = slot, id = id, name = name, lost = F.readyAt and math.max(0, now - F.readyAt) or 0,
+        light = light, asked = DT.Rotation and DT.Rotation.Asked(), bash = F.bashed }
 end
 
 -- A skill of yours that went off. pressedAt = set for the cast that started the fight (LibFury tells it right after
@@ -116,7 +115,8 @@ local function OnCast(slot, bar, id, _, pressedAt)
     local now = GetFrameTimeMilliseconds()
     local sk = F.sk
     local info = DT.Skills.Info(sk, id, slot)
-    KeepLine(now, bar, info.name, F.weaponSince and F.lightAt and now - F.lightAt or "-")
+    KeepLine(now, bar, slot, id, info.name, F.weaponSince and F.lightAt and now - F.lightAt or nil)
+    F.bashed = false
     -- the dead time since the skill before this one
     if F.readyAt then
         local gap = math.max(0, now - F.readyAt)
@@ -187,7 +187,7 @@ local function OnCastStopped(slot, bar, id)
     local e = F.by[bar .. ":" .. info.name]
     if not e or e.n == 0 then return end
     e.n, e.stopped = e.n - 1, (e.stopped or 0) + 1
-    if #F.line < MAX_LINE then F.line[#F.line] = F.line[#F.line] .. "|stopped" end
+    if #F.line < MAX_LINE then F.line[#F.line].stopped = true end
     F.casts, F.stopped = F.casts - 1, F.stopped + 1
     if info.line then F.finCasts = F.finCasts - 1 end
     if info.ult then F.ultCasts = F.ultCasts - 1 end
@@ -543,7 +543,7 @@ function FI.Record(endMs)
         casts = F.casts, stopped = Stopped(), lights = F.lights, heavies = F.heavies, misses = F.misses, swapMisses = F.swapMisses,
         weave = Avg(F.weaveMs, F.weaveN), longGap = F.longGap, breaks = F.breaks, lostMs = F.lostMs,
         bossDmg = F.bosses and DT.SV().bossDmgOnly or nil, heavyBuild = DT.SV().heavyBuild or nil, tgtMax = F.tgtMax,
-        version = DT.version, line = F.line, ping = GetLatency(), pressEarly = DT.SV().rotOn and DT.SV().rotEarly or nil,
+        version = DT.version, ping = GetLatency(), pressEarly = DT.SV().rotOn and DT.SV().rotEarly or nil,
         setup = DT.Report.Snapshot(),
         series = F.series, seriesMs = SERIES_MS,
         trk = DT.Trk.Report(),
@@ -677,6 +677,7 @@ local FEEDS = {
     slotUsed = OnSlotUsed,
     cast = OnCast,
     castStopped = OnCastStopped,
+    bash = function() if F then F.bashed = true end end,
     statusGiven = OnStatus,
     playerDamage = function(...) OnDamage(false, ...) end,
     petDamage = function(...) OnDamage(true, ...) end,
@@ -706,6 +707,7 @@ end
 -- A kept fight has its charges only while LibFury's fight counter runs: its clock is asked for, also with no box on.
 LibFury.Roles.Now.User(function(Want)
     if listening then Want("time") end
+    if listening and DT.Replay.KeepsSynergies() then Want("took") end
     return listening
 end)
 

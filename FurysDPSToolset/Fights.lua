@@ -145,6 +145,7 @@ LibFury.Roles.Fights(DT, {
     parts = {
         { key = "fix", name = SI_LIBFURY_WHAT_TO_FIX, draw = Fix },
         { key = "lines", name = SI_LIBFURY_YOUR_NUMBERS, draw = Numbers },
+        { key = "replay", name = SI_FURYSDPSTOOLSET_REPLAY, draw = DT.Replay.Draw },
         { key = "kept", name = SI_LIBFURY_KEPT_UP, draw = KeptUp },
         { key = "graph", name = SI_LIBFURY_FIGHT_GRAPH, draw = Graph },
         { key = "skills", name = SI_LIBFURY_YOUR_SKILLS, draw = DT.Did.Draw },

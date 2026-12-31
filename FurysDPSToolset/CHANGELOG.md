@@ -1,5 +1,16 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.30.06
+- **Your rotation, after the fight.** A kept fight on the Fights tab shows every skill you cast on a strip that looks like the rotation bar, with your keys on the skills: yellow for lost time, an X for a lost light attack, and SWAP with its key as a tile of its own. Go to start, back, forward and go to end are at its ends; hold back or forward to keep going. You can also drag the strip, turn the mouse wheel, or click a skill.
+- **Time around a bar swap** stands where it was lost: yellow before SWAP is the time after your skill, yellow behind SWAP is the time until the next one.
+- **Potions you drank and synergies you took** stand among the skills, when you have them turned on for the rotation bar.
+- The lines above it tell you about the skill at the green line: when, how much time was lost before it, and what happened to its light attack.
+- With the rotation bar on, a small icon above a skill shows what the bar asked for when you cast something else, and the line under the strip counts how often you followed it.
+- New fights keep what became of each light attack, bashes, the skill icons, their keys and the moment of each bar swap. Fights you already have work too: there each X is worked out from your timing, and all the time around a swap stands before it. Without the rotation bar you still see your casts and the lost time.
+- It has its own tick, "Your rotation", in Parts of a fight.
+- **Restart the game after this update**: it has new files, and a reload of the UI does not find those.
+- Needs LibFury 2026.12.30.09.
+
 ## 2026.12.30.05
 - **A drawn Qualification Card**, the same one the Tank Toolset has: the crest with your level, three big numbers (DPS, time, lines at their aim), each line with a check or a cross, the ladder of levels and the verify code. It is made for a screenshot. Cards you already have show this way too.
 - **Page 2** holds what the old card listed (what each level asks for and your numbers) and the buttons of both sheets. "Page 1" brings the card back.

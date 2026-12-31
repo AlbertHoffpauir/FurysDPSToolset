@@ -25,6 +25,17 @@ the test. What the words mean, everywhere in this addon:
   active time  from your first hit to your last
 ```
 
+## Replay.lua: a kept fight's rotation on the Fights tab
+
+- `rec.line` = one text per cast, `rec.used` = potions and synergies; `Replay.Lines` writes them, `Replay.Read` reads them,
+  old fights with 6 or 7 fields too. Swap moments come from EVENT_ACTIVE_WEAPON_PAIR_CHANGED.
+- `Place` gives every cast its x in px: time, plus the room of what stands before a skill (synergy, potion, SWAP, the light
+  attack behind them), the same rule as LibFury's bar. The strip moves in px, not in ms.
+- The cards are LibFury's (`Rot.Card`). They are cut at the ends of the strip by hand (`Cut`): the page scrolls already, and a
+  scroll control inside a scroll control was never tried in the game.
+- A synergy counts as taken when a hit or heal of yours has its name (LibFury `Now.OnSynergy`), so one that gives only
+  resources may be missing.
+
 ## Did.lua
 
 "What your skills did", under What to fix. `rec.did` = { { name, n, dmg, cut, dur } }: casts of both bars added together and

@@ -25,13 +25,16 @@ end
 
 local function Answer(what, slotType)
     if light and slotType == ACTION_SLOT_TYPE_LIGHT_ATTACK then
-        light:Answer(what, GetFrameTimeMilliseconds())
+        local now = GetFrameTimeMilliseconds()
+        light:Settle(now)       -- one that got no answer in time must not take this one
+        light:Answer(what, now)
     end
 end
 
 local function OnCast(_, _, _, _, pressedAt)
     if not light or pressedAt or not DT.Fight.Current() then return end
-    local now, mark = GetFrameTimeMilliseconds(), {}
+    local now = GetFrameTimeMilliseconds()
+    local mark = { at = now }
     light:Settle(now)
     light:Cast(mark, now)
     marks[#marks + 1] = mark
@@ -50,16 +53,22 @@ DT.OnRefresh(function()
     local need = DT.Fight.Needed() and true or false
     if need == listening then return end
     listening = need
+    DT.Replay.Listen(need)
     for feed, fn in pairs(FEEDS) do
         if need then LibFury.Fight.On(NAME, feed, fn) else LibFury.Fight.Off(NAME, feed) end
     end
 end)
 
-local function LightCounts()
+-- Also tells each kept cast what became of its light attack.
+local function LightCounts(line)
     if not light then return nil end
     light:Settle(math.huge)
-    local counts = { dropped = 0, noHit = 0, notPressed = 0, hit = 0 }
-    for _, mark in ipairs(marks) do counts[mark.light] = counts[mark.light] + 1 end
+    local counts, fates = { dropped = 0, noHit = 0, notPressed = 0, hit = 0 }, {}
+    for _, mark in ipairs(marks) do
+        counts[mark.light] = counts[mark.light] + 1
+        fates[mark.at] = mark.light
+    end
+    for _, cast in ipairs(line) do cast.fate = fates[cast.at] end
     light, marks = nil, nil
     return counts.dropped + counts.noHit > 0 and { dropped = counts.dropped, noHit = counts.noHit } or nil
 end
@@ -74,7 +83,8 @@ end
 -- What the record keeps: rec.did = { { name, n, dmg, cut, dur } }, the most damage first. cut = how long the last cast
 -- had run when the fight ended, when it still had time left.
 function Did.Collect(F, rec, lastHit)
-    rec.lightLost = LightCounts()
+    rec.lightLost = LightCounts(F.line)
+    rec.line, rec.used = DT.Replay.Lines(F.line)
     local by, list = {}, {}
     for _, e in pairs(F.by) do
         local row = by[e.name]
