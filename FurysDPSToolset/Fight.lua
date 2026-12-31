@@ -83,21 +83,20 @@ local function OnSlotUsed(slot)
     local now = GetFrameTimeMilliseconds()
     local bar = GetActiveHotbarCategory()
     F.bar = bar
-    if slot == 1 or slot == 2 then
-        if slot == 1 then
-            F.lights = F.lights + 1
-            local la = F.la[bar]
-            if not la then
-                la = { n = 0, waitMs = 0, waitN = 0 }
-                F.la[bar] = la
-            end
-            la.n = la.n + 1
-            F.lightAt, F.lightBar = now, bar
-        else
-            F.heavies = F.heavies + 1
-        end
-        F.weaponSince = true
+    if slot ~= 1 then return end
+    F.lights = F.lights + 1
+    local la = F.la[bar]
+    if not la then
+        la = { n = 0, waitMs = 0, waitN = 0 }
+        F.la[bar] = la
     end
+    la.n = la.n + 1
+    F.lightAt, F.lightBar, F.weaponSince = now, bar, true
+end
+
+-- LibFury tells a heavy attack from a bash; the slot can't.
+local function OnHeavy()
+    if F then F.heavies, F.weaponSince = F.heavies + 1, true end
 end
 
 -- Every cast is kept on its own, to see later where the time went (Replay.lua writes them down): when, bar, skill, ms
@@ -675,6 +674,7 @@ local FEEDS = {
     fight = OnFight,
     fightBreak = OnBreak,
     slotUsed = OnSlotUsed,
+    heavy = OnHeavy,
     cast = OnCast,
     castStopped = OnCastStopped,
     bash = function() if F then F.bashed = true end end,

@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.30.08
+- **A bash no longer counts as a light or heavy attack.** The game reports both the same way, so "Weapon attacks" was too high and a missed light attack could hide behind a bash. Fights you already have keep their numbers.
+- Needs LibFury 2026.12.30.11.
+
 ## 2026.12.30.07
 - **Start here: opening a fight by itself is no longer suggested**, and the Starting out kit no longer turns it on. The switch "Open the fight when it ends" is still there, and if you have it on it stays on.
 - **Start here: new step "Share with your group"**, with the reasons why sharing your fight numbers is good. The switch is suggested and stays off until you click it.
