@@ -1,5 +1,10 @@
 # Fury's DPS Toolset changelog
 
+## 2026.12.30.07
+- **Start here: opening a fight by itself is no longer suggested**, and the Starting out kit no longer turns it on. The switch "Open the fight when it ends" is still there, and if you have it on it stays on.
+- **Start here: new step "Share with your group"**, with the reasons why sharing your fight numbers is good. The switch is suggested and stays off until you click it.
+- Needs LibFury 2026.12.30.10.
+
 ## 2026.12.30.06
 - **Your rotation, after the fight.** A kept fight on the Fights tab shows every skill you cast on a strip that looks like the rotation bar, with your keys on the skills: yellow for lost time, an X for a lost light attack, and SWAP with its key as a tile of its own. Go to start, back, forward and go to end are at its ends; hold back or forward to keep going. You can also drag the strip, turn the mouse wheel, or click a skill.
 - **Time around a bar swap** stands where it was lost: yellow before SWAP is the time after your skill, yellow behind SWAP is the time until the next one.

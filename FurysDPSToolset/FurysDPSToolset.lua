@@ -7,7 +7,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2026.12.30.06"
+DT.version = "2026.12.30.07"
 
 DT.defaults = {
     welcomed = false,
@@ -35,7 +35,7 @@ function DT.Sec(ms) return DT.Theme.Fmt("%.2f", (ms or 0) / 1000) end
 local STEPS = {
     { key = "start",   name = GetString(SI_LIBFURY_STEP_STARTING_OUT),
       text = GetString(SI_FURYSDPSTOOLSET_SH2_1_1),
-      on = { "rhythmOn", "fightsOn", "fightsOpen" } },
+      on = { "rhythmOn", "fightsOn" } },
     { key = "dungeon", name = GetString(SI_LIBFURY_STEP_DUNGEONS),
       text = GetString(SI_FURYSDPSTOOLSET_SH2_1_2),
       on = { "keepOn", "alertsOn", "liveOn" } },
