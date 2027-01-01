@@ -9,17 +9,23 @@
 
 [CENTER][COLOR="#FFB347"][B]Beta test:[/B][/COLOR] this addon is still under development. If something is wrong, missing or gets in your way, please tell me in the comments.[/CENTER]
 
-[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.30.05) &#183; [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6). In Minion, search for each one.
+[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.30.11) &#183; [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6). In Minion, search for each one.
 [SIZE="1"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 
-[CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-six-play-lines"]Play lines[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-dps-toolset-window"]The window[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-boxes"]The boxes[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-two-sheets"]The two sheets[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-dps-test"]DPS test[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#commands"]Commands[/URL][/CENTER]
+[CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-rotation-bar"]Rotation bar[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#your-rotation"]Your rotation[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-six-play-lines"]Play lines[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-dps-toolset-window"]The window[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-boxes"]The boxes[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-two-sheets"]The two sheets[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#the-dps-test"]DPS test[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysDPSToolset/blob/main/README.md#commands"]Commands[/URL][/CENTER]
 
-New damage dealers get handed two sheets of numbers and are told to work on them. Nobody says what the numbers mean. This addon records the same things, shows the same two sheets, explains every heading on them, and then tells you what to fix, worst first. It never picks skills or sets for you: it shows what you did with your own bars.
+New damage dealers get handed two sheets of numbers and are told to work on them. Nobody says what the numbers mean, or what to press when. This addon helps before, during and after the fight. Before: your penetration and critical damage against their caps. During: the rotation bar shows which of your own skills is due, with its key and the moment for the light attack. After: Your rotation replays every skill you cast with lost time and lost light attacks marked, What to fix lists it worst first, and the two sheets guilds ask for are there with every heading explained. It never picks skills or sets for you: it works with your own bars.
 
 [CENTER][YOUTUBE]m20mnkrKvmY[/YOUTUBE]
 [SIZE="1"][URL="https://youtube.com/live/m20mnkrKvmY"]Watch it on YouTube[/URL][/SIZE][/CENTER]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Why players use it[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#A08CFF"][B]Rotation bar.[/B][/COLOR] Your own skills on a bar that slides with the time, with the one that is due, its key, and a mark for the light attack. You say what each skill is for.
+
+[COLOR="#A08CFF"][B]Your rotation, after the fight.[/B][/COLOR] Every skill you cast on a strip: yellow for lost time, a small X for a lost light attack. You see where in the fight it went wrong.
+
+[COLOR="#A08CFF"][B]Battle HUD.[/B][/COLOR] One window for every box: turn it on, pick its lines, drag it on a picture of your screen.
+
 [COLOR="#A08CFF"][B]Six play lines, each with an aim.[/B][/COLOR] Light attacks, time casting, effects kept up, finisher, ultimate, resources.
 
 [COLOR="#A08CFF"][B]What to fix, worst first.[/B][/COLOR] Every fight ends with a short list in plain words.
@@ -32,6 +38,17 @@ New damage dealers get handed two sheets of numbers and are told to work on them
 
 [COLOR="#A08CFF"][B]DPS Qualification Card.[/B][/COLOR] The standard trial dummy parse, three levels, and a code others can verify.
 
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The rotation bar, your rotation helper[/B][/COLOR][/FONT][/SIZE]
+It shows your own skills on a bar that slides with the time: what you just cast, what is due now with its key, and what comes next. A small mouse on a skill tells you when to light attack. You tell it once what each skill is for, and it works out the order from your timers. It never picks a skill for you.
+[LIST=1]
+[*]Type [FONT="Courier New"][B]/fdps hud[/B][/FONT] to open Battle HUD. Click [B]Rotation bar[/B], then the icon of your role.
+[*]Click [B]My skills[/B] on its card, or type [FONT="Courier New"][B]/fdps rotation[/B][/FONT]. Every skill on your bars already has a job, guessed from its own text. Change the ones that are wrong.
+[*]Click [B]Preview[/B] and close the window: the bar runs a made-up fight of a minute with your skills.
+[*]Go to a target dummy. Light attack when the mouse reaches the line, then press the key on the skill.
+[*]After the fight, open the [B]Fights[/B] tab. [B]Your rotation[/B] shows every skill you cast on the same kind of strip: yellow is time you lost, a small X is a lost light attack. Fix one thing and go again.
+[/LIST]
+The full guide is under [B]The rotation bar[/B] and [B]Your rotation[/B] below.
+
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]See it in game[/B][/COLOR][/FONT][/SIZE]
 [CENTER][URL="https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/see-1.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/see-1-small.jpg[/IMG][/URL] [URL="https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/see-2.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/see-2-small.jpg[/IMG][/URL]
 [SIZE="1"][I]Click a picture to see it full size. More pictures are at the top of this page.[/I][/SIZE][/CENTER]
@@ -39,41 +56,162 @@ New damage dealers get handed two sheets of numbers and are told to work on them
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Start in one minute[/B][/COLOR][/FONT][/SIZE]
 [LIST=1]
 [*]Install the addon and the three libraries, then start the game.
-[*]Type [FONT="Courier New"][B]/fdps[/B][/FONT] in chat and press Enter. The DPS Toolset window opens, and the first time the [B]Start here[/B] guide opens over it.
-[*]On [B]Where do you fight?[/B], pick Starting out, Dungeons or Trials. Nothing turns on: the switches for your step say (suggested), and you click the ones you want.
-[*]On [B]Hit hard, hit on time[/B], click [B]See them and place them[/B] and drag each box where you like it. Then go hit something.
+[*]Type [FONT="Courier New"][B]/fdps[/B][/FONT] in chat and press Enter. The DPS Toolset window opens. The first time, the [B]Start here[/B] guide opens over it.
+[*]On [B]Where do you fight?[/B], pick Starting out, Dungeons or Trials. You see the list of boxes that fit, and they turn on when you say yes.
+[*]Click [B]Open Battle HUD[/B] and drag each box in the picture of your screen to where you like it.
+[*]On [B]Rotation bar[/B], open [B]My skills[/B] and check what each skill is for. Then go hit a target dummy, and look at [B]Your rotation[/B] on the Fights tab.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
 [B]The Start here guide[/B]
-[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
+[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes a few minutes.
 [LIST]
 [*]It opens by itself the first time you open the DPS Toolset window.
-[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] closes the guide for good, the X closes it for now. Click a dot to jump to any step.
-[*]Nothing turns on by itself. Some switches say [B](suggested)[/B], but each one stays off until you click it.
-[*]The last step shows what is on and what is off.
+[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] ends the guide for good. The X or Esc closes it for now, and it goes on at the same step next time. Click a dot to jump to any step.
+[*]Nothing turns on behind your back. A starter kit shows you its list and asks first, and it never turns anything off.
 [*]The first and the last step have a button for the intro video.
-[*]Want it again? Click [B]Start here[/B] at the top of the DPS Toolset window, or type [FONT="Courier New"][B]/fdps start[/B][/FONT].
+[*]The last step shows what is on and what is off.
+[*]Want it again? Click [B]Start here[/B] at the top of the window, or type [FONT="Courier New"][B]/fdps start[/B][/FONT].
 [/LIST]
-The 7 steps. The pictures are examples, with the suggested switches clicked on.
-[B]1. Welcome to Fury's DPS Toolset[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/start-1.jpg[/IMG]
-[B]2. Where do you fight?[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/start-2.jpg[/IMG]
-[B]3. Hit hard, hit on time[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/start-3.jpg[/IMG]
-[B]4. Know your numbers[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/start-4.jpg[/IMG]
-[B]5. Look back at your fights[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/start-5.jpg[/IMG]
-[B]6. Take the DPS test[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/start-6.jpg[/IMG]
-[B]7. You're set[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysDPSToolset/main/docs/images/start-7.jpg[/IMG][/SPOILER]
+
+The 7 steps:
+[LIST=1]
+[*][B]Welcome to Fury's DPS Toolset[/B]: what the toolset is for, and what a box is: a small panel on your screen that shows one thing.
+[*][B]Where do you fight?[/B]: pick [B]Starting out[/B], [B]Dungeons[/B] or [B]Trials[/B]. The pick is a starter kit: it lists the boxes that fit, and turns them on when you say yes. [B]Open Battle HUD[/B] is here too.
+[*][B]Rotation bar[/B]: what the rotation bar is, and the way into [B]My skills[/B], where you set it up.
+[*][B]Look back at your fights[/B]: the switches that keep your fights, so you can open them later.
+[*][B]Share with your group[/B]: one switch, [B]Share my fight numbers[/B], with the reasons for it. It stays off until you click it.
+[*][B]Take the DPS test[/B]: how the test works and where your cards are.
+[*][B]You're set[/B]: what you turned on, and the buttons for the window, the page on what each part does, and the settings.
+[/LIST]
+
+[B]The three starter kits.[/B] Each one has everything in the kit before it.
+[LIST]
+[*][B]Starting out[/B]: the Rhythm box, and your fights kept.
+[*][B]Dungeons[/B]: plus what you keep up, alerts and the Battle Box.
+[*][B]Trials[/B]: plus enemy debuffs, set timers and your own trackers.
+[/LIST]
+
+The same step has a switch for a [B]heavy attack build[/B]. With it on, light attacks never count against you.
+
+You can pick a kit again later in Battle HUD, under [B]Starter kit[/B].[/SPOILER]
+[B]The rotation bar[/B]
+[SPOILER]The rotation bar is a rotation helper. It shows your own skills on a bar that slides with the time: what you just cast, what is due now with its key, and what comes next. You tell it once what each skill is for in [B]My skills[/B], and it works out the order from your timers.
+
+It never picks a skill or a set for you. It works with what is on your bars, in every role.
+
+[B]What you see[/B]
+[LIST]
+[*]A line stands for now. Left of the line is what you cast. At the line is the skill that is due, with its key on it. Right of the line is what comes next.
+[*][B]SWAP[/B] is a tile of its own: swap bars, then press the skill behind it.
+[*][B]A small mouse[/B] on the front edge of a skill is the light attack mark. When it reaches the line, light attack, then press the skill's key. An [B]X[/B] in the past marks a skill that had no light attack before it.
+[*][B]HEAVY ATTACK[/B] comes up when you have too little Magicka or Stamina for a skill.
+[*]A shield covers what comes next while the enemy can't be hurt. Your timers run on, and no time counts as lost.
+[*]You can add the words (the key and the name of the next skill), a thin countdown under the bar, a sound before each skill, the synergy you are offered, and your potion when you can drink it.
+[/LIST]
+
+[B]Set it up[/B]
+[LIST=1]
+[*]Type [FONT="Courier New"][B]/fdps hud[/B][/FONT] to open Battle HUD. Click [B]Rotation bar[/B], then the icon of your role. The bar is on.
+[*]Click [B]My skills[/B] on its card, or type [FONT="Courier New"][B]/fdps rotation[/B][/FONT]. Every skill on your bars is listed with a job. The first guess comes from the skill's own text, so most are right already.
+[*]Check the jobs, and change the ones that are wrong with the drop-down. The jobs are listed below.
+[*]Click [B]Preview[/B], then close the window. The bar runs a made-up fight of a minute with your skills and your setup, so you see what it will ask for before you try it.
+[*]Place the bar with [B]Move my boxes[/B]. While you move it, drag its left or right edge to show more or fewer seconds.
+[*]Go to a target dummy and follow it: light attack when the mouse reaches the line, then the key on the skill.
+[/LIST]
+
+[B]The jobs[/B]
+[LIST]
+[*][B]DoT to keep up[/B]: shown a second before it runs out.
+[*][B]Buff or debuff[/B]: kept up like a DoT, on you or on the enemy.
+[*][B]Spammable[/B]: fills the gaps. The top one is used.
+[*][B]Execute[/B]: once the execute starts, only this one is shown. You set the health it starts at, or leave it to the skill's text.
+[*][B]Charge builder[/B] and [B]Charge spender[/B]: the builder comes up until you have enough charges, the spender when you do.
+[*][B]Ultimate[/B]: as soon as it is ready, at a number of ultimate points you set, or not shown.
+[*][B]Heal when low[/B]: goes before everything when your health is under the share you set.
+[*][B]Resource builder[/B]: goes first when your Magicka or Stamina is low. Only a heal goes before it.
+[*][B]Toggle[/B]: comes up while it is switched off.
+[*][B]Never suggest[/B]: not on the bar. Its key always works.
+[/LIST]
+
+[B]More in My skills[/B]
+[LIST]
+[*][B]By group[/B] shows a box for each job. Drag a skill to another box, or in front of another skill.
+[*][B]My opener[/B]: the first skills of a fight, in your order, once. After them the bar goes on with what is due.
+[*][B]Sort by my damage[/B] puts skills with the same job in the order of your own damage per cast, from the fights you kept.
+[*]A skill whose timer the game gets wrong can have your own seconds.
+[*][B]Keep my setup for[/B]: all your characters, this character, or the skills on your bars now, if you use one skill in two ways.
+[*]When you change skills, a small pop-up names the new ones and the job they got for now.
+[/LIST]
+
+[B]Options worth knowing[/B] (Battle HUD > Rotation bar > More options)
+[LIST]
+[*][B]Press early (ms)[/B]: the bar brings a skill to the line a little before you can cast it. The game holds a press that comes a little early and casts the skill the moment it can, so no time is lost between two skills. A light attack pressed more than about 0.1 seconds early goes missing, so 50 fits when you light attack before every skill.
+[*][B]Refresh before a swap[/B]: before it asks for a bar swap, the bar first shows a timed skill on the bar you are on that runs out soon. You swap less often.
+[*][B]When several are due[/B]: least time left, DoTs first, or buffs and debuffs first.
+[*][B]Show buffs before the pull[/B]: outside a fight the bar shows the buffs that don't run.
+[*][B]Hide it against players[/B]: no bar in Cyrodiil, the Imperial City and battlegrounds.
+[*][B]Holding keys back[/B]: three switches, all off at first. They drop a key press of yours: a skill key until your light attack is out, a ground skill you just placed, or a skill that is not due. Two quick presses cast a skill anyway, except for the ground skill. They work only in a fight, while the bar shows, and never against players. Attacks, block, dodge, bar swap, synergies, potions, your ultimate and your heal always work.
+[/LIST]
+
+[B]Getting good with it[/B]
+[LIST]
+[*]Learn the bar first and leave [B]Holding keys back[/B] off. Turn one switch on later if you keep making the same slip.
+[*]Watch two things only: the mouse (light attack now) and the key at the line (press it next). The rest of the bar is there so you can look ahead.
+[*]Don't chase the bar in a real fight. It knows your timers, not the boss. When you have to move, block or dodge, do that, and the bar picks up where you are.
+[*]Practice on a dummy until your hands know the order, then take it into a dungeon.
+[*]An X left of the line is a light attack you lost. Many of them in a row mean you press the skill before the light attack is out.
+[*]It helps most while you learn a rotation, and on a build you don't play every day.
+[/LIST][/SPOILER]
+[B]Your rotation[/B]
+[SPOILER]After a fight, [B]Your rotation[/B] shows every skill you cast on a strip that looks like the rotation bar, with lost time and lost light attacks marked. It is how you find out what to practice.
+
+It is on the [B]Fights[/B] tab, in every fight the addon kept, so [B]Keep fights[/B] has to be on. It shows when [B]Your numbers[/B] shows, and it has its own tick, [B]Your rotation[/B], in [B]Parts of a fight[/B]. It works with the rotation bar on or off.
+
+[B]What you see[/B]
+[LIST]
+[*]Every skill you cast, in order, with its key on it. [B]SWAP[/B] is a tile of its own.
+[*][B]Yellow[/B] between two skills is time you lost. Around a bar swap the time stands on its side of SWAP: before it is the time after your skill, behind it the time until the next one.
+[*][B]A small X[/B] between two skills is a lost light attack.
+[*]Potions you drank and synergies you took stand among the skills, when you show them on the rotation bar.
+[*]The line under the strip has the totals: [B]Casts[/B], [B]Time lost[/B], [B]Light attacks lost[/B], and with the rotation bar on, [B]Followed the bar[/B].
+[/LIST]
+
+[B]Moving through it[/B]
+[LIST]
+[*]Drag the strip, turn the mouse wheel, or click a skill to bring it to the green line.
+[*][B]Go to start[/B], back, forward and [B]Go to end[/B] are at its ends. Hold back or forward to keep going.
+[*]The lines above the strip are about the skill at the green line: when you cast it, how much time was lost before it, and what became of its light attack.
+[*]Hold the mouse on a skill for the same facts in a tip. Click a small X or a yellow piece and the skill behind it comes to the green line.
+[/LIST]
+
+[B]What a small X can say[/B]
+[LIST]
+[*][B]no light attack[/B]: you pressed the skill without one.
+[*][B]light attack lost, pressed too early[/B]: you made the light attack, but the skill came so soon after it that it pushed the light attack out.
+[*][B]light attack hit nothing[/B]: it went off and hit no enemy.
+[/LIST]
+
+A skill can also say [B]stopped before it went off[/B]: you cast it, and something cut it short.
+
+[B]With the rotation bar on[/B], a small icon above a skill shows what the bar asked for when you cast something else, and [B]Followed the bar[/B] counts how often you did what it asked.
+
+[B]How to review a fight[/B]
+[LIST=1]
+[*]Read the totals under the strip first. [B]Time lost[/B] and [B]Light attacks lost[/B] are the two numbers to bring down.
+[*]Click [B]Go to start[/B] and hold forward. Stop at the first long yellow piece and look at what stands around it.
+[*]Look for the same thing happening again. Yellow at every SWAP means slow bar swaps. An X in front of the same skill every time means that skill is pressed too early. Yellow after one skill means you wait on it.
+[*]Pick one thing. Hit the dummy again and fix only that.
+[*]Compare. [B]Keep[/B] and [B]Name[/B] on the two fights hold them, so you can put "before" and "after" side by side.
+[/LIST]
+
+Sheet 1 (Skill timings) has the same facts as numbers: [B]Weave[/B] is the time lost after each skill and [B]Miss[/B] counts the lost light attacks. Your rotation shows where in the fight they happened.
+
+A fight kept by an older version works too: there each X is worked out from your timing, and all the time around a swap stands before it.[/SPOILER]
 [B]The six play lines[/B]
 [SPOILER]Everything in the addon comes back to six habits. Each one has an aim.
 [LIST=1]
-[*][B]Light attacks.[/B] 9 in 10 skills have a light attack before them.
+[*][B]Light attacks.[/B] 9 in 10 skills have a light attack before them. A bash does not count as a light or heavy attack.
 [*][B]Time casting.[/B] You are casting 90% of the time or more.
 [*][B]Effects kept up.[/B] Each effect on your bars that lasts 8 seconds or longer is up 90% or more.
 [*][B]Finisher.[/B] Started within 3 seconds of the enemy going under the health your finisher's own text names.
@@ -85,13 +223,15 @@ A line that does not apply to your bars is left out and never counts against you
 [B]The window[/B]
 [SPOILER]Six tabs.
 [LIST]
-[*][B]Overview[/B]: your role, what your bars hold, which parts are on, your last fight and your last card.
+[*][B]Overview[/B]: your role, what your bars hold, which parts are on, your last fight and your last card. [B]Open Battle HUD[/B] is here.
 [*][B]Setup check[/B]: your penetration against the enemy's armor, your critical damage against the cap, what the addon read from your bars and weapons, generic gear lines (pieces that can still be upgraded to gold, pieces under your level, missing enchants or traits) and whether you are ready (food, mundus stone, weapon charge, empty slots, unspent points).
-[*][B]Fights[/B]: the newest 10 fights, each with a graph of its damage, its lines, what to fix and its two sheets. [B]Keep[/B] holds a fight past the newest 10 (up to 50), [B]Name[/B] gives it a name, [B]Post[/B] puts one line in chat, [B]Delete[/B] removes it.
+[*][B]Fights[/B]: the newest 10 fights. Each one shows What to fix, Your numbers (each play line with your number and its aim), What you kept up, the graph of your damage, Your rotation, Your skills (the damage of each cast) and the two sheets. [B]Parts of a fight[/B] in the settings has a tick for each. Rows have columns; point at a row for the full sentence. [B]Keep[/B] holds a fight past the newest 10 (up to 50), [B]Name[/B] gives it a name, [B]Post[/B] puts one line in chat, [B]Delete[/B] removes it.
 [*][B]Test[/B]: the DPS test and your cards.
 [*][B]Trackers[/B]: your own trackers, picked from the effects the game showed in your last fight. Tick an effect to track it (up to 12).
 [*][B]Learn[/B]: what damage guides agree on, the growth path, and short Why cards behind the numbers.
 [/LIST]
+
+[B]Start here[/B] and the settings gear are at the top of the window. [FONT="Courier New"][B]/fdps settings[/B][/FONT] opens the settings window: one short row for each feature. The boxes on your screen are set up in Battle HUD.
 
 [COLOR="#A08CFF"][B]Good to know[/B][/COLOR]
 [LIST]
@@ -101,29 +241,48 @@ A line that does not apply to your bars is left out and never counts against you
 [*]A fight and a card remember which Armory Toolset build was loaded.
 [/LIST][/SPOILER]
 [B]The boxes[/B]
-[SPOILER]Every box is off until you turn it on. The same 14 boxes are in Fury's Tank, Healer and DPS Toolset, and all of them work in every role, also when you have only one of the three.
+[SPOILER]A box is a small panel on your screen that shows one thing. Every box is off until you turn it on. The same 15 boxes are in Fury's Tank, Healer and DPS Toolset, and all of them work in every role, also when you have only one of the three.
+
+[B]Battle HUD[/B] is the one place where you set them up. Click [B]Open Battle HUD[/B] on the Overview tab, or type [FONT="Courier New"][B]/fdps hud[/B][/FONT].
 [LIST]
-[*][B]Battle Box[/B]: your numbers for the fight you are in. For a tank: fight time, taunt and block uptime, damage taken, biggest hit, healing in, shields, hits blocked, missed blocks, your average health, stamina and magicka, [B]If base only[/B] (the damage with only your resistances), and Breach, Minor Vulnerability and Off Balance on your target. For a healer: healing per second, the same with overheal, and the overheal share. For a damage dealer: DPS and boss DPS.
-[*][B]Alerts[/B]: short lines that come up when something needs you and go away by themselves: low health, a dead group member, a buff about to drop, an effect that is off, ultimate ready, running dry, potion ready, heavy hits on you or your group, a target nobody has taunted, your taunt running out, something to cleanse, who is out of your heal range, and your finisher.
-[*][B]Target warning[/B]: an icon by the crosshair while one of the alerts you pick is true. For a tank that is an enemy nobody has taunted. An enemy another tank has taunted shows nothing.
+[*][B]On the left[/B], the boxes, sorted by what they are for. Beside each box is an icon for every role you have a toolset for. A lit icon means the box is on in that role. Click it to turn the box on or off there.
+[*][B]In the middle[/B], a small picture of your screen with the boxes that are on. Drag a box in the picture and it moves on your screen.
+[*][B]On the right[/B], the card of the box you clicked: the lines it can show, each with the same role icons, its size, and [B]More options[/B] for sounds, colors and when it shows.
+[*][B]On top[/B]: [B]Starter kit[/B] turns on the boxes that fit where you play, after it showed you the list. [B]Rules for every box[/B] sets once, for all boxes, when they show and how they look. [B]Find a box or a line[/B] takes a word, such as horn or taunt.
+[/LIST]
+
+[B]Tells you what to do now.[/B] Look at these during the fight.
+[LIST]
+[*][B]Alerts[/B]: short lines that come up when something needs you and go away by themselves: low health, a dead group member, a buff about to drop, an effect that is off, ultimate ready, running dry, potion ready, heavy hits on you or your group, a target nobody has taunted, your taunt running out, something to cleanse, who is out of your heal range, your finisher, a burst window, and a boss that lost Major Breach. An alert can reach you three ways, and each way is a box of its own: the [B]Alerts[/B] list, the [B]Combat warning[/B] and the [B]Target warning[/B].
 [*][B]Combat warning[/B]: a big word in the middle of the screen: the game's own combat tips (Block, Dodge, Interrupt, Break free) or any of the alerts. The tips need the game's own setting: Settings > Combat > [B]Active Combat Tips[/B] on [B]Always[/B].
+[*][B]Target warning[/B]: an icon by the crosshair while one of the alerts you pick is true. For a tank that is an enemy nobody has taunted. An enemy another tank has taunted shows nothing.
+[*][B]Rotation bar[/B]: your own skills on a bar that slides with the time: what you cast, what is due now with its key, and what comes next. It has its own section below.
+[*][B]Missing your buffs[/B]: one row for each buff you give the group, with the names of the group members who don't have it right now. It reads your skills, ultimates, sets and class passives, so there is nothing to set up. A buff from someone else counts too: that player has it. It shows only in a group, for living players in your heal range. [B]Only buffs someone is missing[/B] hides a buff while everyone has it.
+[/LIST]
+
+[B]Timers to watch.[/B] What is up and what ran out.
+[LIST]
 [*][B]What you keep up[/B]: one row for everything on your bars that lasts, with the seconds left. Heals over time, group buffs, debuffs on the boss, set effects, the synergies you give and the ones you take, and four overheal trackers (Ink-Scribe's Verve, Spell Power Cure, Maligalig's Maelstrom, Enlivening Overflow).
 [*][B]Enemy debuffs[/B]: the boss and your current target, with the seconds left on each Major and Minor debuff and on yours. A red "off" is a debuff of yours that is not on it. The game hides some effects other players apply, so a few rows may show only your own.
-[*][B]Set timers[/B]: a line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. Outside the English game the cooldown can't be read, so the line shows how long ago the set last fired.
 [*][B]Group buffs[/B]: one row per group member, one column per buff. A green number is from you, blue is from someone else, a red x is missing, a grey - is out of your heal range. [B]Only who is missing something[/B] hides everyone who is covered.
-[*][B]Meter[/B]: your resistances against the cap, max health, critical resistance, block mitigation and cost, how much of a hit you stop, what a 100,000 hit becomes, and your regen. Green is at the cap, yellow and red are wasted points.
-[*][B]Resources and horn[/B]: magicka, stamina, ultimate, whether your War Horn is ready, and Major Force on you.
-[*][B]Rotation bar[/B]: your own skills on a bar that slides with the time: what you cast, what is due now with its key, and what comes next. You say what each skill is for, and the bar puts them in the order they run out, with marks for the light attacks. Your own opener, a preview, a sign while the enemy is immune, and three switches that hold a key back are in it too.
-[*][B]Rhythm[/B]: skills a minute, how many had a light attack before them, and the share of the time you were casting, each with its aim.
+[*][B]Set timers[/B]: a line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. Outside the English game the cooldown can't be read, so the line shows how long ago the set last fired.
 [*][B]Taunt list[/B]: one row per enemy with the time left on its taunt, the taunt counter and immunity. It flashes red when your taunt is lost and orange when your taunt did not land. It can also flash blue when another tank took it, show the taunts of other tanks, how many enemies an area taunt would take now, and play a sound when a taunt has 5 seconds left.
 [*][B]Your trackers[/B]: the effects you picked on the Trackers tab, with the seconds left.
 [/LIST]
 
-[B]Pick what a box shows.[/B] In the settings of a box, [B]Lines for Damage[/B] is a list you tick. The lines made for your role come first, then the ones of the other roles. So a healer who also does damage can put DPS in the Battle Box, and a damage dealer who holds adds can have the taunt list.
+[B]Your numbers.[/B] For a quick look, in the fight and after.
+[LIST]
+[*][B]Battle Box[/B]: your numbers for the fight you are in. For a tank: fight time, taunt and block uptime, damage taken, biggest hit, healing in, shields, hits blocked, missed blocks, your average health, stamina and magicka, [B]If base only[/B] (the damage with only your resistances), and Breach, Minor Vulnerability and Off Balance on your target. For a healer: healing per second, the same with overheal, the overheal share and group deaths. For a damage dealer: DPS, boss DPS, the share of your damage that went into bosses, critical hits and your biggest hit.
+[*][B]Meter[/B]: your own numbers right now. For a tank: your resistances against the cap, max health, critical resistance, block mitigation and cost, how much of a hit you stop and what a 100,000 hit becomes. For a damage dealer: penetration, also against your target's armor, critical chance, critical damage against the cap, and weapon or spell damage. For a healer: healing done, critical healing and healing taken. Regen and the costs of a roll dodge and a break free are there for everyone. Green is at the cap, yellow and red are wasted points.
+[*][B]Resources and horn[/B]: your health, magicka, stamina and ultimate, how long until your ultimate is ready, when you can drink your potion, whether your War Horn is ready, and Major Force on you.
+[*][B]Rhythm[/B]: skills a minute, how many had a light attack before them, and the share of the time you were casting, each with its aim. A bash does not count as a light or heavy attack. It can also show inside the Battle Box instead of in a box of its own.
+[/LIST]
 
-[B]When a box shows.[/B] Every box has the same choices: [B]Only in combat[/B], only when your group role is Damage, and [B]After a fight[/B]: hide right away, stay up 1 to 10 minutes, or stay until you close it with the small X above it (or [FONT="Courier New"][B]/fdps close[/B][/FONT]).
+[B]Pick what a box shows.[/B] On the card of a box, each line has an icon for each role. The lines made for your role come first, then the ones of the other roles. So a healer who also does damage can put DPS in the Battle Box, and a damage dealer who holds adds can have the taunt list.
 
-[B]Moving and sizing.[/B] Click [B]Move my boxes[/B] (or type [FONT="Courier New"][B]/fdps move[/B][/FONT]), drag a box to move it, and drag its corner to size it. Click [B]Done[/B] or press Esc. [B]Reset places[/B] puts them all back.
+[B]When a box shows.[/B] [B]Rules for every box[/B] has the same choices for all of them: [B]Only in combat[/B], [B]Follow my group role[/B], and [B]After a fight[/B]: hide right away, stay up 1 to 10 minutes, or stay until you close it with the small X above it (or [FONT="Courier New"][B]/fdps close[/B][/FONT]). A box that should differ has its own switches under [B]More options[/B].
+
+[B]Moving and sizing.[/B] Drag a box in the picture of Battle HUD. Or click [B]Move my boxes[/B] (or type [FONT="Courier New"][B]/fdps move[/B][/FONT]), drag a box on the real screen, and drag its corner to size it. Click [B]Done[/B] or press Esc. [B]Reset places[/B] puts them all back.
 
 [B]Outline in your role's color.[/B] A soft glow around your boxes: blue for Tank, green for Healer, red for DPS. You can change each color. It is off until you turn it on.[/SPOILER]
 [B]The two sheets[/B]
@@ -142,17 +301,33 @@ A level needs both its damage and its play lines:
 [*][B]Expert[/B]: 150,000 DPS and every line at its aim.
 [/LIST]
 
-Passing gives you a [B]DPS Qualification Card[/B] with a check code. [B]Copy for Discord[/B] gives one post to paste. Anyone with the addon can check a card with [FONT="Courier New"][B]/fdps verify CODE @account[/B][/FONT]. [B]Keep[/B] on a card holds it: your 10 newest cards stay anyway, plus up to 5 you mark with Keep. With Tank Toolset or Healer Toolset installed, the Test tab also lists your newest card in every role.[/SPOILER]
+[B]Stopped early?[/B] Press [B]Stop the test[/B], or fail it, and the Test tab shows your results so far and the level they would give. A test that ends early gives no card.
+
+Passing gives you a [B]DPS Qualification Card[/B]: a drawn card with the crest and your level, three big numbers (DPS, time, lines at their aim), each line with a check or a cross, the ladder of levels and a verify code. It is made for a screenshot. [B]Page 2[/B] has what each level asks for, your numbers and the buttons of both sheets. [B]Copy for Discord[/B] gives one post to paste. Anyone with the addon can check a card with [FONT="Courier New"][B]/fdps verify CODE @account[/B][/FONT]. [B]Keep[/B] on a card holds it: your 10 newest cards stay anyway, plus up to 5 you mark with Keep. With Tank Toolset or Healer Toolset installed, the Test tab also lists your newest card in every role.[/SPOILER]
+[B]Share with your group[/B]
+[SPOILER][B]Share my fight numbers[/B] is one switch for all your role toolsets. With it on, the players in your group who share too see your totals of a fight, and you see theirs, on the Fights tab under [B]Your group[/B].
+[LIST]
+[*]Sent every 5 seconds in a fight and once at its end: a tank's damage taken and how long the taunts held, a healer's healing, shields and overheal, a damage dealer's damage and damage on bosses.
+[*]Only totals are sent, and nobody is ranked. Nothing is sent while it is off. It is off until you turn it on.
+[*]After a wipe, the group can look at what was missing instead of guessing. Each player who shares fills in one more row, for everyone.
+[*]It needs the free library LibGroupBroadcast. In Minion, search for LibGroupBroadcast.
+[*]With LibGroupCombatStats you also see the healing and damage that players share from other addons. In Minion, search for LibGroupCombatStats.
+[/LIST][/SPOILER]
 [B]The same in every role[/B]
-[SPOILER]Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same boxes, the same names, the same settings and the same five keys, so you know where to look whatever you play.
+[SPOILER]Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same boxes, the same rotation bar, the same Qualification Card, the same names and the same five keys, so you know where to look whatever you play.
+[LIST]
+[*][B]One Battle HUD[/B] for every role you have a toolset for. The role icons beside each box and each line turn it on or off in that role, and [B]Looking at[/B] picks the role whose screen you see.
+[*][B]One color rule[/B] for how long something was up, on every page: green from 90% of the time, yellow from 70%, red under that.
+[*][B]One card[/B]: the drawn Qualification Card with your level, three big numbers, the ladder of levels and the verify code. [B]Page 2[/B] has the details. A test that ends early shows your results so far.
+[*]A fight comes in the same order on every Fights tab: What to fix, Your numbers, What you kept up, the graph, then the parts of that role.
+[/LIST]
 
 With two or more of the three installed:
 [LIST]
 [*]Each toolset shows its boxes only while you play its role. [B]Follow my group role[/B] turns that off.
 [*]A row of role tabs (Tank, Healer, DPS) sits above the window and switches between them.
 [*][FONT="Courier New"][B]/frole[/B][/FONT] opens the toolset of the role you have selected. The other words work too: [FONT="Courier New"][B]/frole fights[/B][/FONT], [FONT="Courier New"][B]/frole setup[/B][/FONT] and so on.
-[*]In the settings of a box, [B]Show it in[/B] picks the roles it is on in, and there is a [B]Lines for[/B] list for each role.
-[*][B]All role toolsets[/B] is the first box on the settings page. It has every shared box and switch in one place.
+[*][B]All role toolsets[/B] is the first box on the settings page. It shows what is on in each of them, in one place.
 [*][B]Same places in these roles[/B]: a box sits in the same place and size in the roles you tick. Move one and it moves in the others.
 [*]Each [B]Fights[/B] tab also shows what the others saved about the same fight. With [B]Parts of a fight[/B] you can add the parts of the other roles to yours, such as the DPS sheets on a healer.
 [*]Trackers can be copied from another role. Cards earned in more than one role share one check code.
@@ -161,10 +336,12 @@ With two or more of the three installed:
 [SPOILER][FONT="Courier New"][B]/fdps[/B][/FONT] opens the window. [FONT="Courier New"][B]/furydps[/B][/FONT] does the same.
 [LIST]
 [*][FONT="Courier New"][B]/fdps start[/B][/FONT]: Start here
+[*][FONT="Courier New"][B]/fdps hud[/B][/FONT]: Battle HUD, every box for every role
+[*][FONT="Courier New"][B]/fdps rotation[/B][/FONT]: My skills, the setup of the rotation bar
 [*][FONT="Courier New"][B]/fdps guide[/B][/FONT]: what each part does
 [*][FONT="Courier New"][B]/fdps close[/B][/FONT]: puts away the boxes that stay up after a fight
-[*][FONT="Courier New"][B]/fdps settings[/B][/FONT]: the settings page
-[*][FONT="Courier New"][B]/fdps fights[/B][/FONT]: saved fights
+[*][FONT="Courier New"][B]/fdps settings[/B][/FONT]: the settings
+[*][FONT="Courier New"][B]/fdps fights[/B][/FONT]: saved fights, with Your rotation
 [*][FONT="Courier New"][B]/fdps overview[/B][/FONT], [FONT="Courier New"][B]/fdps setup[/B][/FONT], [FONT="Courier New"][B]/fdps trackers[/B][/FONT], [FONT="Courier New"][B]/fdps learn[/B][/FONT]: the other tabs
 [*][FONT="Courier New"][B]/frole[/B][/FONT]: the toolset of the role you have selected
 [*][FONT="Courier New"][B]/fdps test[/B][/FONT]: the DPS test
@@ -179,7 +356,7 @@ Keys for the window, the page on what each part does, Move my boxes, the test an
 
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.[/SPOILER]
 [B]Saved data[/B]
-[SPOILER][FONT="Courier New"][B]SavedVariables\FurysDPSToolset_SV.lua[/B][/FONT]. Nothing leaves your PC.[/SPOILER]
+[SPOILER][FONT="Courier New"][B]SavedVariables\FurysDPSToolset_SV.lua[/B][/FONT]. Nothing leaves your PC, unless you turn on [B]Share my fight numbers[/B]: then the totals of your fights go to the players in your group.[/SPOILER]
 [B]More from Fury[/B]
 [SPOILER][LIST]
 [*][URL="https://www.esoui.com/downloads/info5106.html"]Fury's Account Sync[/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
