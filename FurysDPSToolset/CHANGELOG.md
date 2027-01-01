@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2027.01.01.02
+- Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
+- A reload of the UI is enough.
+
 ## 2027.01.01.01
 - **"Your rotation": hold the mouse on a skill and the tip is about that skill.** It says when you cast it, what was lost before it, and for a small X: "light attack lost, pressed too early". How the strip works is still told on an empty place of it.
 - The tip stands under the strip now, so it no longer covers the two lines above it.
