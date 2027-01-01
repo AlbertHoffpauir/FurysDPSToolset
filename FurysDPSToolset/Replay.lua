@@ -618,5 +618,6 @@ function Replay.Draw(lines, rec)
         Put(R, 0)
     end
     lines.Control(R.control, 4)
+    lines.Add(GetString(SI_FURYSDPSTOOLSET_REPLAY_HOW), "sub")
     if R.casts.old then lines.Add(GetString(SI_FURYSDPSTOOLSET_REPLAY_OLD), "sub") end
 end

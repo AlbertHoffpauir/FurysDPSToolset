@@ -1,5 +1,12 @@
 # Fury's DPS Toolset changelog
 
+## 2027.01.01.03
+- **Help for "Your rotation".** The Learn tab has a new card, "How to read Your rotation": read the totals, go to the widest yellow gaps, point at a small X, pick one thing, fight again and compare. A short line under the strip says what yellow and the small X mean and points to that card.
+- Learn: the goals "A light attack before every skill" and "No pauses" now name Your rotation as a place to see them.
+- Start here: the step Look back at your fights tells you about Your rotation. "What each part does" has a line about it too.
+- The settings page's first line says that Battle HUD has every box.
+- Removed texts of two guide steps that are no longer shown. A reload of the UI is enough.
+
 ## 2027.01.01.02
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
 - A reload of the UI is enough.

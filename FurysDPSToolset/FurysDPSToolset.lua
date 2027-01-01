@@ -7,7 +7,7 @@ local DT = FurysDPSToolset
 
 DT.name    = "FurysDPSToolset"
 DT.title   = "Fury's DPS Toolset"
-DT.version = "2027.01.01.02"
+DT.version = "2027.01.01.03"
 
 DT.defaults = {
     welcomed = false,
@@ -54,7 +54,7 @@ DT.START_SECTIONS = {
         GetString(SI_FURYSDPSTOOLSET_GUIDE_3_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_3_B) } },
     { title = GetString(SI_LIBFURY_ALERTS), lines = { GetString(SI_FURYSDPSTOOLSET_GUIDE_4_A) } },
     { title = GetString(SI_LIBFURY_FIGHTS), lines = {
-        GetString(SI_FURYSDPSTOOLSET_GUIDE_5_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_5_B) } },
+        GetString(SI_FURYSDPSTOOLSET_GUIDE_5_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_5_B), GetString(SI_FURYSDPSTOOLSET_GUIDE_5_C) } },
     { title = GetString(SI_FURYSDPSTOOLSET_DPS_TEST), lines = {
         GetString(SI_FURYSDPSTOOLSET_GUIDE_6_A), GetString(SI_FURYSDPSTOOLSET_GUIDE_6_B), GetString(SI_FURYSDPSTOOLSET_GUIDE_6_C) } },
     { title = GetString(SI_LIBFURY_COMMANDS_AND_KEYS), lines = { GetString(SI_FURYSDPSTOOLSET_GUIDE_7_A) } },
