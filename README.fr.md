@@ -6,8 +6,6 @@
 
 *Traduction automatique du README anglais. En cas de différence, l'original anglais fait foi. L'addon affiche ses textes dans la langue de votre client de jeu.*
 
-**Mention IA :** Le code de cet addon a été écrit avec l'aide de l'IA, selon mes conceptions et mes directives. Je teste chaque version en jeu avec mes propres personnages avant sa sortie, et j'en assure la maintenance.
-
 **Quelle compétence est à lancer, vos attaques légères, vos pauses, ce qui est tombé, et quoi corriger. En mots simples.**
 
 > **Test bêta.** Cet addon est encore en développement. Il a besoin de vrais retours de joueurs de dégâts pour mûrir.

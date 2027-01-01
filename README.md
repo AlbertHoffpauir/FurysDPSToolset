@@ -4,8 +4,6 @@
 
 **Website:** guides, videos and what's new. [toolset.furyous.me](https://toolset.furyous.me/addons/dps.html)
 
-**AI disclosure:** This addon's code was written with the assistance of AI, working from my designs and direction. I test every release in game on my own characters before it goes up, and I maintain it.
-
 **Which skill is due, your light attacks, your pauses, what dropped, and what to fix. In plain words.**
 
 > **Beta test.** This addon is still under development. It needs real feedback from damage dealers to firm it up.

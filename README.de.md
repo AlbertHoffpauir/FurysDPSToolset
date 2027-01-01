@@ -6,8 +6,6 @@
 
 *Maschinelle Übersetzung des englischen README. Bei Abweichungen gilt das englische Original. Das Addon zeigt seine Texte in der Sprache deines Spielclients.*
 
-**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe von KI nach meinen Entwürfen und Vorgaben geschrieben. Ich teste jede Version im Spiel mit meinen eigenen Charakteren, bevor sie erscheint, und ich pflege sie.
-
 **Welche Fähigkeit dran ist, deine leichten Angriffe, deine Pausen, was ausgelaufen ist und was zu verbessern ist. In einfachen Worten.**
 
 > **Betatest.** Dieses Addon ist noch in Entwicklung. Es braucht echte Rückmeldungen von Schadensausteilern, um ausgereift zu werden.
