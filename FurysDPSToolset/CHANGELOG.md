@@ -1,5 +1,8 @@
 # Fury's DPS Toolset changelog
 
+## 2027.01.01.04
+- Sheet 1 grows with a long gear list, so its text no longer runs out the bottom of the window. A reload of the UI is enough.
+
 ## 2027.01.01.03
 - **Help for "Your rotation".** The Learn tab has a new card, "How to read Your rotation": read the totals, go to the widest yellow gaps, point at a small X, pick one thing, fight again and compare. A short line under the strip says what yellow and the small X mean and points to that card.
 - Learn: the goals "A light attack before every skill" and "No pauses" now name Your rotation as a place to see them.

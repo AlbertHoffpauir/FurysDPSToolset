@@ -459,8 +459,10 @@ local function Fill()
     win.head:SetText(DT.Report.Head(rec) .. (rec.code and (" · " .. rec.code) or ""))
     win.other:SetText(GetString(page == 1 and SI_FURYSDPSTOOLSET_SHEET_2_SHORT or SI_FURYSDPSTOOLSET_SHEET_1_SHORT))
     if page == 1 then FillOne() else FillTwo() end
+    -- The window grows with the longer column, so a long gear list stays inside it.
     local wide = panels.wide
-    win:SetHeight(page == 1 and H or math.max(H, wide.top + wide.y + BUTTONS_H))
+    local tall = page == 1 and (88 + math.max(panels.left.y, panels.right.y)) or (wide.top + wide.y)
+    win:SetHeight(math.max(H, tall + BUTTONS_H))
 end
 
 local function Build()
