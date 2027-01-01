@@ -33,6 +33,8 @@ the test. What the words mean, everywhere in this addon:
   attack behind them), the same rule as LibFury's bar. The strip moves in px, not in ms.
 - The cards are LibFury's (`Rot.Card`). They are cut at the ends of the strip by hand (`Cut`): the page scrolls already, and a
   scroll control inside a scroll control was never tried in the game.
+- The tip is about the skill under the mouse (`UnderMouse`, looked at while the mouse is on the strip): what stands before a
+  skill belongs to it. Albert, Jan 1, 2027: a small X must say that the light attack was missed.
 - A synergy counts as taken when a hit or heal of yours has its name (LibFury `Now.OnSynergy`), so one that gives only
   resources may be missing.
 

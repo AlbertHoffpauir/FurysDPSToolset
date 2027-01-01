@@ -18,6 +18,8 @@ local HOLD_MS, HOLD_SPEED = 350, 8          -- a button held this long rolls the
 local GLIDE_MS = 250
 local WHEEL_PX = 75
 local CLICK_PX = 4
+local X_HALF = 7                -- half of the small X, which stands over the left edge of its skill
+local HOVER_MS = 60
 local MOST_USED = 100
 local LOOK_MS = 500
 local BEFORE_MS = 3000          -- a potion this long before the fight belongs to it
@@ -298,17 +300,20 @@ local function WordOf(cast)
     return text .. "   |c" .. DT.Theme.HEX.WARN .. Say(SI_FURYSDPSTOOLSET_REPLAY_ASKED, cast.asked) .. "|r"
 end
 
--- What went wrong with it.
-local function NotesOf(cast)
+-- What went wrong with it, as a list. light = how the lost light attack is said: the tip names its small X.
+local function NotesOf(cast, light)
     local notes = {}
     if cast.split then
         notes[1] = Say(SI_FURYSDPSTOOLSET_REPLAY_SPLIT, DT.Sec(cast.lost - cast.after), DT.Sec(cast.after))
     elseif cast.lost > 0 then
         notes[1] = Say(SI_FURYSDPSTOOLSET_REPLAY_LOST, DT.Sec(cast.lost))
     end
-    if cast.lightLost then notes[#notes + 1] = GetString(LOST_WORDS[cast.lightLost]) end
+    if cast.lightLost then
+        local word = GetString(LOST_WORDS[cast.lightLost])
+        notes[#notes + 1] = light and string.format(light, word) or word
+    end
     if cast.stopped then notes[#notes + 1] = GetString(SI_FURYSDPSTOOLSET_REPLAY_STOPPED) end
-    return table.concat(notes, " · ")
+    return notes
 end
 
 -- One more card or swap tile of this drawing.
@@ -351,7 +356,7 @@ local function Put(R, at)
     if R.index ~= index then
         R.index = index
         R.word:SetText(WordOf(casts[index]))
-        R.note:SetText(NotesOf(casts[index]))
+        R.note:SetText(table.concat(NotesOf(casts[index]), " · "))
     end
     R.first.Light(R.at > first)
     R.back.Light(R.at > first)
@@ -414,6 +419,49 @@ local function DragStart(R)
     end)
 end
 
+-- The skill under the mouse, and whether the mouse is on it: what was lost before a skill (yellow, the small X, the
+-- swap) belongs to that skill, not to the one before. Behind the last icon the strip is empty.
+local function UnderMouse(R)
+    local casts, at = R.casts, R.at + GetUIMousePosition() - R.strip:GetLeft() - R.wide / 2
+    local index = IndexAt(casts, at)
+    local function Front(cast) return cast.x - cast.lead - cast.lost / MS_PER_PX - X_HALF end
+    if casts[index + 1] and at >= Front(casts[index + 1]) then index = index + 1 end
+    return index, at >= Front(casts[index]) and at <= casts[index].x + Card.SIZE + 2
+end
+
+local function TipOf(cast)
+    local notes = NotesOf(cast, GetString(SI_FURYSDPSTOOLSET_REPLAY_SMALL_X))
+    local text = WordOf(cast) .. "\n"
+    if #notes == 0 then return text .. GetString(SI_LIBFURY_NOTHING_TO_FIX) end
+    return text .. "|c" .. DT.Theme.HEX.WARN .. table.concat(notes, "\n") .. "|r"
+end
+
+local function HoverEnd(R)
+    EVENT_MANAGER:UnregisterForUpdate(R.name .. "Hover")
+    R.hover = nil
+    DT.Theme.HideTip()
+end
+
+-- While the mouse is on the strip the tip tells about the skill under it; on an empty place, how the strip works. It
+-- stands under the strip, so the two lines above stay readable.
+local function HoverStart(R)
+    local function Look()
+        if R.moving then
+            if R.hover then DT.Theme.HideTip() end
+            R.hover = nil
+            return
+        end
+        local index, on = UnderMouse(R)
+        local hover = on and index or 0
+        if R.hover == hover then return end
+        R.hover = hover
+        local text = on and TipOf(R.casts[index]) or GetString(SI_FURYSDPSTOOLSET_REPLAY_TIP)
+        DT.Theme.ShowTipAt(R.strip, text, TOP, R.strip, BOTTOM, 0, 6)
+    end
+    EVENT_MANAGER:RegisterForUpdate(R.name .. "Hover", HOVER_MS, Look)
+    Look()
+end
+
 -- A click brings the skill under the mouse to the line.
 local function DragEnd(R)
     if not R.dragged then return end
@@ -421,8 +469,7 @@ local function DragEnd(R)
     Stop(R)
     R.dragged = nil
     if not clicked then return end
-    local x = GetUIMousePosition() - R.strip:GetLeft()
-    Glide(R, R.casts[IndexAt(R.casts, R.at + x - R.wide / 2)].x)
+    Glide(R, R.casts[(UnderMouse(R))].x)
 end
 
 -- The parts
@@ -491,18 +538,18 @@ local function AddStrip(R)
     local strip
     local function Down(_, key)
         if key ~= MOUSE_BUTTON_INDEX_LEFT then return end
-        T.HideTip()
         DragStart(R)
     end
     local function Hidden()
         R.dragged = nil
         Stop(R)
+        HoverEnd(R)
     end
     strip = LibFury.Make(R.name .. "Strip", R.control, "DragControl", {
         OnMouseDown = Down,
         OnMouseUp = function(_, key) if key == MOUSE_BUTTON_INDEX_LEFT then DragEnd(R) end end,
-        OnMouseEnter = function() if not R.moving then T.ShowTip(strip, GetString(SI_FURYSDPSTOOLSET_REPLAY_TIP)) end end,
-        OnMouseExit = function() T.HideTip() end,
+        OnMouseEnter = function() HoverStart(R) end,
+        OnMouseExit = function() HoverEnd(R) end,
         OnEffectivelyHidden = Hidden,
     })
     -- this template has no wheel of its own, so the game is asked for it

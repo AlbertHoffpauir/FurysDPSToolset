@@ -1,5 +1,10 @@
 # Fury's DPS Toolset changelog
 
+## 2027.01.01.01
+- **"Your rotation": hold the mouse on a skill and the tip is about that skill.** It says when you cast it, what was lost before it, and for a small X: "light attack lost, pressed too early". How the strip works is still told on an empty place of it.
+- The tip stands under the strip now, so it no longer covers the two lines above it.
+- A click on a small X or on lost time brings the skill behind it to the green line, not the one before. A reload of the UI is enough.
+
 ## 2026.12.31.01
 - **A Weapon Damage enchant is counted now.** "What to fix" said it fired 0 times, because its effect has another name (Berserker). Fights you already have keep their numbers.
 - "Your rotation": the tip says how a lost light attack looks (a small X between two skills), and that a letter or number on an icon is its key.
