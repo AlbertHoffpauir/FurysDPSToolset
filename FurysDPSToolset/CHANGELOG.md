@@ -1,5 +1,9 @@
 # Fury's DPS Toolset changelog
 
+## 2027.01.01.05
+- **Fights count the hits that start the fight.** They were left out, about half a percent of the damage. Checked against an encounter log.
+- Needs LibFury 2027.01.01.12. A reload of the UI is enough.
+
 ## 2027.01.01.04
 - Sheet 1 grows with a long gear list, so its text no longer runs out the bottom of the window. A reload of the UI is enough.
 

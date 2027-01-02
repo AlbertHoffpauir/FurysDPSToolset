@@ -667,6 +667,7 @@ local FEEDS = {
     bash = function() if F then F.bashed = true end end,
     statusGiven = OnStatus,
     playerDamage = function(...) OnDamage(false, ...) end,
+    openingHit = function(...) OnDamage(false, ...) end,
     petDamage = function(...) OnDamage(true, ...) end,
     magicka = function(_, _, _, value) OnPower("magicka", value) end,
     stamina = function(_, _, _, value) OnPower("stamina", value) end,
